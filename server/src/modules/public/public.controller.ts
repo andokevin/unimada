@@ -17,6 +17,7 @@ publicRouter.use("/u/:slug", tenantDuSlug);
 // UC06
 publicRouter.get("/u/:slug", asyncH(async (req, res) => res.json(await s.vitrine(univ(req)))));
 publicRouter.get("/u/:slug/concours/:id", asyncH(async (req, res) => res.json(await s.concoursPublic(univ(req), req.params.id))));
+publicRouter.get("/u/:slug/parcours/:id", asyncH(async (req, res) => res.json(await s.parcoursPublic(univ(req), req.params.id))));
 publicRouter.get("/u/:slug/publications/:id", asyncH(async (req, res) => res.json(await s.publicationPublique(univ(req), req.params.id))));
 
 // UC07

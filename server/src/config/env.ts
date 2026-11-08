@@ -14,6 +14,7 @@ const schema = z.object({
   BREVO_API_KEY: z.string().default(""),
   BREVO_SENDER_EMAIL: z.string().email().default("no-reply@unimada.mg"),
   BREVO_SENDER_NAME: z.string().default("UniMada"),
+  UPLOAD_DIR: z.string().default("./uploads"), // fichiers des pièces justificatives
 });
 
 export const env = schema.parse(process.env);

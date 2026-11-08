@@ -30,6 +30,9 @@ class Parcours <<entity>> {
   - parcoursId: UUID
   - parcoursCode: String
   - parcoursNom: String
+  - parcoursDescription: String
+  - parcoursDebouches: String
+  - parcoursConditionsAdmission: String
 }
 V ..> ConcoursController
 ConcoursController --> ConcoursService

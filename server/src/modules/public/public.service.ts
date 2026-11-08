@@ -18,7 +18,8 @@ const aujourdhui = () => new Date().toISOString().slice(0, 10);
 // ---------- UC06 ----------
 export async function vitrine(ref: UnivRef) {
   const u = (await db.query.universites.findFirst({ where: eq(universites.id, ref.id) }))!;
-  const ms = await db.select({ mention: mentions.nom, code: parcours.code, parcours: parcours.nom, id: parcours.id })
+  const ms = await db.select({ mention: mentions.nom, mentionDescription: mentions.description, code: parcours.code,
+    parcours: parcours.nom, id: parcours.id, description: parcours.description })
     .from(parcours).innerJoin(mentions, eq(parcours.mentionId, mentions.id))
     .where(eq(mentions.universiteId, u.id)).orderBy(asc(mentions.nom), asc(parcours.nom));
   const ouverts = await db.select({
@@ -35,7 +36,8 @@ export async function vitrine(ref: UnivRef) {
   const faq = await db.select().from(faqs).where(and(eq(faqs.universiteId, u.id), eq(faqs.publiee, true))).orderBy(asc(faqs.ordre)); // RG25
   return {
     universite: { id: u.id, nom: u.nom, sigle: u.sigle, slug: u.slug, type: u.type, presentation: u.presentation,
-      emailContact: u.emailContact, telephoneContact: u.telephoneContact, logoUrl: u.logoUrl },
+      emailContact: u.emailContact, telephoneContact: u.telephoneContact, logoUrl: u.logoUrl,
+      historique: u.historique, anneeFondation: u.anneeFondation, adresse: u.adresse, siteWeb: u.siteWeb },
     formations: ms, concours: ouverts, publications: pubs, faq,
   };
 }
@@ -124,4 +126,15 @@ export async function verifierDocument(code: string) {
 export async function poserQuestion(u: UnivRef, d: { nom: string; email: string; sujet: string; message: string }) {
   const [q] = await db.insert(questionsVisiteurs).values({ ...d, universiteId: u.id }).returning({ id: questionsVisiteurs.id });
   return q;
+}
+
+// Page publique d'un parcours : présentation, débouchés, conditions d'admission, concours ouverts
+export async function parcoursPublic(u: UnivRef, id: string) {
+  const [p] = await db.select({ p: parcours, mention: mentions.nom, mentionDescription: mentions.description })
+    .from(parcours).innerJoin(mentions, eq(parcours.mentionId, mentions.id))
+    .where(and(eq(parcours.id, id), eq(mentions.universiteId, u.id)));
+  if (!p) throw Introuvable("Parcours introuvable");
+  const ouverts = await db.select().from(concours)
+    .where(and(eq(concours.parcoursId, id), eq(concours.universiteId, u.id), eq(concours.statut, "OUVERT")));
+  return { ...p.p, mention: p.mention, mentionDescription: p.mentionDescription, concours: ouverts };
 }

@@ -9,6 +9,7 @@ import { env } from "../../config/env.js";
 import { envoyerSansAttendre, gabarit } from "../../lib/brevo.js";
 import { AppError, estDoublon, Introuvable, NonAutorise, RegleMetier } from "../../lib/erreurs.js";
 import { creerLienPaiement, lireMethode, lireStatut, MONTANT_MINIMUM, notificationSchema, type NotificationPapi } from "../../lib/papi.js";
+import { verifierDossierComplet } from "../pieces/pieces.service.js";
 import { codeVerification, correspondAEmpreinte, secretAleatoire, sha256, type Session } from "../../lib/securite.js";
 
 const REUTILISATION_LIEN_MS = 30_000; // RG16
@@ -33,6 +34,7 @@ async function chargerCible(session: Session, cible: Cible) {
     .where(and(eq(inscriptions.id, cible.inscriptionId), eq(inscriptions.etudiantId, session.id)));
   if (!r) throw Introuvable("Inscription introuvable");
   if (r.i.statut !== "EN_ATTENTE_PAIEMENT") throw RegleMetier("Les frais d'inscription sont déjà payés");
+  await verifierDossierComplet(null, r.i.id); // RG26 : photo + fiche d'inscription signée avant le paiement
   return { objet: "FRAIS_INSCRIPTION" as const, universiteId: r.co.universiteId, montant: r.co.fraisInscription,
     candidatureId: null, inscriptionId: r.i.id, description: `Frais d'inscription ${r.i.anneeUniversitaire} — ${r.co.titre}` };
 }

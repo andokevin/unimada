@@ -37,6 +37,15 @@ class Candidature <<entity>> {
   - candidatureRang: Int
   ...
 }
+class PieceJustificative <<entity>> {
+  - pieceJustificativeId: UUID
+  - pieceJustificativeType: TypePiece
+  - pieceJustificativeNomFichier: String
+  - pieceJustificativeTypeMime: String
+  - pieceJustificativeTaille: Int
+  - pieceJustificativeChemin: String
+  ...
+}
 class Publication <<entity>> {
   - publicationId: UUID
   - publicationTitre: String
@@ -54,5 +63,6 @@ V ..> CandidatureController
 CandidatureController --> ResultatService
 ResultatService ..> Concours
 ResultatService ..> Candidature
+ResultatService ..> PieceJustificative
 ResultatService ..> Publication
 @enduml

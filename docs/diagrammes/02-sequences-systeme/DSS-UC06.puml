@@ -9,10 +9,12 @@ actor Visiteur as U
 participant "UniMada" as S <<système>>
 U -> S : ouvrirVitrine(slug)
 alt université active
-  S --> U : présentation, parcours, concours ouverts,\npublications publiques, résultats, FAQ
+  S --> U : présentation, historique, mentions et parcours,\nconcours ouverts, publications, résultats, FAQ
 else inconnue ou suspendue
   S --> U : page introuvable
 end
+U -> S : consulterParcours(idParcours)
+S --> U : description, débouchés, conditions d'admission, concours ouverts
 U -> S : consulterConcours(idConcours)
 S --> U : détail du concours (dates, places, frais)
 @enduml

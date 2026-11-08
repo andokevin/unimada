@@ -17,6 +17,10 @@ class Universite {
   - universiteEmailContact: String
   - universiteTelephoneContact: String
   - universiteLogoUrl: String
+  - universiteHistorique: String
+  - universiteAnneeFondation: Int
+  - universiteAdresse: String
+  - universiteSiteWeb: String
   - universiteStatut: StatutUniversite
   - universiteCreeLe: DateTime
   --
@@ -44,12 +48,16 @@ class Mention {
   - mentionId: UUID
   - mentionCode: String
   - mentionNom: String
+  - mentionDescription: String
   --
 }
 class Parcours {
   - parcoursId: UUID
   - parcoursCode: String
   - parcoursNom: String
+  - parcoursDescription: String
+  - parcoursDebouches: String
+  - parcoursConditionsAdmission: String
   --
 }
 class Concours {
@@ -84,6 +92,7 @@ class Candidature {
   - candidatureStatut: StatutCandidature
   - candidatureDeposeLe: DateTime
   --
+  + dossierComplet(): Boolean
   + genererNumero(sigle: String, annee: String): String
   + marquerPayee(): void
   + valider(): void
@@ -94,6 +103,12 @@ class Inscription {
   - inscriptionNiveau: Niveau
   - inscriptionAnneeUniversitaire: String
   - inscriptionMatricule: String
+  - inscriptionSexe: String
+  - inscriptionLieuNaissance: String
+  - inscriptionNationalite: String
+  - inscriptionNomPere: String
+  - inscriptionNomMere: String
+  - inscriptionEtablissementOrigine: String
   - inscriptionAdresse: String
   - inscriptionContactUrgence: String
   - inscriptionStatut: StatutInscription
@@ -201,6 +216,21 @@ class JournalExport {
   - journalExportCreeLe: DateTime
   --
 }
+class PieceJustificative {
+  - pieceJustificativeId: UUID
+  - pieceJustificativeType: TypePiece
+  - pieceJustificativeNomFichier: String
+  - pieceJustificativeTypeMime: String
+  - pieceJustificativeTaille: Int
+  - pieceJustificativeChemin: String
+  - pieceJustificativeStatut: StatutPiece
+  - pieceJustificativeMotifRefus: String
+  - pieceJustificativeDeposeLe: DateTime
+  --
+  + remplacer(fichier): void
+  + valider(): void
+  + refuser(motif: String): void
+}
 enum TypeUniversite {
   PUBLIQUE
   PRIVEE
@@ -220,6 +250,19 @@ enum TypeListe {
 enum FormatExport {
   XLSX
   CSV
+}
+enum TypePiece {
+  ACTE_NAISSANCE
+  CIN
+  RELEVE_NOTES_BAC
+  DIPLOME_BAC
+  PHOTO_IDENTITE
+  FICHE_INSCRIPTION_SIGNEE
+}
+enum StatutPiece {
+  DEPOSEE
+  VALIDEE
+  REFUSEE
 }
 enum Role {
   SUPER_ADMIN
@@ -331,4 +374,7 @@ Utilisateur "1" -- "*" CampagneEmail : envoie
 Concours "0..1" -- "*" CampagneEmail : cible
 Parcours "0..1" -- "*" CampagneEmail : cible
 Utilisateur "1" -- "*" JournalExport : exporte
+Utilisateur "1" -- "*" PieceJustificative : dépose
+Candidature "0..1" *-- "*" PieceJustificative : justifie
+Inscription "0..1" *-- "*" PieceJustificative : justifie
 @enduml

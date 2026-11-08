@@ -25,6 +25,9 @@ export const cibleCampagne = pgEnum("cible_campagne", ["ETUDIANTS", "CANDIDATS_C
 export const statutCampagne = pgEnum("statut_campagne", ["EN_COURS", "TERMINEE", "TERMINEE_AVEC_ERREURS"]);
 export const typeListe = pgEnum("type_liste", ["CANDIDATS", "ETUDIANTS"]);
 export const formatExport = pgEnum("format_export", ["XLSX", "CSV"]);
+export const typePiece = pgEnum("type_piece",
+  ["ACTE_NAISSANCE", "CIN", "RELEVE_NOTES_BAC", "DIPLOME_BAC", "PHOTO_IDENTITE", "FICHE_INSCRIPTION_SIGNEE"]);
+export const statutPiece = pgEnum("statut_piece", ["DEPOSEE", "VALIDEE", "REFUSEE"]);
 
 const id = (table: string) => uuid(`${table}_id`).primaryKey().defaultRandom();
 const creeLe = (colonne: string) => timestamp(colonne, { withTimezone: true }).notNull().defaultNow();
@@ -39,6 +42,10 @@ export const universites = pgTable("universite", {
   emailContact: text("universite_email_contact"),
   telephoneContact: text("universite_telephone_contact"),
   logoUrl: text("universite_logo_url"),
+  historique: text("universite_historique").notNull().default(""),
+  anneeFondation: integer("universite_annee_fondation"),
+  adresse: text("universite_adresse"),
+  siteWeb: text("universite_site_web"),
   statut: statutUniversite("universite_statut").notNull().default("ACTIVE"),
   creeLe: creeLe("universite_cree_le"),
 });
@@ -62,6 +69,7 @@ export const mentions = pgTable("mention", {
   universiteId: uuid("universite_id").notNull().references(() => universites.id, { onDelete: "cascade" }),
   code: text("mention_code").notNull(),
   nom: text("mention_nom").notNull(),
+  description: text("mention_description").notNull().default(""),
 }, (t) => [uniqueIndex("mention_univ_code").on(t.universiteId, t.code)]);
 
 export const parcours = pgTable("parcours", {
@@ -69,6 +77,9 @@ export const parcours = pgTable("parcours", {
   mentionId: uuid("mention_id").notNull().references(() => mentions.id, { onDelete: "cascade" }),
   code: text("parcours_code").notNull(),
   nom: text("parcours_nom").notNull(),
+  description: text("parcours_description").notNull().default(""),
+  debouches: text("parcours_debouches").notNull().default(""),
+  conditionsAdmission: text("parcours_conditions_admission").notNull().default(""),
 }, (t) => [uniqueIndex("parcours_mention_code").on(t.mentionId, t.code)]);
 
 export const concours = pgTable("concours", {
@@ -112,6 +123,12 @@ export const inscriptions = pgTable("inscription", {
   niveau: niveau("inscription_niveau").notNull(),
   anneeUniversitaire: text("inscription_annee_universitaire").notNull(),
   matricule: text("inscription_matricule"),
+  sexe: text("inscription_sexe").notNull(),
+  lieuNaissance: text("inscription_lieu_naissance").notNull(),
+  nationalite: text("inscription_nationalite").notNull(),
+  nomPere: text("inscription_nom_pere"),
+  nomMere: text("inscription_nom_mere"),
+  etablissementOrigine: text("inscription_etablissement_origine").notNull(),
   adresse: text("inscription_adresse").notNull(),
   contactUrgence: text("inscription_contact_urgence").notNull(),
   statut: statutInscription("inscription_statut").notNull().default("EN_ATTENTE_PAIEMENT"),
@@ -225,3 +242,20 @@ export const journalExports = pgTable("journal_export", {
   nbLignes: integer("journal_export_nb_lignes").notNull(),
   creeLe: creeLe("journal_export_cree_le"),
 });
+
+// Pièces justificatives déposées par le candidat / l'étudiant (UC21). Fichiers rangés par université (multitenant).
+export const piecesJustificatives = pgTable("piece_justificative", {
+  id: id("piece_justificative"),
+  universiteId: uuid("universite_id").notNull().references(() => universites.id),
+  proprietaireId: uuid("proprietaire_id").notNull().references(() => utilisateurs.id),
+  candidatureId: uuid("candidature_id").references(() => candidatures.id),
+  inscriptionId: uuid("inscription_id").references(() => inscriptions.id),
+  type: typePiece("piece_justificative_type").notNull(),
+  nomFichier: text("piece_justificative_nom_fichier").notNull(),
+  typeMime: text("piece_justificative_type_mime").notNull(),
+  taille: integer("piece_justificative_taille").notNull(),
+  chemin: text("piece_justificative_chemin").notNull(),
+  statut: statutPiece("piece_justificative_statut").notNull().default("DEPOSEE"),
+  motifRefus: text("piece_justificative_motif_refus"),
+  deposeLe: creeLe("piece_justificative_depose_le"),
+}, (t) => [index("piece_dossier").on(t.candidatureId, t.inscriptionId)]);

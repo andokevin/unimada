@@ -12,6 +12,11 @@ control "ResultatService" as SV
 database "Drizzle ORM / PostgreSQL (RLS)" as DB
 participant "Brevo" as EXT <<système>>
 note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : valider le dossier (après contrôle des pièces)
+V -> C : POST /api/concours/candidatures/:cid/decision
+C -> SV : decider(id, VALIDEE)
+SV -> DB : pièces obligatoires déposées et non refusées ? (RG26)
+C --> V : 200 / 422 « Dossier incomplet »
 A -> V : saisir les notes
 V -> C : PUT /api/concours/:id/notes
 C -> SV : saisirNotes(concoursId, notes)

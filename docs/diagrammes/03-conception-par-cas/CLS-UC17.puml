@@ -38,8 +38,8 @@ class Inscription <<entity>> {
   - inscriptionNiveau: Niveau
   - inscriptionAnneeUniversitaire: String
   - inscriptionMatricule: String
-  - inscriptionAdresse: String
-  - inscriptionContactUrgence: String
+  - inscriptionSexe: String
+  - inscriptionLieuNaissance: String
   ...
 }
 class Candidature <<entity>> {

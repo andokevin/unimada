@@ -1,0 +1,51 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC21 Déposer des pièces justificatives
+class "PagePieces" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class PieceController <<control>> {
+  + deposer(req, res)
+  + lister(req, res)
+  + fichier(req, res)
+}
+class PieceService <<control>> {
+  + deposer(session, cible, type, fichier): PieceJustificative
+  + verifierDossierComplet(candidatureId, inscriptionId)
+}
+class PieceJustificative <<entity>> {
+  - pieceJustificativeId: UUID
+  - pieceJustificativeType: TypePiece
+  - pieceJustificativeNomFichier: String
+  - pieceJustificativeTypeMime: String
+  - pieceJustificativeTaille: Int
+  - pieceJustificativeChemin: String
+  ...
+}
+class Candidature <<entity>> {
+  - candidatureId: UUID
+  - candidatureNumeroDossier: String
+  - candidatureSerieBac: String
+  - candidatureAnneeBac: Int
+  - candidatureNote: Decimal
+  - candidatureRang: Int
+  ...
+}
+class Inscription <<entity>> {
+  - inscriptionId: UUID
+  - inscriptionNiveau: Niveau
+  - inscriptionAnneeUniversitaire: String
+  - inscriptionMatricule: String
+  - inscriptionSexe: String
+  - inscriptionLieuNaissance: String
+  ...
+}
+V ..> PieceController
+PieceController --> PieceService
+PieceService ..> PieceJustificative
+PieceService ..> Candidature
+PieceService ..> Inscription
+@enduml

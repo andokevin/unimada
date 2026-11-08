@@ -11,8 +11,10 @@ participant Brevo <<système>>
 U -> S : finaliserInscription(idCandidature)
 alt candidature ADMIS et résultats publiés
   S --> U : formulaire de dossier
-  U -> S : completerDossier(adresse, contactUrgence)
+  U -> S : remplirFicheInscription(sexe, lieuNaissance, nationalite, parents, etablissementOrigine, adresse, contactUrgence)
   S -> S : créer Inscription (EN_ATTENTE_PAIEMENT)
+  S --> U : fiche d'inscription imprimable
+  ref over U, S : UC21 Déposer photo + fiche signée
   ref over U, S : UC08 Payer des frais en ligne
   note over S : après UC09 : inscription VALIDEE,\nmatricule, rôle ETUDIANT, certificat
   S -> Brevo : envoyerEmail(inscription validée)

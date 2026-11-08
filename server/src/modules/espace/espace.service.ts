@@ -5,9 +5,15 @@ import {
 } from "../../db/index.js";
 import { Introuvable, RegleMetier } from "../../lib/erreurs.js";
 import { profilPublic } from "../auth/auth.service.js";
+import { mesPieces } from "../pieces/pieces.service.js";
 import type { Session } from "../../lib/securite.js";
 
-export async function creerInscription(session: Session, d: { candidatureId: string; adresse: string; contactUrgence: string }) {
+export type FicheInscription = {
+  candidatureId: string; sexe: "M" | "F"; lieuNaissance: string; nationalite: string; nomPere?: string; nomMere?: string;
+  etablissementOrigine: string; adresse: string; contactUrgence: string;
+};
+
+export async function creerInscription(session: Session, d: FicheInscription) {
   const [r] = await db.select({ c: candidatures, co: concours }).from(candidatures)
     .innerJoin(concours, eq(candidatures.concoursId, concours.id))
     .where(and(eq(candidatures.id, d.candidatureId), eq(candidatures.candidatId, session.id)));
@@ -18,7 +24,9 @@ export async function creerInscription(session: Session, d: { candidatureId: str
   if (existante) return existante; // UC11 1a : reprise de l'inscription existante
   const [i] = await db.insert(inscriptions).values({
     universiteId: r.co.universiteId, candidatureId: r.c.id, etudiantId: session.id, parcoursId: r.co.parcoursId,
-    niveau: r.co.niveau, anneeUniversitaire: r.co.anneeUniversitaire, adresse: d.adresse, contactUrgence: d.contactUrgence,
+    niveau: r.co.niveau, anneeUniversitaire: r.co.anneeUniversitaire, sexe: d.sexe, lieuNaissance: d.lieuNaissance,
+    nationalite: d.nationalite, nomPere: d.nomPere, nomMere: d.nomMere, etablissementOrigine: d.etablissementOrigine,
+    adresse: d.adresse, contactUrgence: d.contactUrgence,
   }).returning();
   return i;
 }
@@ -44,7 +52,7 @@ export async function dossier(session: Session) {
   return {
     utilisateur: profilPublic(u), universite: univ ? { nom: univ.nom, sigle: univ.sigle, slug: univ.slug } : null,
     candidatures: mesCandidatures, inscriptions: mesInscriptions.map((x) => ({ ...x.i, parcours: x.parcours })),
-    paiements: mesPaiements, documents: mesDocuments, publications: await publicationsPour(u, mesCandidatures, mesInscriptions.map((x) => x.i)),
+    paiements: mesPaiements, documents: mesDocuments, pieces: await mesPieces(session), publications: await publicationsPour(u, mesCandidatures, mesInscriptions.map((x) => x.i)),
   };
 }
 
@@ -83,4 +91,14 @@ export async function document(session: Session, id: string) {
   return { ...r.d, titulaire: { nom: r.nom, prenom: r.prenom, dateNaissance: r.dateNaissance }, universite: r.universite,
     sigle: r.sigle, paiement: p ? { montant: p.montant, objet: p.objet, methode: p.methode, confirmeLe: p.confirmeLe, reference: p.referenceExterne } : null,
     inscription: ins ? { matricule: ins.i.matricule, niveau: ins.i.niveau, anneeUniversitaire: ins.i.anneeUniversitaire, parcours: ins.parcours } : null };
+}
+
+// Fiche d'inscription imprimable (à signer puis à déposer comme pièce FICHE_INSCRIPTION_SIGNEE)
+export async function ficheInscription(session: Session, id: string) {
+  const [r] = await db.select({ i: inscriptions, parcours: parcours.nom, u: utilisateurs, universite: universites.nom, sigle: universites.sigle })
+    .from(inscriptions).innerJoin(parcours, eq(inscriptions.parcoursId, parcours.id))
+    .innerJoin(utilisateurs, eq(inscriptions.etudiantId, utilisateurs.id)).innerJoin(universites, eq(inscriptions.universiteId, universites.id))
+    .where(and(eq(inscriptions.id, id), eq(inscriptions.etudiantId, session.id)));
+  if (!r) throw Introuvable("Inscription introuvable");
+  return { ...r.i, parcours: r.parcours, universite: r.universite, sigle: r.sigle, etudiant: profilPublic(r.u) };
 }

@@ -1,0 +1,22 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC21 Déposer des pièces justificatives
+actor "Candidat / Étudiant" as U
+participant "UniMada" as S <<système>>
+U -> S : ouvrirPieces(candidature | inscription)
+S --> U : liste des pièces attendues et déjà déposées
+U -> S : deposerPiece(type, fichier)
+alt format PDF/JPG/PNG, ≤ 5 Mo, dossier encore modifiable
+  S -> S : ranger le fichier (dossier de l'université)
+remplacer la pièce du même type
+  S --> U : pièce DEPOSEE
+else format ou taille invalides
+  S --> U : « PDF, JPG ou PNG, 5 Mo maximum »
+else dossier déjà examiné
+  S --> U : dépôt impossible
+end
+@enduml

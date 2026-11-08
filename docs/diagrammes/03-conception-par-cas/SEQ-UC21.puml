@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC21 Déposer des pièces justificatives
+actor "Candidat / Étudiant" as A
+boundary "PagePieces" as V
+control "PieceController" as C
+control "PieceService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : choisir le type de pièce et le fichier
+V -> C : POST /api/moi/pieces (multipart : type, candidatureId | inscriptionId, fichier)
+C -> C : multer : fichier temporaire, 5 Mo max
+C -> SV : deposer(session, cible, type, fichier)
+SV -> SV : vérifier format (PDF, JPG, PNG)
+SV -> DB : dossier du candidat encore modifiable ?
+alt valide
+  SV -> SV : déplacer vers uploads/<universiteId>/<uuid>
+  SV -> DB : delete pièce du même type (remplacement) ; insert pieceJustificative (DEPOSEE)
+  C --> V : 201 pièce
+else invalide
+  SV -> SV : supprimer le fichier temporaire
+  C --> V : 400 / 413 / 422 message
+end
+@enduml

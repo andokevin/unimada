@@ -9,8 +9,9 @@ Rôles : `SUPER_ADMIN`, `ADMIN_UNIV`, `SCOLARITE`, `COMMUNICATION`, `CANDIDAT`, 
 ## Public (sans connexion)
 | Méthode | Route | Rôle |
 |---|---|---|
-| GET | `/public/u/:slug` | Vitrine : `{ universite, formations[], concours[], publications[], faq[] }` |
+| GET | `/public/u/:slug` | Vitrine : `{ universite (avec historique, anneeFondation, adresse, siteWeb), formations[] (mention, mentionDescription, parcours, description), concours[], publications[], faq[] }` |
 | GET | `/public/u/:slug/concours/:id` | Détail d'un concours, avec `inscriptionsOuvertes: boolean` |
+| GET | `/public/u/:slug/parcours/:id` | Page parcours : `description, debouches, conditionsAdmission, mention, mentionDescription, concours[]` |
 | GET | `/public/u/:slug/publications/:id` | Une publication publique (les résultats de concours sont du texte multi-lignes) |
 | POST | `/public/u/:slug/concours/:id/candidatures` | `{ nom, prenom, dateNaissance, email, telephone (034xxxxxxx), motDePasse (≥ 8), serieBac, anneeBac }` → `{ candidature, jeton, utilisateur }` |
 | POST | `/public/u/:slug/questions` | `{ nom, email, sujet, message (≥ 10) }` ; limité à 5 par heure (429) |
@@ -22,10 +23,13 @@ Rôles : `SUPER_ADMIN`, `ADMIN_UNIV`, `SCOLARITE`, `COMMUNICATION`, `CANDIDAT`, 
 | GET | `/auth/moi` | `{ utilisateur, universite }` |
 
 ## Espace candidat / étudiant (CANDIDAT, ETUDIANT)
-| GET | `/moi/dossier` | `{ utilisateur, universite, candidatures[], inscriptions[], paiements[], documents[], publications[] }` |
+| GET | `/moi/dossier` | `{ utilisateur, universite, candidatures[], inscriptions[], paiements[], documents[], pieces[], publications[] }` |
 |---|---|---|
 | GET | `/moi/documents/:id` | Document détaillé (reçu ou certificat) pour la page imprimable avec QR code |
-| POST | `/moi/inscriptions` | `{ candidatureId, adresse, contactUrgence }` → inscription (puis paiement) |
+| POST | `/moi/inscriptions` | Fiche d'inscription `{ candidatureId, sexe (M\|F), lieuNaissance, nationalite, nomPere?, nomMere?, etablissementOrigine, adresse, contactUrgence }` → inscription |
+| GET | `/moi/inscriptions/:id/fiche` | Données de la fiche d'inscription imprimable (à signer) |
+| POST | `/moi/pieces` | **multipart/form-data** : `fichier` (PDF/JPG/PNG ≤ 5 Mo), `type`, et `candidatureId` OU `inscriptionId`. Types candidature : ACTE_NAISSANCE, CIN, RELEVE_NOTES_BAC, DIPLOME_BAC ; inscription : PHOTO_IDENTITE, FICHE_INSCRIPTION_SIGNEE. Remplace la pièce du même type. |
+| GET | `/moi/pieces` · `/moi/pieces/:id/fichier` | Mes pièces (statut DEPOSEE / VALIDEE / REFUSEE + motifRefus) · le fichier |
 | POST | `/paiements` | `{ candidatureId }` ou `{ inscriptionId }` → `{ paiementId, url }`. **Rediriger** vers `url` (page Papi). |
 | POST | `/paiements/:id/retour` | À appeler UNE fois en arrivant sur `/paiement/retour?paiement=<id>` |
 | GET | `/paiements/:id` | `{ statut: EN_ATTENTE \| REUSSI \| ECHOUE \| ANOMALIE, recuId, ... }`. À interroger toutes les 2 s, 60 s au plus. |
@@ -36,7 +40,9 @@ Rôles : `SUPER_ADMIN`, `ADMIN_UNIV`, `SCOLARITE`, `COMMUNICATION`, `CANDIDAT`, 
 | GET/PUT | `/concours/:id` | Détail / modification (brouillon seulement) |
 | POST | `/concours/:id/publier` · `/concours/:id/cloturer` | Changement de statut |
 | GET | `/concours/:id/candidatures?statut=` | Candidatures avec nom, email, note, rang |
-| POST | `/concours/candidatures/:cid/decision` | `{ decision: VALIDEE \| REJETEE, motif? }` |
+| GET | `/pieces/candidatures/:cid` | `{ pieces[], manquantes[] }` d'une candidature |
+| GET | `/pieces/:id/fichier` · POST `/pieces/:id/decision` `{ statut: VALIDEE \| REFUSEE, motif? }` | Voir / contrôler une pièce |
+| POST | `/concours/candidatures/:cid/decision` | `{ decision: VALIDEE \| REJETEE, motif? }` — VALIDEE refusée (422) si le dossier est incomplet |
 | PUT | `/concours/:id/notes` | `{ notes: [{ candidatureId, note (0–20) \| null }] }` → liste reclassée |
 | POST | `/concours/:id/resultats` | Publie les résultats → `{ admis, listeAttente }` |
 | GET | `/gestion/tableau-de-bord` | Indicateurs + `parConcours[]` |
@@ -61,8 +67,8 @@ Rôles : `SUPER_ADMIN`, `ADMIN_UNIV`, `SCOLARITE`, `COMMUNICATION`, `CANDIDAT`, 
 | GET/POST | `/admin/universites` (SUPER_ADMIN) | Création : `{ nom, sigle, slug, type, emailContact?, admin: { nom, prenom, email } }` → `{ universite, motDePasseProvisoire }` |
 |---|---|---|
 | PATCH | `/admin/universites/:id/statut` `{ statut: ACTIVE \| SUSPENDUE }` | |
-| PATCH | `/admin/universite` (ADMIN_UNIV) | `{ nom?, presentation?, emailContact?, telephoneContact?, logoUrl? }` |
-| POST | `/admin/mentions` `{ code, nom }` · `/admin/parcours` `{ mentionId, code, nom }` ; DELETE `/admin/parcours/:id` | |
+| PATCH | `/admin/universite` (ADMIN_UNIV) | `{ nom?, presentation?, historique?, anneeFondation?, adresse?, siteWeb?, emailContact?, telephoneContact?, logoUrl? }` |
+| POST | `/admin/mentions` `{ code, nom, description? }` · `/admin/parcours` `{ mentionId, code, nom, description?, debouches?, conditionsAdmission? }` ; PATCH `/admin/mentions/:id`, `/admin/parcours/:id` (mêmes champs) ; DELETE `/admin/parcours/:id` | |
 | GET/POST | `/admin/personnel` `{ nom, prenom, email, role: SCOLARITE \| COMMUNICATION }` ; PATCH `/admin/personnel/:id` `{ actif }` | |
 
 Comptes de démonstration (`pnpm db:seed`), avec le mot de passe `Unimada2026!` : `superadmin@unimada.mg`, `admin@eni.mg`, `scolarite@eni.mg`, `com@eni.mg` (et les mêmes comptes en `@ist.mg`). Vitrines : `/u/eni` et `/u/ist`.

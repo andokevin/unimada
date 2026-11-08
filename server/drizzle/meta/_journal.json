@@ -15,6 +15,13 @@
       "when": 1794174533363,
       "tag": "0001_rls_multitenant",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794179520072,
+      "tag": "0002_pieces_et_infos",
+      "breakpoints": true
     }
   ]
 }

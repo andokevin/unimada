@@ -5,6 +5,7 @@ import { envoyerSansAttendre, gabarit } from "../../lib/brevo.js";
 import { Introuvable, RegleMetier } from "../../lib/erreurs.js";
 import { MONTANT_MINIMUM } from "../../lib/papi.js";
 import { parcoursDeLUniversite } from "../administration/administration.service.js";
+import { verifierDossierComplet } from "../pieces/pieces.service.js";
 import { env } from "../../config/env.js";
 
 export type DonneesConcours = {
@@ -98,6 +99,7 @@ export async function decider(universiteId: string, id: string, decision: "VALID
   // RG08 : seule une candidature payée est étudiée
   if (!["PAYEE", "VALIDEE", "REJETEE"].includes(c.statut)) throw RegleMetier("Cette candidature n'est pas payée");
   if (decision === "REJETEE" && !motif) throw RegleMetier("Le motif du rejet est obligatoire");
+  if (decision === "VALIDEE") await verifierDossierComplet(c.id, null); // RG26
   const [m] = await db.update(candidatures)
     .set({ statut: decision, motifRejet: decision === "REJETEE" ? motif : null, note: null, rang: null })
     .where(eq(candidatures.id, id)).returning();

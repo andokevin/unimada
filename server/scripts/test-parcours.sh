@@ -9,6 +9,10 @@ ok() { echo "✔ $1"; }
 connexion() { j -X POST $API/auth/connexion -d "{\"email\":\"$1\",\"motDePasse\":\"Unimada2026!\"}" | jq -r .jeton; }
 
 # Payer via le faux Papi : récupère le lien, simule le clic sur le bouton choisi
+# Déposer une pièce justificative (UC21) : $1 jeton, $2 type, $3 champ (candidatureId|inscriptionId), $4 id
+PDF=/tmp/piece-test.pdf; printf '%%PDF-1.4\n%%test\n' > $PDF
+deposer() { curl -s -H "Authorization: Bearer $1" -F "type=$2" -F "$3=$4" -F "fichier=@$PDF;type=application/pdf" $API/moi/pieces | jq -r .statut; }
+
 payer() { # $1 jeton, $2 corps JSON de la cible, $3 SUCCESS|FAILED|MAUVAIS_MONTANT
   local r url id
   r=$(j -X POST $API/paiements -H "Authorization: Bearer $1" -d "$2")
@@ -33,6 +37,12 @@ for i in 1 2 3 4; do
   S=$(payer "$T" "{\"candidatureId\":\"$C\"}" SUCCESS); ok "UC07 candidature $(echo "$R" | jq -r .candidature.numeroDossier) + UC08/09 paiement → $S"
 done
 
+# UC21 : pièces obligatoires (RG26) — sans elles, la validation est refusée
+T0=${CANDS[0]%|*}; C0=${CANDS[0]#*|}
+ok "RG26 validation sans pièces → $(j -X POST $API/concours/candidatures/$C0/decision -H "Authorization: Bearer $SCO" -d '{"decision":"VALIDEE"}' | jq -r .code)"
+for c in "${CANDS[@]}"; do for t in ACTE_NAISSANCE CIN RELEVE_NOTES_BAC DIPLOME_BAC; do deposer "${c%|*}" $t candidatureId "${c#*|}" >/dev/null; done; done
+ok "UC21 pièces du candidat 1 : $(j $API/pieces/candidatures/$C0 -H "Authorization: Bearer $SCO" | jq -c '{pieces:(.pieces|length),manquantes}')"
+
 # UC10 : valider, noter, publier
 for c in "${CANDS[@]}"; do j -X POST $API/concours/candidatures/${c#*|}/decision -H "Authorization: Bearer $SCO" -d '{"decision":"VALIDEE"}' >/dev/null; done
 NOTES=$(printf '%s\n' "${CANDS[@]}" | awk -F'|' 'BEGIN{n[1]=15;n[2]=12;n[3]=8;n[4]=17} {printf "%s{\"candidatureId\":\"%s\",\"note\":%s}", (NR>1?",":""), $2, n[NR]}')
@@ -42,7 +52,9 @@ ok "UC10 publication : $(j -X POST $API/concours/$CONCOURS/resultats -H "Authori
 
 # UC11 : le 1er candidat (admis) s'inscrit puis paie
 T1=${CANDS[0]%|*}; C1=${CANDS[0]#*|}
-I=$(j -X POST $API/moi/inscriptions -H "Authorization: Bearer $T1" -d "{\"candidatureId\":\"$C1\",\"adresse\":\"Lot II A Fianarantsoa\",\"contactUrgence\":\"Parent 0340000000\"}" | jq -r .id)
+I=$(j -X POST $API/moi/inscriptions -H "Authorization: Bearer $T1" -d "{\"candidatureId\":\"$C1\",\"sexe\":\"M\",\"lieuNaissance\":\"Fianarantsoa\",\"nationalite\":\"Malagasy\",\"etablissementOrigine\":\"Lycée Raherivelo\",\"adresse\":\"Lot II A Fianarantsoa\",\"contactUrgence\":\"Parent 0340000000\"}" | jq -r .id)
+ok "RG26 paiement inscription sans pièces → $(j -X POST $API/paiements -H "Authorization: Bearer $T1" -d "{\"inscriptionId\":\"$I\"}" | jq -r .code)"
+deposer "$T1" PHOTO_IDENTITE inscriptionId "$I" >/dev/null; deposer "$T1" FICHE_INSCRIPTION_SIGNEE inscriptionId "$I" >/dev/null
 ok "UC11 inscription + paiement → $(payer "$T1" "{\"inscriptionId\":\"$I\"}" SUCCESS)"
 D=$(j $API/moi/dossier -H "Authorization: Bearer $T1")
 ok "UC12 matricule $(echo "$D" | jq -r '.inscriptions[0].matricule'), documents : $(echo "$D" | jq -r '[.documents[].type]|join(", ")')"

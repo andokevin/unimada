@@ -7,11 +7,11 @@ Tous les diagrammes sont dans `diagrammes/` en **PNG**, prêts à insérer dans 
 | Canevas | Fichier(s) |
 |---|---|
 | 5.4.1 Diagramme des cas d'utilisation | `01-cas-utilisation.png` (+ `.drawio`, `.xmi`) |
-| 5.4.4 DSS pour chaque cas | `02-sequences-systeme/DSS-UC01.png` … `DSS-UC20.png` |
+| 5.4.4 DSS pour chaque cas | `02-sequences-systeme/DSS-UC01.png` … `DSS-UC21.png` |
 | 5.6 Modélisation du domaine | `05-modele-du-domaine.png` |
 | 6.1 Architecture système | `07-architecture.png` |
-| 6.2 Séquence de conception pour chaque cas | `03-conception-par-cas/SEQ-UC01.png` … `SEQ-UC20.png` |
-| 6.3 Classes de conception pour chaque cas | `03-conception-par-cas/CLS-UC01.png` … `CLS-UC20.png` |
+| 6.2 Séquence de conception pour chaque cas | `03-conception-par-cas/SEQ-UC01.png` … `SEQ-UC21.png` |
+| 6.3 Classes de conception pour chaque cas | `03-conception-par-cas/CLS-UC01.png` … `CLS-UC21.png` |
 | 6.4 Classes de conception global | `06-classes-conception-globale.png` (+ `.xmi`) |
 | 6.5 Diagramme de paquetage | `08-paquetages.png` |
 | 6.6 Diagramme de déploiement | `09-deploiement.png` |
@@ -43,6 +43,7 @@ Puis viennent le codage, les tests et la recette.
 | Multitenant | base et schéma partagés, colonne `universite_id` sur chaque table. Le tenant vient **du jeton** (back-office) ou du **slug** (vitrine), jamais d'un paramètre libre. Il y a **deux niveaux d'isolation** : le filtre applicatif et la **Row-Level Security PostgreSQL** (`ENABLE` + `FORCE`, rôle applicatif non superutilisateur, `app.universite_id` fixé par requête grâce à `AsyncLocalStorage`). |
 | Paiement | Papi.mg, API `payment-links` (en-tête `Token`), webhook vérifié par jeton secret haché et `notificationToken` |
 | Emails | Brevo, API transactionnelle `POST /v3/smtp/email` (en-tête `api-key`), plan gratuit de 300 emails par jour |
+| Fichiers déposés | Multer (multipart), PDF / JPG / PNG ≤ 5 Mo, rangés dans `uploads/<universiteId>/` (un dossier par université) |
 | Exports | ExcelJS (`.xlsx`) ; CSV en UTF-8 avec BOM et séparateur `;` |
 | Documents vérifiables | code de vérification aléatoire, QR code (bibliothèque `qrcode`) vers `/verifier/:code` |
 | Sécurité | HTTPS, Helmet, CORS limité au front, limiteur de requêtes (connexion, questions des visiteurs), secrets dans `.env` |

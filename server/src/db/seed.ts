@@ -9,6 +9,8 @@ async function creerUniversite(nom: string, sigle: string, slug: string, type: "
   const [u] = await db.insert(universites).values({
     nom, sigle, slug, type, emailContact: `contact@${slug}.mg`, telephoneContact: "034 00 000 00",
     presentation: `${nom} forme des professionnels compétents au service de Madagascar.`,
+    historique: `${nom} a été fondée pour répondre au besoin de cadres qualifiés à Madagascar. Depuis sa création, elle a formé des milliers de diplômés aujourd'hui en poste dans les administrations, les entreprises et la recherche.`,
+    anneeFondation: slug === "eni" ? 1983 : 2005, adresse: "Fianarantsoa, Madagascar", siteWeb: `https://${slug}.unimada.mg`,
   }).returning();
   const comptes = await db.insert(utilisateurs).values([
     { universiteId: u.id, nom: "RAKOTO", prenom: "Admin", email: `admin@${slug}.mg`, motDePasseHash: hash, role: "ADMIN_UNIV" },
@@ -29,11 +31,13 @@ async function main() {
 
     const { u, com } = await creerUniversite("École Nationale d'Informatique (démo)", "ENI", "eni", "PUBLIQUE", hash);
     const [info, mgmt] = await db.insert(mentions).values([
-      { universiteId: u.id, code: "INFO", nom: "Informatique" },
-      { universiteId: u.id, code: "MGMT", nom: "Management des SI" },
+      { universiteId: u.id, code: "INFO", nom: "Informatique", description: "Formation aux sciences et technologies du numérique, de la licence au master." },
+      { universiteId: u.id, code: "MGMT", nom: "Management des SI", description: "Gestion et administration des systèmes d'information." },
     ]).returning();
     const [ig, gb] = await db.insert(parcours).values([
-      { mentionId: info.id, code: "IG", nom: "Informatique Générale" },
+      { mentionId: info.id, code: "IG", nom: "Informatique Générale", description: "Développement logiciel, bases de données, réseaux et systèmes.",
+        debouches: "Développeur, administrateur de bases de données, chef de projet informatique.",
+        conditionsAdmission: "Baccalauréat séries C, D ou S ; réussite au concours d'entrée." },
       { mentionId: info.id, code: "GB", nom: "Génie logiciel et Base de données" },
       { mentionId: mgmt.id, code: "ASR", nom: "Administration des Systèmes et Réseaux" },
     ]).returning();

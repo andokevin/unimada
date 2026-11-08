@@ -17,6 +17,10 @@ class Universite {
   universiteEmailContact
   universiteTelephoneContact
   universiteLogoUrl
+  universiteHistorique
+  universiteAnneeFondation
+  universiteAdresse
+  universiteSiteWeb
   universiteStatut
   universiteCreeLe
 }
@@ -36,11 +40,15 @@ class Mention {
   mentionId
   mentionCode
   mentionNom
+  mentionDescription
 }
 class Parcours {
   parcoursId
   parcoursCode
   parcoursNom
+  parcoursDescription
+  parcoursDebouches
+  parcoursConditionsAdmission
 }
 class Concours {
   concoursId
@@ -73,6 +81,12 @@ class Inscription {
   inscriptionNiveau
   inscriptionAnneeUniversitaire
   inscriptionMatricule
+  inscriptionSexe
+  inscriptionLieuNaissance
+  inscriptionNationalite
+  inscriptionNomPere
+  inscriptionNomMere
+  inscriptionEtablissementOrigine
   inscriptionAdresse
   inscriptionContactUrgence
   inscriptionStatut
@@ -153,6 +167,17 @@ class JournalExport {
   journalExportNbLignes
   journalExportCreeLe
 }
+class PieceJustificative {
+  pieceJustificativeId
+  pieceJustificativeType
+  pieceJustificativeNomFichier
+  pieceJustificativeTypeMime
+  pieceJustificativeTaille
+  pieceJustificativeChemin
+  pieceJustificativeStatut
+  pieceJustificativeMotifRefus
+  pieceJustificativeDeposeLe
+}
 Universite "1" -- "*" Utilisateur : emploie / accueille
 Universite "1" *-- "*" Mention
 Mention "1" *-- "*" Parcours
@@ -181,4 +206,7 @@ Utilisateur "1" -- "*" CampagneEmail : envoie
 Concours "0..1" -- "*" CampagneEmail : cible
 Parcours "0..1" -- "*" CampagneEmail : cible
 Utilisateur "1" -- "*" JournalExport : exporte
+Utilisateur "1" -- "*" PieceJustificative : dépose
+Candidature "0..1" *-- "*" PieceJustificative : justifie
+Inscription "0..1" *-- "*" PieceJustificative : justifie
 @enduml

@@ -67,16 +67,16 @@ export async function structure(universiteId: string) {
 }
 
 export async function modifierUniversite(universiteId: string, d: Partial<typeof universites.$inferInsert>) {
-  const { nom, presentation, emailContact, telephoneContact, logoUrl } = d;
+  const { nom, presentation, emailContact, telephoneContact, logoUrl, historique, anneeFondation, adresse, siteWeb } = d;
   const [u] = await db.update(universites)
-    .set({ nom, presentation, emailContact, telephoneContact, logoUrl })
+    .set({ nom, presentation, emailContact, telephoneContact, logoUrl, historique, anneeFondation, adresse, siteWeb })
     .where(eq(universites.id, universiteId)).returning();
   return u;
 }
 
-export async function creerMention(universiteId: string, d: { code: string; nom: string }) {
+export async function creerMention(universiteId: string, d: { code: string; nom: string; description?: string }) {
   try {
-    const [m] = await db.insert(mentions).values({ universiteId, code: d.code.toUpperCase(), nom: d.nom }).returning();
+    const [m] = await db.insert(mentions).values({ universiteId, code: d.code.toUpperCase(), nom: d.nom, description: d.description ?? "" }).returning();
     return m;
   } catch (err) {
     if (estDoublon(err)) throw Conflit("Ce code de mention existe déjà"); // RG04
@@ -84,16 +84,30 @@ export async function creerMention(universiteId: string, d: { code: string; nom:
   }
 }
 
-export async function creerParcours(universiteId: string, d: { mentionId: string; code: string; nom: string }) {
+export type InfosParcours = { description?: string; debouches?: string; conditionsAdmission?: string };
+export async function creerParcours(universiteId: string, d: { mentionId: string; code: string; nom: string } & InfosParcours) {
   const m = await db.query.mentions.findFirst({ where: and(eq(mentions.id, d.mentionId), eq(mentions.universiteId, universiteId)) });
   if (!m) throw Introuvable("Mention introuvable");
   try {
-    const [p] = await db.insert(parcours).values({ mentionId: m.id, code: d.code.toUpperCase(), nom: d.nom }).returning();
+    const [p] = await db.insert(parcours).values({ mentionId: m.id, code: d.code.toUpperCase(), nom: d.nom,
+      description: d.description ?? "", debouches: d.debouches ?? "", conditionsAdmission: d.conditionsAdmission ?? "" }).returning();
     return p;
   } catch (err) {
     if (estDoublon(err)) throw Conflit("Ce code de parcours existe déjà dans la mention"); // RG04
     throw err;
   }
+}
+
+export async function modifierMention(universiteId: string, id: string, d: { nom?: string; description?: string }) {
+  const [m] = await db.update(mentions).set(d).where(and(eq(mentions.id, id), eq(mentions.universiteId, universiteId))).returning();
+  if (!m) throw Introuvable("Mention introuvable");
+  return m;
+}
+
+export async function modifierParcours(universiteId: string, id: string, d: { nom?: string } & InfosParcours) {
+  const p = await parcoursDeLUniversite(universiteId, id);
+  const [m] = await db.update(parcours).set(d).where(eq(parcours.id, p.id)).returning();
+  return m;
 }
 
 export async function supprimerParcours(universiteId: string, id: string) {

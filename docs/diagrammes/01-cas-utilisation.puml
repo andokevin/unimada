@@ -37,6 +37,7 @@ rectangle "UniMada" {
   usecase "UC20 Répondre aux questions des visiteurs" as UC20
   usecase "UC18 Gérer la FAQ" as UC18
   usecase "UC02 Gérer les universités" as UC02
+  usecase "UC21 Déposer des pièces justificatives" as UC21
 }
 Visiteur -- UC06
 Visiteur -- UC07
@@ -69,6 +70,8 @@ UC17 -- Brevo
 UC20 -- Brevo
 UC07 ..> UC08 : <<include>>
 UC11 ..> UC08 : <<include>>
+UC07 ..> UC21 : <<include>>
+UC11 ..> UC21 : <<include>>
 UC02 ..> UC01 : <<include>>
 UC03 ..> UC01 : <<include>>
 UC04 ..> UC01 : <<include>>

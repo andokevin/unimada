@@ -12,12 +12,13 @@ control "InscriptionService" as SV
 database "Drizzle ORM / PostgreSQL (RLS)" as DB
 note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
 A -> V : compléter le dossier
-V -> C : POST /api/moi/inscriptions
-C -> SV : creer(utilisateur, candidatureId, dto)
+V -> C : POST /api/moi/inscriptions (fiche d'inscription)
+C -> SV : creer(utilisateur, candidatureId, fiche)
 SV -> DB : candidature (ADMIS, résultats publiés, appartient à l'utilisateur)
 SV -> DB : inscription.create(EN_ATTENTE_PAIEMENT)
 C --> V : 201 inscription
-V -> V : lancer UC08 (paiement des frais d'inscription)
+V -> V : imprimer la fiche, la signer, déposer photo + fiche (UC21)
+V -> V : lancer UC08 (paiement refusé tant que les pièces manquent, RG26)
 note over SV, DB : à la confirmation (UC09) : valider(tx) →\nmatricule, rôle ETUDIANT, certificat
 V --> A : matricule + certificat
 @enduml

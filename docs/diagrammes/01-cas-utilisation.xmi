@@ -33,12 +33,14 @@
 </packagedElement>
 <packagedElement xmi:type="uml:UseCase" xmi:id="U_UC07" name="UC07 S'inscrire à un concours">
 <include xmi:type="uml:Include" xmi:id="I_UC07_UC08" includingCase="U_UC07" addition="U_UC08"/>
+<include xmi:type="uml:Include" xmi:id="I_UC07_UC21" includingCase="U_UC07" addition="U_UC21"/>
 </packagedElement>
 <packagedElement xmi:type="uml:UseCase" xmi:id="U_UC08" name="UC08 Payer des frais en ligne">
 <extend xmi:type="uml:Extend" xmi:id="X_UC08_UC12" extendedCase="U_UC12" extension="U_UC08" extensionLocation="EP_UC12"/>
 </packagedElement>
 <packagedElement xmi:type="uml:UseCase" xmi:id="U_UC11" name="UC11 S'inscrire administrativement">
 <include xmi:type="uml:Include" xmi:id="I_UC11_UC08" includingCase="U_UC11" addition="U_UC08"/>
+<include xmi:type="uml:Include" xmi:id="I_UC11_UC21" includingCase="U_UC11" addition="U_UC21"/>
 <include xmi:type="uml:Include" xmi:id="I_UC11_UC01" includingCase="U_UC11" addition="U_UC01"/>
 </packagedElement>
 <packagedElement xmi:type="uml:UseCase" xmi:id="U_UC12" name="UC12 Consulter son dossier et ses paiements">
@@ -83,6 +85,8 @@
 </packagedElement>
 <packagedElement xmi:type="uml:UseCase" xmi:id="U_UC02" name="UC02 Gérer les universités">
 <include xmi:type="uml:Include" xmi:id="I_UC02_UC01" includingCase="U_UC02" addition="U_UC01"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC21" name="UC21 Déposer des pièces justificatives">
 </packagedElement>
 </packagedElement>
 <packagedElement xmi:type="uml:Association" xmi:id="AS0" memberEnd="E0a E0b"><ownedEnd xmi:type="uml:Property" xmi:id="E0a" type="A_Visiteur" association="AS0"/><ownedEnd xmi:type="uml:Property" xmi:id="E0b" type="U_UC06" association="AS0"/></packagedElement>

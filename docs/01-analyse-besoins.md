@@ -40,7 +40,7 @@ Le paiement n'est jamais validé sur la simple parole du navigateur : il est con
 |---|---|---|
 | F1 | Authentification (email + mot de passe, JWT), rôles et isolation par université | Tous |
 | F2 | Création, suspension et réactivation des universités clientes (tenants), avec leur premier administrateur | Super-admin |
-| F3 | Paramétrage de l'université : informations, mentions, parcours | Administrateur université |
+| F3 | Paramétrage de l'université : informations, **historique**, année de fondation, adresse, site web ; mentions (filières) et parcours avec **description, débouchés et conditions d'admission** | Administrateur université |
 | F4 | Gestion des comptes du service scolarité | Administrateur université |
 | F5 | Gestion des concours : parcours, niveau, année, places, dates, **frais de concours** et **frais d'inscription**, ouverture et clôture | Scolarité |
 | F6 | **Vitrine publique** de l'université : présentation, formations, concours ouverts | Visiteur |
@@ -58,6 +58,9 @@ Le paiement n'est jamais validé sur la simple parole du navigateur : il est con
 | F18 | **Publication publique des résultats d'un concours** : page de résultats (admis, liste d'attente) générée automatiquement sur la vitrine | Scolarité |
 | F19 | **Emails groupés** : message à une cible (tous les étudiants, un parcours, un niveau, les candidats ou les admis d'un concours), envoyé via Brevo, avec historique et compteurs envoyés / échoués | Communication / Scolarité |
 | F20 | **FAQ** de l'université : questions et réponses ordonnées, affichées sur la vitrine | Communication |
+| F22 | **Dépôt des pièces justificatives** (PDF, JPG ou PNG, 5 Mo maximum) : pour la candidature, l'**acte de naissance**, la **CIN**, le **relevé de notes du bac** et le **diplôme (ou l'attestation) du bac** ; pour l'inscription, la **photo d'identité** et la **fiche d'inscription signée** | Candidat / Étudiant |
+| F23 | **Fiche d'inscription** : formulaire complet (sexe, lieu de naissance, nationalité, parents, établissement d'origine, adresse, personne à contacter), version imprimable à signer | Candidat admis |
+| F24 | **Contrôle des pièces** par la scolarité : consultation, validation ou refus motivé de chaque pièce ; un dossier incomplet ne peut pas être validé | Scolarité |
 | F21 | **Questions des visiteurs** : formulaire de contact sur la vitrine ; l'université répond depuis la plateforme (réponse envoyée par email) et peut ajouter la question à la FAQ | Visiteur / Communication |
 
 **Reporté (perspectives) :** notes LMD et délibérations (M3), cours (M4), TP (M5), messagerie (M6), examens en ligne, visio, encadrement, IA (M8 à M12), abonnements des universités, PWA hors ligne, SMS, langue malgache.
@@ -90,11 +93,11 @@ Le paiement n'est jamais validé sur la simple parole du navigateur : il est con
 | UC04 | Gérer les comptes du personnel | Administrateur université | «include» UC01 |
 | UC05 | Gérer les concours | Agent de scolarité | «include» UC01 |
 | UC06 | Consulter la vitrine publique | Visiteur | — |
-| UC07 | S'inscrire à un concours | Visiteur (devient Candidat), Brevo | «include» UC08 |
+| UC07 | S'inscrire à un concours | Visiteur (devient Candidat), Brevo | «include» UC21, «include» UC08 |
 | UC08 | Payer des frais en ligne | Candidat, Étudiant, Papi | «extend» UC12 |
 | UC09 | Recevoir la confirmation de paiement | Papi (déclencheur), Brevo | — |
 | UC10 | Traiter les candidatures et publier les résultats | Agent de scolarité, Brevo | «include» UC01 |
-| UC11 | S'inscrire administrativement | Candidat (admis), Brevo | «include» UC01, «include» UC08 |
+| UC11 | S'inscrire administrativement | Candidat (admis), Brevo | «include» UC01, «include» UC21, «include» UC08 |
 | UC12 | Consulter son dossier et ses paiements | Candidat, Étudiant | «include» UC01 |
 | UC13 | Vérifier un document | Visiteur | — |
 | UC14 | Suivre le tableau de bord et les encaissements | Agent de scolarité | «include» UC01 |
@@ -103,6 +106,7 @@ Le paiement n'est jamais validé sur la simple parole du navigateur : il est con
 | UC17 | Envoyer un email groupé | Chargé de communication, Agent de scolarité, Brevo | «include» UC01 |
 | UC18 | Gérer la FAQ | Chargé de communication | «include» UC01 |
 | UC19 | Poser une question à l'université | Visiteur | — |
+| UC21 | Déposer des pièces justificatives | Candidat, Étudiant | (inclus par UC07 et UC11) |
 | UC20 | Répondre aux questions des visiteurs | Chargé de communication, Brevo | «include» UC01 ; UC18 «extend» UC20 |
 
 Lecture des liens :
@@ -115,7 +119,7 @@ Lecture des liens :
 
 | Priorité | Cas | Justification |
 |---|---|---|
-| **Haute** | UC01, UC05, UC06, UC07, UC08, UC09, UC10, UC11 | Le flux de valeur : concours → paiement → résultat → inscription → paiement |
+| **Haute** | UC01, UC05, UC06, UC07, UC21, UC08, UC09, UC10, UC11 | Le flux de valeur : concours → paiement → résultat → inscription → paiement |
 | **Moyenne** | UC12, UC13, UC14, UC15, UC16, UC17, UC19, UC20, UC03 | Suivi, preuve, pilotage et communication |
 | **Basse** | UC02, UC04, UC18 | Administration (données initiales possibles par script) et contenu secondaire de la vitrine |
 
@@ -148,9 +152,9 @@ Lecture des liens :
 ### UC03 — Paramétrer l'université
 - **Acteur :** Administrateur université
 - **Scénario nominal :**
-  1. L'administrateur modifie les informations de l'université (présentation, contact, logo).
-  2. Il ajoute ou modifie des mentions (code, nom).
-  3. Il ajoute ou modifie des parcours dans une mention.
+  1. L'administrateur modifie les informations de l'université : présentation, **historique**, année de fondation, adresse, site web, contact, logo.
+  2. Il ajoute ou modifie des mentions (filières) : code, nom, description.
+  3. Il ajoute ou modifie des parcours dans une mention : code, nom, description, **débouchés**, **conditions d'admission**.
   4. Le système enregistre, en vérifiant l'unicité des codes dans l'université.
 - **Alternatif :** 4a. Un parcours utilisé par un concours ne peut pas être supprimé.
 
@@ -181,7 +185,7 @@ Lecture des liens :
      - les concours OUVERTS (dates, places, frais) ;
      - les publications d'audience PUBLIC (épinglées en premier) et les résultats de concours publiés ;
      - la FAQ et le formulaire « Poser une question ».
-  3. Le visiteur ouvre le détail d'un concours et clique sur « S'inscrire », ou ouvre une publication, ou consulte une page de résultats.
+  3. Le visiteur ouvre la page d'un parcours (description, débouchés, conditions d'admission, concours ouverts), le détail d'un concours puis « S'inscrire », une publication ou une page de résultats.
 - **Variante :** un utilisateur connecté (candidat, étudiant) voit en plus les publications qui le ciblent, par exemple « Étudiants L1 Informatique ».
 - **Exception :** 1a. Université inconnue ou suspendue : page « introuvable ».
 
@@ -193,7 +197,8 @@ Lecture des liens :
   2. Le système vérifie les données et l'absence de candidature déjà faite par cet email à ce concours.
   3. Le système crée le compte candidat (s'il n'existe pas) et la candidature, avec un numéro de dossier unique (statut EN_ATTENTE_PAIEMENT).
   4. Le système envoie l'email « Candidature enregistrée » (Brevo).
-  5. Le système enchaîne sur le paiement des frais de concours (UC08).
+  5. Le candidat dépose ses pièces justificatives (UC21) : acte de naissance, CIN, relevé de notes du bac, diplôme ou attestation du bac.
+  6. Le système enchaîne sur le paiement des frais de concours (UC08).
 - **Alternatifs :** 2a. Candidature déjà existante : le système propose de se connecter pour la reprendre. 2b. Concours clos : refus.
 - **Postcondition :** la candidature existe. Elle ne sera étudiée qu'une fois payée.
 
@@ -242,7 +247,7 @@ Lecture des liens :
 - **Acteurs :** Agent de scolarité (principal), Brevo (secondaire)
 - **Scénario nominal :**
   1. L'agent ouvre un concours. Le système liste les candidatures PAYEES.
-  2. L'agent valide ou rejette chaque dossier, avec un motif en cas de rejet.
+  2. Pour chaque dossier, l'agent consulte les pièces justificatives, valide ou refuse chaque pièce (avec un motif), puis valide le dossier (seulement s'il est complet, RG26) ou le rejette avec un motif.
   3. Après l'épreuve, l'agent saisit la note de chaque candidat validé.
   4. Le système classe les candidats par note décroissante et propose : ADMIS jusqu'au nombre de places, puis LISTE_ATTENTE, puis NON_ADMIS sous la note minimale.
   5. L'agent ajuste si besoin, puis clique sur « Publier les résultats ».
@@ -256,10 +261,11 @@ Lecture des liens :
 - **Précondition :** la candidature est ADMIS et les résultats sont publiés.
 - **Scénario nominal :**
   1. Le candidat clique sur « Finaliser mon inscription ».
-  2. Il complète son dossier : adresse, personne à contacter.
-  3. Le système crée l'Inscription (EN_ATTENTE_PAIEMENT) pour le parcours, le niveau et l'année du concours.
-  4. Le système enchaîne sur le paiement des frais d'inscription (UC08).
-  5. Après confirmation (UC09) : l'inscription est VALIDEE, le **matricule** est attribué, le compte passe au rôle ÉTUDIANT et le certificat de scolarité est généré.
+  2. Il remplit la **fiche d'inscription** : sexe, lieu de naissance, nationalité, noms du père et de la mère, établissement d'origine, adresse, personne à contacter.
+  3. Le système crée l'Inscription (EN_ATTENTE_PAIEMENT) pour le parcours, le niveau et l'année du concours, et propose la fiche imprimable.
+  4. Le candidat imprime et signe la fiche, puis dépose la fiche signée et sa photo d'identité (UC21).
+  5. Le système enchaîne sur le paiement des frais d'inscription (UC08). Ce paiement est refusé tant que les deux pièces manquent (RG26).
+  6. Après confirmation (UC09) : l'inscription est VALIDEE, le **matricule** est attribué, le compte passe au rôle ÉTUDIANT et le certificat de scolarité est généré.
 - **Alternatif :** 1a. Une inscription existe déjà pour cette candidature : reprise de cette inscription.
 - **Postcondition :** l'étudiant est inscrit pour l'année et possède son certificat.
 
@@ -343,6 +349,17 @@ Lecture des liens :
   4. Le système enregistre la question (statut NOUVELLE) et affiche « Votre question a été envoyée, la réponse vous sera envoyée par email ».
 - **Alternatif :** 3a. Limite dépassée : message « Réessayez plus tard ».
 
+### UC21 — Déposer des pièces justificatives
+- **Acteurs :** Candidat ou Étudiant
+- **Précondition :** le dossier concerné (candidature EN_ATTENTE_PAIEMENT ou PAYEE ; inscription EN_ATTENTE_PAIEMENT) appartient à l'utilisateur.
+- **Scénario nominal :**
+  1. L'utilisateur ouvre « Mes pièces ». Le système affiche les pièces attendues, avec leur état (manquante, déposée, validée, refusée et motif).
+  2. Il choisit un type de pièce et un fichier.
+  3. Le système vérifie le format (PDF, JPG ou PNG) et la taille (5 Mo maximum).
+  4. Le système range le fichier dans le dossier de l'université (multitenant) et enregistre la pièce (statut DEPOSEE). Une pièce du même type déjà déposée est remplacée.
+- **Alternatifs :** 3a. Format ou taille invalides : refus avec message. 4a. Dossier déjà examiné (candidature validée, inscription payée) : dépôt impossible.
+- **Postcondition :** la pièce est visible par la scolarité de l'université, et par elle seule.
+
 ### UC20 — Répondre aux questions des visiteurs
 - **Acteurs :** Chargé de communication (principal), Brevo (secondaire)
 - **Scénario nominal :**
@@ -383,6 +400,8 @@ Lecture des liens :
 - **RG23** Un email groupé n'est envoyé qu'aux comptes actifs de l'université, à une seule adresse par personne (dédoublonnage), par lots, dans la limite du quota Brevo (300 par jour en plan gratuit).
 - **RG24** Une question de visiteur est limitée à 5 par heure et par adresse IP. Sa réponse est envoyée par email une seule fois. Une question REPONDUE ne peut plus être modifiée.
 - **RG25** Seules les entrées de FAQ publiées apparaissent sur la vitrine, triées par ordre croissant.
+- **RG26** Pièces obligatoires. **Candidature :** acte de naissance, CIN, relevé de notes du bac, diplôme ou attestation du bac. **Inscription :** photo d'identité et fiche d'inscription signée. Un dossier n'est complet que si chaque pièce obligatoire est déposée et non refusée. Une candidature incomplète ne peut pas être VALIDEE, et les frais d'inscription ne peuvent pas être payés tant que l'inscription est incomplète.
+- **RG27** Une pièce est un fichier PDF, JPEG ou PNG de 5 Mo maximum. Il y a un seul exemplaire par type et par dossier (un nouveau dépôt remplace l'ancien). Les fichiers sont rangés par université et ne sont accessibles qu'à leur propriétaire et à la scolarité de son université.
 
 ## 8. Dictionnaire des données (→ mémoire 5.2)
 
@@ -416,7 +435,7 @@ Les clés étrangères (`universiteId`, `concoursId`, `candidatId`…) ne figure
 | 22 | concoursDateCloture | Date de clôture des inscriptions | Date | — | Concours |
 | 23 | concoursDateEpreuve | Date de l'épreuve | Date | — | Concours |
 | 24 | concoursDateOuverture | Date d'ouverture des inscriptions | Date | — | Concours |
-| 25 | concoursDescription | Description | Texte | texte long | Concours |
+| 25 | concoursDescription | Description de le concours | Texte | texte long | Concours |
 | 26 | concoursFraisConcours | Frais de concours (Ar) | Entier | ≥ 300 | Concours |
 | 27 | concoursFraisInscription | Frais d'inscription (Ar) | Entier | ≥ 300 | Concours |
 | 28 | concoursId | Identifiant de le concours | UUID | — | Concours |
@@ -434,82 +453,105 @@ Les clés étrangères (`universiteId`, `concoursId`, `candidatId`…) ne figure
 | 40 | faqPubliee | Publiée sur la vitrine | Booléen | — | Faq |
 | 41 | faqQuestion | Question | Texte | 255 | Faq |
 | 42 | faqReponse | Réponse | Texte | texte long | Faq |
-| 43 | inscriptionAdresse | Adresse | Texte | 255 | Inscription |
+| 43 | inscriptionAdresse | Adresse de l'inscription | Texte | 255 | Inscription |
 | 44 | inscriptionAnneeUniversitaire | Année universitaire | Texte | 9 (2026-2027) | Inscription |
 | 45 | inscriptionContactUrgence | Personne à contacter | Texte | 255 | Inscription |
 | 46 | inscriptionCreeLe | Date de création de l'inscription | Date-heure | — | Inscription |
-| 47 | inscriptionId | Identifiant de l'inscription | UUID | — | Inscription |
-| 48 | inscriptionMatricule | Numéro matricule | Texte | 30, unique par université | Inscription |
-| 49 | inscriptionNiveau | Niveau de l'inscription | Énumération | L1, L2, L3, M1, M2 | Inscription |
-| 50 | inscriptionStatut | Statut de l'inscription | Énumération | EN_ATTENTE_PAIEMENT, VALIDEE, ANNULEE | Inscription |
-| 51 | inscriptionValideeLe | Date de validation | Date-heure | — | Inscription |
-| 52 | journalExportCreeLe | Date de création de l'export | Date-heure | — | JournalExport |
-| 53 | journalExportFiltres | Filtres appliqués | JSON | JSON | JournalExport |
-| 54 | journalExportFormat | Format du fichier | Énumération | XLSX, CSV | JournalExport |
-| 55 | journalExportId | Identifiant de l'export | UUID | — | JournalExport |
-| 56 | journalExportListe | Liste exportée | Énumération | CANDIDATS, ETUDIANTS | JournalExport |
-| 57 | journalExportNbLignes | Nombre de lignes exportées | Entier | ≥ 0 | JournalExport |
-| 58 | mentionCode | Code de la mention | Texte | 20 | Mention |
-| 59 | mentionId | Identifiant de la mention | UUID | — | Mention |
-| 60 | mentionNom | Nom de la mention | Texte | 150 | Mention |
-| 61 | paiementConfirmeLe | Date de confirmation | Date-heure | — | Paiement |
-| 62 | paiementCreeLe | Date de création de le paiement | Date-heure | — | Paiement |
-| 63 | paiementErreur | Motif d'échec ou d'anomalie | Texte | 255 | Paiement |
-| 64 | paiementId | Identifiant de le paiement | UUID | — | Paiement |
-| 65 | paiementJetonHash | Empreinte SHA-256 du jeton de notification | Texte | 64 | Paiement |
-| 66 | paiementMethode | Opérateur de paiement | Énumération | MVOLA, ORANGE_MONEY, AIRTEL_MONEY, CARTE | Paiement |
-| 67 | paiementMontant | Montant demandé (Ar) | Entier | ≥ 300 | Paiement |
-| 68 | paiementMontantRecu | Montant notifié par Papi (Ar) | Entier | — | Paiement |
-| 69 | paiementNotificationTokenHash | Empreinte SHA-256 du notificationToken Papi | Texte | 64 | Paiement |
-| 70 | paiementObjet | Objet de le paiement | Énumération | FRAIS_CONCOURS, FRAIS_INSCRIPTION | Paiement |
-| 71 | paiementReferenceExterne | Référence de la transaction chez Papi | Texte | 100, unique | Paiement |
-| 72 | paiementStatut | Statut de le paiement | Énumération | EN_ATTENTE, REUSSI, ECHOUE, ANOMALIE, REMBOURSE | Paiement |
-| 73 | paiementUrl | Lien de la page de paiement Papi | Texte | 500 | Paiement |
-| 74 | paiementVisiteLe | Date du retour depuis Papi | Date-heure | — | Paiement |
-| 75 | parcoursCode | Code de le parcours | Texte | 20 | Parcours |
-| 76 | parcoursId | Identifiant de le parcours | UUID | — | Parcours |
-| 77 | parcoursNom | Nom de le parcours | Texte | 150 | Parcours |
-| 78 | publicationAudience | Audience | Énumération | PUBLIC, ETUDIANTS, CANDIDATS | Publication |
-| 79 | publicationContenu | Contenu | Texte | texte long | Publication |
-| 80 | publicationCreeLe | Date de création de la publication | Date-heure | — | Publication |
-| 81 | publicationEpinglee | Épinglée | Booléen | — | Publication |
-| 82 | publicationId | Identifiant de la publication | UUID | — | Publication |
-| 83 | publicationImageUrl | Adresse de l'image | Texte | 500 | Publication |
-| 84 | publicationNiveau | Niveau de la publication | Énumération | L1, L2, L3, M1, M2 | Publication |
-| 85 | publicationPublieeLe | Date de publication | Date-heure | — | Publication |
-| 86 | publicationStatut | Statut de la publication | Énumération | BROUILLON, PUBLIEE | Publication |
-| 87 | publicationTitre | Titre | Texte | 200 | Publication |
-| 88 | publicationType | Type de la publication | Énumération | ACTUALITE, EVENEMENT, ANNONCE, RESULTAT_CONCOURS | Publication |
-| 89 | questionVisiteurEmail | Adresse email | Texte | 150, unique | QuestionVisiteur |
-| 90 | questionVisiteurId | Identifiant de la question du visiteur | UUID | — | QuestionVisiteur |
-| 91 | questionVisiteurMessage | Message | Texte | 2000 | QuestionVisiteur |
-| 92 | questionVisiteurNom | Nom de la question du visiteur | Texte | 150 | QuestionVisiteur |
-| 93 | questionVisiteurPoseeLe | Date de la question | Date-heure | — | QuestionVisiteur |
-| 94 | questionVisiteurReponduLe | Date de la réponse | Date-heure | — | QuestionVisiteur |
-| 95 | questionVisiteurReponse | Réponse | Texte | texte long | QuestionVisiteur |
-| 96 | questionVisiteurStatut | Statut de la question du visiteur | Énumération | NOUVELLE, REPONDUE, ARCHIVEE | QuestionVisiteur |
-| 97 | questionVisiteurSujet | Sujet | Texte | 150 | QuestionVisiteur |
-| 98 | universiteCreeLe | Date de création de l'université | Date-heure | — | Universite |
-| 99 | universiteEmailContact | Email de contact | Texte | 150 | Universite |
-| 100 | universiteId | Identifiant de l'université | UUID | — | Universite |
-| 101 | universiteLogoUrl | Adresse du logo | Texte | 500 | Universite |
-| 102 | universiteNom | Nom de l'université | Texte | 150 | Universite |
-| 103 | universitePresentation | Texte de présentation | Texte | texte long | Universite |
-| 104 | universiteSigle | Sigle | Texte | 20 | Universite |
-| 105 | universiteSlug | Identifiant d'URL de la vitrine | Texte | 50, unique | Universite |
-| 106 | universiteStatut | Statut de l'université | Énumération | ACTIVE, SUSPENDUE | Universite |
-| 107 | universiteTelephoneContact | Téléphone de contact | Texte | 20 | Universite |
-| 108 | universiteType | Type de l'université | Énumération | PUBLIQUE, PRIVEE | Universite |
-| 109 | utilisateurActif | Compte actif | Booléen | — | Utilisateur |
-| 110 | utilisateurCreeLe | Date de création de l'utilisateur | Date-heure | — | Utilisateur |
-| 111 | utilisateurDateNaissance | Date de naissance | Date | — | Utilisateur |
-| 112 | utilisateurEmail | Adresse email | Texte | 150, unique | Utilisateur |
-| 113 | utilisateurId | Identifiant de l'utilisateur | UUID | — | Utilisateur |
-| 114 | utilisateurMotDePasseHash | Mot de passe haché (bcrypt) | Texte | 255 | Utilisateur |
-| 115 | utilisateurNom | Nom de l'utilisateur | Texte | 150 | Utilisateur |
-| 116 | utilisateurPrenom | Prénom | Texte | 100 | Utilisateur |
-| 117 | utilisateurRole | Rôle | Énumération | SUPER_ADMIN, ADMIN_UNIV, SCOLARITE, COMMUNICATION, CANDIDAT, ETUDIANT | Utilisateur |
-| 118 | utilisateurTelephone | Téléphone | Texte | 20 | Utilisateur |
+| 47 | inscriptionEtablissementOrigine | Établissement d'origine | Texte | 150 | Inscription |
+| 48 | inscriptionId | Identifiant de l'inscription | UUID | — | Inscription |
+| 49 | inscriptionLieuNaissance | Lieu de naissance | Texte | 100 | Inscription |
+| 50 | inscriptionMatricule | Numéro matricule | Texte | 30, unique par université | Inscription |
+| 51 | inscriptionNationalite | Nationalité | Texte | 50 | Inscription |
+| 52 | inscriptionNiveau | Niveau de l'inscription | Énumération | L1, L2, L3, M1, M2 | Inscription |
+| 53 | inscriptionNomMere | Nom de la mère | Texte | 150 | Inscription |
+| 54 | inscriptionNomPere | Nom du père | Texte | 150 | Inscription |
+| 55 | inscriptionSexe | Sexe | Texte | M, F | Inscription |
+| 56 | inscriptionStatut | Statut de l'inscription | Énumération | EN_ATTENTE_PAIEMENT, VALIDEE, ANNULEE | Inscription |
+| 57 | inscriptionValideeLe | Date de validation | Date-heure | — | Inscription |
+| 58 | journalExportCreeLe | Date de création de l'export | Date-heure | — | JournalExport |
+| 59 | journalExportFiltres | Filtres appliqués | JSON | JSON | JournalExport |
+| 60 | journalExportFormat | Format du fichier | Énumération | XLSX, CSV | JournalExport |
+| 61 | journalExportId | Identifiant de l'export | UUID | — | JournalExport |
+| 62 | journalExportListe | Liste exportée | Énumération | CANDIDATS, ETUDIANTS | JournalExport |
+| 63 | journalExportNbLignes | Nombre de lignes exportées | Entier | ≥ 0 | JournalExport |
+| 64 | mentionCode | Code de la mention | Texte | 20 | Mention |
+| 65 | mentionDescription | Description de la mention | Texte | texte long | Mention |
+| 66 | mentionId | Identifiant de la mention | UUID | — | Mention |
+| 67 | mentionNom | Nom de la mention | Texte | 150 | Mention |
+| 68 | paiementConfirmeLe | Date de confirmation | Date-heure | — | Paiement |
+| 69 | paiementCreeLe | Date de création de le paiement | Date-heure | — | Paiement |
+| 70 | paiementErreur | Motif d'échec ou d'anomalie | Texte | 255 | Paiement |
+| 71 | paiementId | Identifiant de le paiement | UUID | — | Paiement |
+| 72 | paiementJetonHash | Empreinte SHA-256 du jeton de notification | Texte | 64 | Paiement |
+| 73 | paiementMethode | Opérateur de paiement | Énumération | MVOLA, ORANGE_MONEY, AIRTEL_MONEY, CARTE | Paiement |
+| 74 | paiementMontant | Montant demandé (Ar) | Entier | ≥ 300 | Paiement |
+| 75 | paiementMontantRecu | Montant notifié par Papi (Ar) | Entier | — | Paiement |
+| 76 | paiementNotificationTokenHash | Empreinte SHA-256 du notificationToken Papi | Texte | 64 | Paiement |
+| 77 | paiementObjet | Objet de le paiement | Énumération | FRAIS_CONCOURS, FRAIS_INSCRIPTION | Paiement |
+| 78 | paiementReferenceExterne | Référence de la transaction chez Papi | Texte | 100, unique | Paiement |
+| 79 | paiementStatut | Statut de le paiement | Énumération | EN_ATTENTE, REUSSI, ECHOUE, ANOMALIE, REMBOURSE | Paiement |
+| 80 | paiementUrl | Lien de la page de paiement Papi | Texte | 500 | Paiement |
+| 81 | paiementVisiteLe | Date du retour depuis Papi | Date-heure | — | Paiement |
+| 82 | parcoursCode | Code de le parcours | Texte | 20 | Parcours |
+| 83 | parcoursConditionsAdmission | Conditions d'admission | Texte | texte long | Parcours |
+| 84 | parcoursDebouches | Débouchés professionnels | Texte | texte long | Parcours |
+| 85 | parcoursDescription | Description de le parcours | Texte | texte long | Parcours |
+| 86 | parcoursId | Identifiant de le parcours | UUID | — | Parcours |
+| 87 | parcoursNom | Nom de le parcours | Texte | 150 | Parcours |
+| 88 | pieceJustificativeChemin | Emplacement du fichier sur le serveur | Texte | 500 | PieceJustificative |
+| 89 | pieceJustificativeDeposeLe | Date de dépôt | Date-heure | — | PieceJustificative |
+| 90 | pieceJustificativeId | Identifiant de la pièce justificative | UUID | — | PieceJustificative |
+| 91 | pieceJustificativeMotifRefus | Motif du refus de la pièce | Texte | 255 | PieceJustificative |
+| 92 | pieceJustificativeNomFichier | Nom du fichier déposé | Texte | 200 | PieceJustificative |
+| 93 | pieceJustificativeStatut | Statut de la pièce justificative | Énumération | DEPOSEE, VALIDEE, REFUSEE | PieceJustificative |
+| 94 | pieceJustificativeTaille | Taille du fichier (octets) | Entier | ≤ 5 Mo | PieceJustificative |
+| 95 | pieceJustificativeType | Type de la pièce justificative | Énumération | ACTE_NAISSANCE, CIN, RELEVE_NOTES_BAC, DIPLOME_BAC, PHOTO_IDENTITE, FICHE_INSCRIPTION_SIGNEE | PieceJustificative |
+| 96 | pieceJustificativeTypeMime | Format du fichier | Texte | PDF, JPEG, PNG | PieceJustificative |
+| 97 | publicationAudience | Audience | Énumération | PUBLIC, ETUDIANTS, CANDIDATS | Publication |
+| 98 | publicationContenu | Contenu | Texte | texte long | Publication |
+| 99 | publicationCreeLe | Date de création de la publication | Date-heure | — | Publication |
+| 100 | publicationEpinglee | Épinglée | Booléen | — | Publication |
+| 101 | publicationId | Identifiant de la publication | UUID | — | Publication |
+| 102 | publicationImageUrl | Adresse de l'image | Texte | 500 | Publication |
+| 103 | publicationNiveau | Niveau de la publication | Énumération | L1, L2, L3, M1, M2 | Publication |
+| 104 | publicationPublieeLe | Date de publication | Date-heure | — | Publication |
+| 105 | publicationStatut | Statut de la publication | Énumération | BROUILLON, PUBLIEE | Publication |
+| 106 | publicationTitre | Titre | Texte | 200 | Publication |
+| 107 | publicationType | Type de la publication | Énumération | ACTUALITE, EVENEMENT, ANNONCE, RESULTAT_CONCOURS | Publication |
+| 108 | questionVisiteurEmail | Adresse email | Texte | 150, unique | QuestionVisiteur |
+| 109 | questionVisiteurId | Identifiant de la question du visiteur | UUID | — | QuestionVisiteur |
+| 110 | questionVisiteurMessage | Message | Texte | 2000 | QuestionVisiteur |
+| 111 | questionVisiteurNom | Nom de la question du visiteur | Texte | 150 | QuestionVisiteur |
+| 112 | questionVisiteurPoseeLe | Date de la question | Date-heure | — | QuestionVisiteur |
+| 113 | questionVisiteurReponduLe | Date de la réponse | Date-heure | — | QuestionVisiteur |
+| 114 | questionVisiteurReponse | Réponse | Texte | texte long | QuestionVisiteur |
+| 115 | questionVisiteurStatut | Statut de la question du visiteur | Énumération | NOUVELLE, REPONDUE, ARCHIVEE | QuestionVisiteur |
+| 116 | questionVisiteurSujet | Sujet | Texte | 150 | QuestionVisiteur |
+| 117 | universiteAdresse | Adresse de l'université | Texte | 255 | Universite |
+| 118 | universiteAnneeFondation | Année de fondation | Entier | 4 | Universite |
+| 119 | universiteCreeLe | Date de création de l'université | Date-heure | — | Universite |
+| 120 | universiteEmailContact | Email de contact | Texte | 150 | Universite |
+| 121 | universiteHistorique | Historique de l'université | Texte | texte long | Universite |
+| 122 | universiteId | Identifiant de l'université | UUID | — | Universite |
+| 123 | universiteLogoUrl | Adresse du logo | Texte | 500 | Universite |
+| 124 | universiteNom | Nom de l'université | Texte | 150 | Universite |
+| 125 | universitePresentation | Texte de présentation | Texte | texte long | Universite |
+| 126 | universiteSigle | Sigle | Texte | 20 | Universite |
+| 127 | universiteSiteWeb | Site web | Texte | 255 | Universite |
+| 128 | universiteSlug | Identifiant d'URL de la vitrine | Texte | 50, unique | Universite |
+| 129 | universiteStatut | Statut de l'université | Énumération | ACTIVE, SUSPENDUE | Universite |
+| 130 | universiteTelephoneContact | Téléphone de contact | Texte | 20 | Universite |
+| 131 | universiteType | Type de l'université | Énumération | PUBLIQUE, PRIVEE | Universite |
+| 132 | utilisateurActif | Compte actif | Booléen | — | Utilisateur |
+| 133 | utilisateurCreeLe | Date de création de l'utilisateur | Date-heure | — | Utilisateur |
+| 134 | utilisateurDateNaissance | Date de naissance | Date | — | Utilisateur |
+| 135 | utilisateurEmail | Adresse email | Texte | 150, unique | Utilisateur |
+| 136 | utilisateurId | Identifiant de l'utilisateur | UUID | — | Utilisateur |
+| 137 | utilisateurMotDePasseHash | Mot de passe haché (bcrypt) | Texte | 255 | Utilisateur |
+| 138 | utilisateurNom | Nom de l'utilisateur | Texte | 150 | Utilisateur |
+| 139 | utilisateurPrenom | Prénom | Texte | 100 | Utilisateur |
+| 140 | utilisateurRole | Rôle | Énumération | SUPER_ADMIN, ADMIN_UNIV, SCOLARITE, COMMUNICATION, CANDIDAT, ETUDIANT | Utilisateur |
+| 141 | utilisateurTelephone | Téléphone | Texte | 20 | Utilisateur |
 
 ## 9. Exigence de sécurité centrale : le multitenant (→ mémoire 3.2 et 5.5)
 
@@ -521,6 +563,6 @@ UniMada est un **SaaS multitenant** : une seule application et une seule base se
 | Registre des tenants | Table `universite` (slug unique, statut ACTIVE / SUSPENDUE). Une université suspendue n'a plus de vitrine et ses comptes ne peuvent plus se connecter (RG03). |
 | Résolution du tenant | **Jeton JWT** (`universiteId`, signé par le serveur) pour les utilisateurs connectés ; **slug** de l'URL (`/u/eni`) pour la vitrine ; **contexte système**, seulement pour le super-admin, la connexion (recherche par email), le webhook Papi (authentifié par deux secrets) et la vérification d'un document (code secret). |
 | Isolation, niveau 1 : application | Chaque service filtre explicitement par `universiteId`. Le contrôleur ne lit jamais l'université dans la requête du client. |
-| Isolation, niveau 2 : base de données | **Row-Level Security PostgreSQL** (`ENABLE` + `FORCE`) sur les 13 tables métier. Pour chaque requête HTTP, le serveur ouvre une connexion dédiée et fixe `app.universite_id`. Les politiques ne laissent passer que les lignes de ce tenant. Sans contexte, la base ne renvoie **rien** (*fail closed*). L'application se connecte avec un rôle **non superutilisateur**, pour que la RLS ne puisse pas être contournée. |
+| Isolation, niveau 2 : base de données | **Row-Level Security PostgreSQL** (`ENABLE` + `FORCE`) sur les 14 tables métier. Pour chaque requête HTTP, le serveur ouvre une connexion dédiée et fixe `app.universite_id`. Les politiques ne laissent passer que les lignes de ce tenant. Sans contexte, la base ne renvoie **rien** (*fail closed*). L'application se connecte avec un rôle **non superutilisateur**, pour que la RLS ne puisse pas être contournée. |
 | Isolation, niveau 3 : tests | Le script de test vérifie que la scolarité d'une université B voit 0 candidat et reçoit « introuvable » sur un concours de l'université A. |
 | Rôles | RBAC par université (RG02). Un même email ne peut appartenir qu'à une université. |

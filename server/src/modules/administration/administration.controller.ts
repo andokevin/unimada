@@ -30,15 +30,26 @@ adminRouter.patch("/universite", autoriser("ADMIN_UNIV"), asyncH(async (req, res
   const d = z.object({
     nom: z.string().min(3).optional(), presentation: z.string().optional(), emailContact: z.string().email().optional(),
     telephoneContact: z.string().optional(), logoUrl: z.string().url().optional().or(z.literal("")),
+    historique: z.string().optional(), anneeFondation: z.coerce.number().int().min(1800).max(2100).optional(),
+    adresse: z.string().optional(), siteWeb: z.string().url().optional().or(z.literal("")),
   }).parse(req.body);
   res.json(await s.modifierUniversite(universiteDe(req), d));
 }));
 adminRouter.post("/mentions", autoriser("ADMIN_UNIV"), asyncH(async (req, res) => {
-  const d = z.object({ code: z.string().min(1).max(20), nom: z.string().min(2) }).parse(req.body);
+  const d = z.object({ code: z.string().min(1).max(20), nom: z.string().min(2), description: z.string().optional() }).parse(req.body);
   res.status(201).json(await s.creerMention(universiteDe(req), d));
 }));
+const infosParcours = { description: z.string().optional(), debouches: z.string().optional(), conditionsAdmission: z.string().optional() };
+adminRouter.patch("/mentions/:id", autoriser("ADMIN_UNIV"), asyncH(async (req, res) => {
+  const d = z.object({ nom: z.string().min(2).optional(), description: z.string().optional() }).parse(req.body);
+  res.json(await s.modifierMention(universiteDe(req), req.params.id, d));
+}));
+adminRouter.patch("/parcours/:id", autoriser("ADMIN_UNIV"), asyncH(async (req, res) => {
+  const d = z.object({ nom: z.string().min(2).optional(), ...infosParcours }).parse(req.body);
+  res.json(await s.modifierParcours(universiteDe(req), req.params.id, d));
+}));
 adminRouter.post("/parcours", autoriser("ADMIN_UNIV"), asyncH(async (req, res) => {
-  const d = z.object({ mentionId: z.string().uuid(), code: z.string().min(1).max(20), nom: z.string().min(2) }).parse(req.body);
+  const d = z.object({ mentionId: z.string().uuid(), code: z.string().min(1).max(20), nom: z.string().min(2), ...infosParcours }).parse(req.body);
   res.status(201).json(await s.creerParcours(universiteDe(req), d));
 }));
 adminRouter.delete("/parcours/:id", autoriser("ADMIN_UNIV"), asyncH(async (req, res) => {

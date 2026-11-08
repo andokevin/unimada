@@ -10,8 +10,15 @@ participant "UniMada" as S <<système>>
 participant Brevo <<système>>
 U -> S : listerCandidatures(idConcours, statut = PAYEE)
 S --> U : candidatures payées
+U -> S : consulterPieces(idCandidature)
+S --> U : pièces déposées + pièces manquantes
+U -> S : validerPiece(idPiece) / refuserPiece(idPiece, motif)
 U -> S : validerDossier(idCandidature) / rejeterDossier(idCandidature, motif)
-S --> U : dossier VALIDEE / REJETEE
+alt dossier complet (RG26)
+  S --> U : dossier VALIDEE / REJETEE
+else pièce manquante ou refusée
+  S --> U : « Dossier incomplet »
+end
 U -> S : saisirNotes(idConcours, [idCandidature, note])
 S --> U : classement proposé (ADMIS, LISTE_ATTENTE, NON_ADMIS)
 U -> S : publierResultats(idConcours)

@@ -31,6 +31,19 @@
 <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_FormatExport_XLSX" name="XLSX"/>
 <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_FormatExport_CSV" name="CSV"/>
 </packagedElement>
+<packagedElement xmi:type="uml:Enumeration" xmi:id="T_TypePiece" name="TypePiece">
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_TypePiece_ACTE_NAISSANCE" name="ACTE_NAISSANCE"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_TypePiece_CIN" name="CIN"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_TypePiece_RELEVE_NOTES_BAC" name="RELEVE_NOTES_BAC"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_TypePiece_DIPLOME_BAC" name="DIPLOME_BAC"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_TypePiece_PHOTO_IDENTITE" name="PHOTO_IDENTITE"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_TypePiece_FICHE_INSCRIPTION_SIGNEE" name="FICHE_INSCRIPTION_SIGNEE"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Enumeration" xmi:id="T_StatutPiece" name="StatutPiece">
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_StatutPiece_DEPOSEE" name="DEPOSEE"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_StatutPiece_VALIDEE" name="VALIDEE"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_StatutPiece_REFUSEE" name="REFUSEE"/>
+</packagedElement>
 <packagedElement xmi:type="uml:Enumeration" xmi:id="T_Role" name="Role">
 <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_Role_SUPER_ADMIN" name="SUPER_ADMIN"/>
 <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_Role_ADMIN_UNIV" name="ADMIN_UNIV"/>
@@ -123,6 +136,10 @@
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteEmailContact" name="universiteEmailContact" visibility="private" type="T_String"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteTelephoneContact" name="universiteTelephoneContact" visibility="private" type="T_String"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteLogoUrl" name="universiteLogoUrl" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteHistorique" name="universiteHistorique" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteAnneeFondation" name="universiteAnneeFondation" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteAdresse" name="universiteAdresse" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteSiteWeb" name="universiteSiteWeb" visibility="private" type="T_String"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteStatut" name="universiteStatut" visibility="private" type="T_StatutUniversite"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteCreeLe" name="universiteCreeLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Universite_0" name="estActive" visibility="public"/>
@@ -148,11 +165,15 @@
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Mention_mentionId" name="mentionId" visibility="private" type="T_UUID"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Mention_mentionCode" name="mentionCode" visibility="private" type="T_String"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Mention_mentionNom" name="mentionNom" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Mention_mentionDescription" name="mentionDescription" visibility="private" type="T_String"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Parcours" name="Parcours">
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_parcoursId" name="parcoursId" visibility="private" type="T_UUID"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_parcoursCode" name="parcoursCode" visibility="private" type="T_String"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_parcoursNom" name="parcoursNom" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_parcoursDescription" name="parcoursDescription" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_parcoursDebouches" name="parcoursDebouches" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_parcoursConditionsAdmission" name="parcoursConditionsAdmission" visibility="private" type="T_String"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Concours" name="Concours">
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursId" name="concoursId" visibility="private" type="T_UUID"/>
@@ -184,16 +205,23 @@
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureMotifRejet" name="candidatureMotifRejet" visibility="private" type="T_String"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureStatut" name="candidatureStatut" visibility="private" type="T_StatutCandidature"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureDeposeLe" name="candidatureDeposeLe" visibility="private" type="T_DateTime"/>
-<ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_0" name="genererNumero" visibility="public"/>
-<ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_1" name="marquerPayee" visibility="public"/>
-<ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_2" name="valider" visibility="public"/>
-<ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_3" name="rejeter" visibility="public"/>
+<ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_0" name="dossierComplet" visibility="public"/>
+<ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_1" name="genererNumero" visibility="public"/>
+<ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_2" name="marquerPayee" visibility="public"/>
+<ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_3" name="valider" visibility="public"/>
+<ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_4" name="rejeter" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Inscription" name="Inscription">
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionId" name="inscriptionId" visibility="private" type="T_UUID"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionNiveau" name="inscriptionNiveau" visibility="private" type="T_Niveau"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionAnneeUniversitaire" name="inscriptionAnneeUniversitaire" visibility="private" type="T_String"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionMatricule" name="inscriptionMatricule" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionSexe" name="inscriptionSexe" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionLieuNaissance" name="inscriptionLieuNaissance" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionNationalite" name="inscriptionNationalite" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionNomPere" name="inscriptionNomPere" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionNomMere" name="inscriptionNomMere" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionEtablissementOrigine" name="inscriptionEtablissementOrigine" visibility="private" type="T_String"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionAdresse" name="inscriptionAdresse" visibility="private" type="T_String"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionContactUrgence" name="inscriptionContactUrgence" visibility="private" type="T_String"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionStatut" name="inscriptionStatut" visibility="private" type="T_StatutInscription"/>
@@ -293,6 +321,20 @@
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_journalExportNbLignes" name="journalExportNbLignes" visibility="private" type="T_Int"/>
 <ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_journalExportCreeLe" name="journalExportCreeLe" visibility="private" type="T_DateTime"/>
 </packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="C_PieceJustificative" name="PieceJustificative">
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_PieceJustificative_pieceJustificativeId" name="pieceJustificativeId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_PieceJustificative_pieceJustificativeType" name="pieceJustificativeType" visibility="private" type="T_TypePiece"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_PieceJustificative_pieceJustificativeNomFichier" name="pieceJustificativeNomFichier" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_PieceJustificative_pieceJustificativeTypeMime" name="pieceJustificativeTypeMime" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_PieceJustificative_pieceJustificativeTaille" name="pieceJustificativeTaille" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_PieceJustificative_pieceJustificativeChemin" name="pieceJustificativeChemin" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_PieceJustificative_pieceJustificativeStatut" name="pieceJustificativeStatut" visibility="private" type="T_StatutPiece"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_PieceJustificative_pieceJustificativeMotifRefus" name="pieceJustificativeMotifRefus" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_PieceJustificative_pieceJustificativeDeposeLe" name="pieceJustificativeDeposeLe" visibility="private" type="T_DateTime"/>
+<ownedOperation xmi:type="uml:Operation" xmi:id="O_PieceJustificative_0" name="remplacer" visibility="public"/>
+<ownedOperation xmi:type="uml:Operation" xmi:id="O_PieceJustificative_1" name="valider" visibility="public"/>
+<ownedOperation xmi:type="uml:Operation" xmi:id="O_PieceJustificative_2" name="refuser" visibility="public"/>
+</packagedElement>
 <packagedElement xmi:type="uml:Association" xmi:id="AS0" name="emploie / accueille" memberEnd="E0s E0t"><ownedEnd xmi:type="uml:Property" xmi:id="E0s" type="C_Universite" association="AS0"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E0sl" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E0su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E0t" type="C_Utilisateur" association="AS0"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E0tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E0tu" value="-1"/></ownedEnd></packagedElement>
 <packagedElement xmi:type="uml:Association" xmi:id="AS1" name="" memberEnd="E1s E1t"><ownedEnd xmi:type="uml:Property" xmi:id="E1s" type="C_Universite" association="AS1" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E1sl" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E1su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E1t" type="C_Mention" association="AS1"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E1tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E1tu" value="-1"/></ownedEnd></packagedElement>
 <packagedElement xmi:type="uml:Association" xmi:id="AS2" name="" memberEnd="E2s E2t"><ownedEnd xmi:type="uml:Property" xmi:id="E2s" type="C_Mention" association="AS2" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E2sl" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E2su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E2t" type="C_Parcours" association="AS2"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E2tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E2tu" value="-1"/></ownedEnd></packagedElement>
@@ -321,6 +363,9 @@
 <packagedElement xmi:type="uml:Association" xmi:id="AS25" name="cible" memberEnd="E25s E25t"><ownedEnd xmi:type="uml:Property" xmi:id="E25s" type="C_Concours" association="AS25"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E25sl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E25su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E25t" type="C_CampagneEmail" association="AS25"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E25tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E25tu" value="-1"/></ownedEnd></packagedElement>
 <packagedElement xmi:type="uml:Association" xmi:id="AS26" name="cible" memberEnd="E26s E26t"><ownedEnd xmi:type="uml:Property" xmi:id="E26s" type="C_Parcours" association="AS26"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E26sl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E26su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E26t" type="C_CampagneEmail" association="AS26"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E26tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E26tu" value="-1"/></ownedEnd></packagedElement>
 <packagedElement xmi:type="uml:Association" xmi:id="AS27" name="exporte" memberEnd="E27s E27t"><ownedEnd xmi:type="uml:Property" xmi:id="E27s" type="C_Utilisateur" association="AS27"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E27sl" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E27su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E27t" type="C_JournalExport" association="AS27"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E27tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E27tu" value="-1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS28" name="dépose" memberEnd="E28s E28t"><ownedEnd xmi:type="uml:Property" xmi:id="E28s" type="C_Utilisateur" association="AS28"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E28sl" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E28su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E28t" type="C_PieceJustificative" association="AS28"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E28tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E28tu" value="-1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS29" name="justifie" memberEnd="E29s E29t"><ownedEnd xmi:type="uml:Property" xmi:id="E29s" type="C_Candidature" association="AS29" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E29sl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E29su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E29t" type="C_PieceJustificative" association="AS29"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E29tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E29tu" value="-1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS30" name="justifie" memberEnd="E30s E30t"><ownedEnd xmi:type="uml:Property" xmi:id="E30s" type="C_Inscription" association="AS30" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E30sl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E30su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E30t" type="C_PieceJustificative" association="AS30"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E30tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E30tu" value="-1"/></ownedEnd></packagedElement>
 </packagedElement>
 </uml:Model>
 </xmi:XMI>
