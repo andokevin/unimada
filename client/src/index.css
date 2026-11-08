@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-surface text-on-surface font-sans text-body-md antialiased; }
+  /* Chiffres tabulaires pour les montants, notes et identifiants (design system) */
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
