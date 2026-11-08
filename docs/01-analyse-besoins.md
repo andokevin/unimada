@@ -386,84 +386,130 @@ Lecture des liens :
 
 ## 8. Dictionnaire des données (→ mémoire 5.2)
 
-| Code | Désignation | Type | Taille / valeurs |
-|---|---|---|---|
-| idUniversite | Identifiant université (tenant) | UUID | — |
-| nomUniversite | Nom | Texte | 150 |
-| sigle | Sigle | Texte | 20 |
-| slug | Identifiant d'URL | Texte | 50, unique |
-| typeUniversite | Statut juridique | Énumération | PUBLIQUE, PRIVEE |
-| presentation | Texte de la vitrine | Texte long | — |
-| emailContact, telephoneContact | Contact | Texte | 150 / 20 |
-| statutUniversite | Statut | Énumération | ACTIVE, SUSPENDUE |
-| idUtilisateur | Identifiant utilisateur | UUID | — |
-| nom, prenom | Nom et prénom | Texte | 100 |
-| email | Email | Texte | 150, unique |
-| telephone | Téléphone | Texte | 20 |
-| dateNaissance | Date de naissance | Date | — |
-| motDePasseHash | Mot de passe haché (bcrypt) | Texte | 255 |
-| role | Rôle | Énumération | SUPER_ADMIN, ADMIN_UNIV, SCOLARITE, COMMUNICATION, CANDIDAT, ETUDIANT |
-| actif | Compte actif | Booléen | — |
-| idMention, codeMention, nomMention | Mention | UUID / Texte | — / 20 / 150 |
-| idParcours, codeParcours, nomParcours | Parcours | UUID / Texte | — / 20 / 150 |
-| idConcours | Identifiant concours | UUID | — |
-| titre | Titre du concours | Texte | 150 |
-| niveau | Niveau d'entrée | Énumération | L1, L3, M1 |
-| anneeUniversitaire | Année | Texte | `2026-2027` |
-| nbPlaces | Places offertes | Entier | > 0 |
-| dateOuverture, dateCloture, dateEpreuve | Calendrier | Date | — |
-| fraisConcours, fraisInscription | Frais | Entier | Ariary, ≥ 300 |
-| statutConcours | Statut | Énumération | BROUILLON, OUVERT, CLOS, RESULTATS_PUBLIES |
-| idCandidature | Identifiant candidature | UUID | — |
-| numeroDossier | Numéro de dossier | Texte | 30, unique |
-| serieBac, anneeBac | Baccalauréat | Texte / Entier | 10 / 4 |
-| note | Note à l'épreuve | Décimal | 0–20 |
-| rang | Rang au classement | Entier | — |
-| motifRejet | Motif du rejet | Texte | 255 |
-| statutCandidature | Statut | Énumération | EN_ATTENTE_PAIEMENT, PAYEE, VALIDEE, REJETEE, ADMIS, LISTE_ATTENTE, NON_ADMIS |
-| idInscription | Identifiant inscription | UUID | — |
-| matricule | Numéro matricule | Texte | 30, unique par université |
-| adresse, contactUrgence | Compléments du dossier | Texte | 255 |
-| statutInscription | Statut | Énumération | EN_ATTENTE_PAIEMENT, VALIDEE, ANNULEE |
-| idPaiement | Identifiant paiement (= `reference` envoyée à Papi) | UUID | — |
-| objet | Objet du paiement | Énumération | FRAIS_CONCOURS, FRAIS_INSCRIPTION |
-| montant | Montant demandé | Entier | Ariary |
-| statutPaiement | Statut | Énumération | EN_ATTENTE, REUSSI, ECHOUE, ANOMALIE, REMBOURSE |
-| jetonHash | Empreinte du jeton de l'URL de notification | Texte | 64 |
-| notificationTokenHash | Empreinte du `notificationToken` de Papi | Texte | 64 |
-| urlPaiement | Lien de la page Papi | Texte | 500 |
-| visiteLe | Date du retour depuis Papi | Date-heure | — |
-| referenceExterne | `paymentReference` de Papi | Texte | 100, unique |
-| methode | Opérateur | Énumération | MVOLA, ORANGE_MONEY, AIRTEL_MONEY, CARTE |
-| montantRecu | Montant notifié par Papi | Entier | Ariary |
-| erreur | Motif d'échec ou d'anomalie | Texte | 255 |
-| dateConfirmation | Date de confirmation | Date-heure | — |
-| idDocument | Identifiant document | UUID | — |
-| typeDocument | Type | Énumération | RECU, CERTIFICAT_SCOLARITE |
-| numeroDocument | Numéro (reçu, certificat) | Texte | 30 |
-| codeVerification | Code public du QR | Texte | 12, unique |
-| dateEmission | Date d'émission | Date-heure | — |
-| idPublication | Identifiant publication | UUID | — |
-| titrePublication, contenu | Titre et texte | Texte / Texte long | 200 / — |
-| imageUrl | Image d'illustration | Texte | 500 |
-| typePublication | Type | Énumération | ACTUALITE, EVENEMENT, ANNONCE, RESULTAT_CONCOURS |
-| audience | Audience | Énumération | PUBLIC, ETUDIANTS, CANDIDATS |
-| epinglee | Épinglée | Booléen | — |
-| statutPublication | Statut | Énumération | BROUILLON, PUBLIEE |
-| datePublication | Date de publication | Date-heure | — |
-| idFaq, question, reponseFaq, ordre, publiee | Entrée de FAQ | UUID / Texte / Texte long / Entier / Booléen | — / 255 / — / — / — |
-| idQuestion | Identifiant question visiteur | UUID | — |
-| nomVisiteur, emailVisiteur | Auteur de la question | Texte | 100 / 150 |
-| sujet, message | Contenu de la question | Texte / Texte long | 150 / 2000 |
-| reponse | Réponse de l'université | Texte long | — |
-| statutQuestion | Statut | Énumération | NOUVELLE, REPONDUE, ARCHIVEE |
-| dateQuestion, dateReponse | Horodatages | Date-heure | — |
-| idCampagne | Identifiant email groupé | UUID | — |
-| objetEmail, corpsEmail | Objet et message | Texte / Texte long | 200 / — |
-| cible | Cible | Énumération | ETUDIANTS, CANDIDATS_CONCOURS, ADMIS_CONCOURS |
-| nbDestinataires, nbEnvoyes, nbEchecs | Compteurs | Entier | ≥ 0 |
-| statutCampagne | Statut | Énumération | EN_COURS, TERMINEE, TERMINEE_AVEC_ERREURS |
-| idExport, typeListe, nbLignes, formatExport | Journal des exports | UUID / Texte / Entier / Énumération | — / CANDIDATS, ETUDIANTS / — / XLSX, CSV |
+**Convention de nommage :** chaque attribut commence par le nom de sa table, au format camelCase. Par exemple, `concoursTitre` est le titre du concours ; la colonne SQL correspondante est `concours_titre`. Cette convention permet de trier le dictionnaire **par ordre alphabétique** tout en regroupant les attributs de chaque entité.
+
+Les clés étrangères (`universiteId`, `concoursId`, `candidatId`…) ne figurent pas dans le dictionnaire. Elles portent le nom de la clé primaire qu'elles référencent, parfois précédé d'un rôle (`candidat`, `etudiant`, `auteur`, `titulaire`, `repondant`), et elles sont représentées par les associations du diagramme de classes.
+
+| N° | Code | Désignation | Type | Taille / valeurs | Entité |
+|---|---|---|---|---|---|
+| 1 | campagneEmailCible | Cible des destinataires | Énumération | ETUDIANTS, CANDIDATS_CONCOURS, ADMIS_CONCOURS | CampagneEmail |
+| 2 | campagneEmailEnvoyeeLe | Date d'envoi | Date-heure | — | CampagneEmail |
+| 3 | campagneEmailId | Identifiant de l'email groupé | UUID | — | CampagneEmail |
+| 4 | campagneEmailMessage | Message | Texte | 2000 | CampagneEmail |
+| 5 | campagneEmailNbDestinataires | Nombre de destinataires | Entier | ≥ 0 | CampagneEmail |
+| 6 | campagneEmailNbEchecs | Nombre d'échecs | Entier | ≥ 0 | CampagneEmail |
+| 7 | campagneEmailNbEnvoyes | Nombre d'emails envoyés | Entier | ≥ 0 | CampagneEmail |
+| 8 | campagneEmailNiveau | Niveau de l'email groupé | Énumération | L1, L2, L3, M1, M2 | CampagneEmail |
+| 9 | campagneEmailObjet | Objet de l'email groupé | Texte | — | CampagneEmail |
+| 10 | campagneEmailStatut | Statut de l'email groupé | Énumération | EN_COURS, TERMINEE, TERMINEE_AVEC_ERREURS | CampagneEmail |
+| 11 | candidatureAnneeBac | Année du baccalauréat | Entier | 4 | Candidature |
+| 12 | candidatureDeposeLe | Date de dépôt | Date-heure | — | Candidature |
+| 13 | candidatureId | Identifiant de la candidature | UUID | — | Candidature |
+| 14 | candidatureMotifRejet | Motif du rejet du dossier | Texte | 255 | Candidature |
+| 15 | candidatureNote | Note à l'épreuve | Décimal | 0 à 20 | Candidature |
+| 16 | candidatureNumeroDossier | Numéro de dossier | Texte | 30, unique | Candidature |
+| 17 | candidatureRang | Rang au classement | Entier | — | Candidature |
+| 18 | candidatureSerieBac | Série du baccalauréat | Texte | 10 | Candidature |
+| 19 | candidatureStatut | Statut de la candidature | Énumération | EN_ATTENTE_PAIEMENT, PAYEE, VALIDEE, REJETEE, ADMIS, LISTE_ATTENTE, NON_ADMIS | Candidature |
+| 20 | concoursAnneeUniversitaire | Année universitaire | Texte | 9 (2026-2027) | Concours |
+| 21 | concoursCreeLe | Date de création de le concours | Date-heure | — | Concours |
+| 22 | concoursDateCloture | Date de clôture des inscriptions | Date | — | Concours |
+| 23 | concoursDateEpreuve | Date de l'épreuve | Date | — | Concours |
+| 24 | concoursDateOuverture | Date d'ouverture des inscriptions | Date | — | Concours |
+| 25 | concoursDescription | Description | Texte | texte long | Concours |
+| 26 | concoursFraisConcours | Frais de concours (Ar) | Entier | ≥ 300 | Concours |
+| 27 | concoursFraisInscription | Frais d'inscription (Ar) | Entier | ≥ 300 | Concours |
+| 28 | concoursId | Identifiant de le concours | UUID | — | Concours |
+| 29 | concoursNbPlaces | Nombre de places | Entier | > 0 | Concours |
+| 30 | concoursNiveau | Niveau de le concours | Énumération | L1, L2, L3, M1, M2 | Concours |
+| 31 | concoursStatut | Statut de le concours | Énumération | BROUILLON, OUVERT, CLOS, RESULTATS_PUBLIES | Concours |
+| 32 | concoursTitre | Titre | Texte | 200 | Concours |
+| 33 | documentCodeVerification | Code public de vérification (QR) | Texte | 10, unique | Document |
+| 34 | documentEmisLe | Date d'émission | Date-heure | — | Document |
+| 35 | documentId | Identifiant de le document | UUID | — | Document |
+| 36 | documentNumero | Numéro du document | Texte | 30 | Document |
+| 37 | documentType | Type de le document | Énumération | RECU, CERTIFICAT_SCOLARITE | Document |
+| 38 | faqId | Identifiant de l'entrée de FAQ | UUID | — | Faq |
+| 39 | faqOrdre | Ordre d'affichage | Entier | — | Faq |
+| 40 | faqPubliee | Publiée sur la vitrine | Booléen | — | Faq |
+| 41 | faqQuestion | Question | Texte | 255 | Faq |
+| 42 | faqReponse | Réponse | Texte | texte long | Faq |
+| 43 | inscriptionAdresse | Adresse | Texte | 255 | Inscription |
+| 44 | inscriptionAnneeUniversitaire | Année universitaire | Texte | 9 (2026-2027) | Inscription |
+| 45 | inscriptionContactUrgence | Personne à contacter | Texte | 255 | Inscription |
+| 46 | inscriptionCreeLe | Date de création de l'inscription | Date-heure | — | Inscription |
+| 47 | inscriptionId | Identifiant de l'inscription | UUID | — | Inscription |
+| 48 | inscriptionMatricule | Numéro matricule | Texte | 30, unique par université | Inscription |
+| 49 | inscriptionNiveau | Niveau de l'inscription | Énumération | L1, L2, L3, M1, M2 | Inscription |
+| 50 | inscriptionStatut | Statut de l'inscription | Énumération | EN_ATTENTE_PAIEMENT, VALIDEE, ANNULEE | Inscription |
+| 51 | inscriptionValideeLe | Date de validation | Date-heure | — | Inscription |
+| 52 | journalExportCreeLe | Date de création de l'export | Date-heure | — | JournalExport |
+| 53 | journalExportFiltres | Filtres appliqués | JSON | JSON | JournalExport |
+| 54 | journalExportFormat | Format du fichier | Énumération | XLSX, CSV | JournalExport |
+| 55 | journalExportId | Identifiant de l'export | UUID | — | JournalExport |
+| 56 | journalExportListe | Liste exportée | Énumération | CANDIDATS, ETUDIANTS | JournalExport |
+| 57 | journalExportNbLignes | Nombre de lignes exportées | Entier | ≥ 0 | JournalExport |
+| 58 | mentionCode | Code de la mention | Texte | 20 | Mention |
+| 59 | mentionId | Identifiant de la mention | UUID | — | Mention |
+| 60 | mentionNom | Nom de la mention | Texte | 150 | Mention |
+| 61 | paiementConfirmeLe | Date de confirmation | Date-heure | — | Paiement |
+| 62 | paiementCreeLe | Date de création de le paiement | Date-heure | — | Paiement |
+| 63 | paiementErreur | Motif d'échec ou d'anomalie | Texte | 255 | Paiement |
+| 64 | paiementId | Identifiant de le paiement | UUID | — | Paiement |
+| 65 | paiementJetonHash | Empreinte SHA-256 du jeton de notification | Texte | 64 | Paiement |
+| 66 | paiementMethode | Opérateur de paiement | Énumération | MVOLA, ORANGE_MONEY, AIRTEL_MONEY, CARTE | Paiement |
+| 67 | paiementMontant | Montant demandé (Ar) | Entier | ≥ 300 | Paiement |
+| 68 | paiementMontantRecu | Montant notifié par Papi (Ar) | Entier | — | Paiement |
+| 69 | paiementNotificationTokenHash | Empreinte SHA-256 du notificationToken Papi | Texte | 64 | Paiement |
+| 70 | paiementObjet | Objet de le paiement | Énumération | FRAIS_CONCOURS, FRAIS_INSCRIPTION | Paiement |
+| 71 | paiementReferenceExterne | Référence de la transaction chez Papi | Texte | 100, unique | Paiement |
+| 72 | paiementStatut | Statut de le paiement | Énumération | EN_ATTENTE, REUSSI, ECHOUE, ANOMALIE, REMBOURSE | Paiement |
+| 73 | paiementUrl | Lien de la page de paiement Papi | Texte | 500 | Paiement |
+| 74 | paiementVisiteLe | Date du retour depuis Papi | Date-heure | — | Paiement |
+| 75 | parcoursCode | Code de le parcours | Texte | 20 | Parcours |
+| 76 | parcoursId | Identifiant de le parcours | UUID | — | Parcours |
+| 77 | parcoursNom | Nom de le parcours | Texte | 150 | Parcours |
+| 78 | publicationAudience | Audience | Énumération | PUBLIC, ETUDIANTS, CANDIDATS | Publication |
+| 79 | publicationContenu | Contenu | Texte | texte long | Publication |
+| 80 | publicationCreeLe | Date de création de la publication | Date-heure | — | Publication |
+| 81 | publicationEpinglee | Épinglée | Booléen | — | Publication |
+| 82 | publicationId | Identifiant de la publication | UUID | — | Publication |
+| 83 | publicationImageUrl | Adresse de l'image | Texte | 500 | Publication |
+| 84 | publicationNiveau | Niveau de la publication | Énumération | L1, L2, L3, M1, M2 | Publication |
+| 85 | publicationPublieeLe | Date de publication | Date-heure | — | Publication |
+| 86 | publicationStatut | Statut de la publication | Énumération | BROUILLON, PUBLIEE | Publication |
+| 87 | publicationTitre | Titre | Texte | 200 | Publication |
+| 88 | publicationType | Type de la publication | Énumération | ACTUALITE, EVENEMENT, ANNONCE, RESULTAT_CONCOURS | Publication |
+| 89 | questionVisiteurEmail | Adresse email | Texte | 150, unique | QuestionVisiteur |
+| 90 | questionVisiteurId | Identifiant de la question du visiteur | UUID | — | QuestionVisiteur |
+| 91 | questionVisiteurMessage | Message | Texte | 2000 | QuestionVisiteur |
+| 92 | questionVisiteurNom | Nom de la question du visiteur | Texte | 150 | QuestionVisiteur |
+| 93 | questionVisiteurPoseeLe | Date de la question | Date-heure | — | QuestionVisiteur |
+| 94 | questionVisiteurReponduLe | Date de la réponse | Date-heure | — | QuestionVisiteur |
+| 95 | questionVisiteurReponse | Réponse | Texte | texte long | QuestionVisiteur |
+| 96 | questionVisiteurStatut | Statut de la question du visiteur | Énumération | NOUVELLE, REPONDUE, ARCHIVEE | QuestionVisiteur |
+| 97 | questionVisiteurSujet | Sujet | Texte | 150 | QuestionVisiteur |
+| 98 | universiteCreeLe | Date de création de l'université | Date-heure | — | Universite |
+| 99 | universiteEmailContact | Email de contact | Texte | 150 | Universite |
+| 100 | universiteId | Identifiant de l'université | UUID | — | Universite |
+| 101 | universiteLogoUrl | Adresse du logo | Texte | 500 | Universite |
+| 102 | universiteNom | Nom de l'université | Texte | 150 | Universite |
+| 103 | universitePresentation | Texte de présentation | Texte | texte long | Universite |
+| 104 | universiteSigle | Sigle | Texte | 20 | Universite |
+| 105 | universiteSlug | Identifiant d'URL de la vitrine | Texte | 50, unique | Universite |
+| 106 | universiteStatut | Statut de l'université | Énumération | ACTIVE, SUSPENDUE | Universite |
+| 107 | universiteTelephoneContact | Téléphone de contact | Texte | 20 | Universite |
+| 108 | universiteType | Type de l'université | Énumération | PUBLIQUE, PRIVEE | Universite |
+| 109 | utilisateurActif | Compte actif | Booléen | — | Utilisateur |
+| 110 | utilisateurCreeLe | Date de création de l'utilisateur | Date-heure | — | Utilisateur |
+| 111 | utilisateurDateNaissance | Date de naissance | Date | — | Utilisateur |
+| 112 | utilisateurEmail | Adresse email | Texte | 150, unique | Utilisateur |
+| 113 | utilisateurId | Identifiant de l'utilisateur | UUID | — | Utilisateur |
+| 114 | utilisateurMotDePasseHash | Mot de passe haché (bcrypt) | Texte | 255 | Utilisateur |
+| 115 | utilisateurNom | Nom de l'utilisateur | Texte | 150 | Utilisateur |
+| 116 | utilisateurPrenom | Prénom | Texte | 100 | Utilisateur |
+| 117 | utilisateurRole | Rôle | Énumération | SUPER_ADMIN, ADMIN_UNIV, SCOLARITE, COMMUNICATION, CANDIDAT, ETUDIANT | Utilisateur |
+| 118 | utilisateurTelephone | Téléphone | Texte | 20 | Utilisateur |
 
 ## 9. Exigence de sécurité centrale : le multitenant (→ mémoire 3.2 et 5.5)
 

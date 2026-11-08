@@ -1,6 +1,6 @@
 {
-  "id": "06c24127-26c9-4316-879a-2a5377e0dd49",
-  "prevId": "2d96c03c-c789-4134-aaf1-a3ecdb70bb21",
+  "id": "31723e49-6663-4327-a5c6-b3b5a0e38aa6",
+  "prevId": "cfc3d7f6-f51f-42ef-a6a3-c7763fcea1a3",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -8,8 +8,8 @@
       "name": "campagne_email",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "campagne_email_id": {
+          "name": "campagne_email_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -27,20 +27,20 @@
           "primaryKey": false,
           "notNull": true
         },
-        "objet": {
-          "name": "objet",
+        "campagne_email_objet": {
+          "name": "campagne_email_objet",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "message": {
-          "name": "message",
+        "campagne_email_message": {
+          "name": "campagne_email_message",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "cible": {
-          "name": "cible",
+        "campagne_email_cible": {
+          "name": "campagne_email_cible",
           "type": "cible_campagne",
           "typeSchema": "public",
           "primaryKey": false,
@@ -58,44 +58,44 @@
           "primaryKey": false,
           "notNull": false
         },
-        "niveau": {
-          "name": "niveau",
+        "campagne_email_niveau": {
+          "name": "campagne_email_niveau",
           "type": "niveau",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": false
         },
-        "nb_destinataires": {
-          "name": "nb_destinataires",
+        "campagne_email_nb_destinataires": {
+          "name": "campagne_email_nb_destinataires",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "default": 0
         },
-        "nb_envoyes": {
-          "name": "nb_envoyes",
+        "campagne_email_nb_envoyes": {
+          "name": "campagne_email_nb_envoyes",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "default": 0
         },
-        "nb_echecs": {
-          "name": "nb_echecs",
+        "campagne_email_nb_echecs": {
+          "name": "campagne_email_nb_echecs",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "default": 0
         },
-        "statut": {
-          "name": "statut",
+        "campagne_email_statut": {
+          "name": "campagne_email_statut",
           "type": "statut_campagne",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
           "default": "'EN_COURS'"
         },
-        "cree_le": {
-          "name": "cree_le",
+        "campagne_email_envoyee_le": {
+          "name": "campagne_email_envoyee_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
@@ -104,54 +104,54 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "campagne_email_universite_id_universite_id_fk": {
-          "name": "campagne_email_universite_id_universite_id_fk",
+        "campagne_email_universite_id_universite_universite_id_fk": {
+          "name": "campagne_email_universite_id_universite_universite_id_fk",
           "tableFrom": "campagne_email",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "campagne_email_auteur_id_utilisateur_id_fk": {
-          "name": "campagne_email_auteur_id_utilisateur_id_fk",
+        "campagne_email_auteur_id_utilisateur_utilisateur_id_fk": {
+          "name": "campagne_email_auteur_id_utilisateur_utilisateur_id_fk",
           "tableFrom": "campagne_email",
           "columnsFrom": [
             "auteur_id"
           ],
           "tableTo": "utilisateur",
           "columnsTo": [
-            "id"
+            "utilisateur_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "campagne_email_concours_id_concours_id_fk": {
-          "name": "campagne_email_concours_id_concours_id_fk",
+        "campagne_email_concours_id_concours_concours_id_fk": {
+          "name": "campagne_email_concours_id_concours_concours_id_fk",
           "tableFrom": "campagne_email",
           "columnsFrom": [
             "concours_id"
           ],
           "tableTo": "concours",
           "columnsTo": [
-            "id"
+            "concours_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "campagne_email_parcours_id_parcours_id_fk": {
-          "name": "campagne_email_parcours_id_parcours_id_fk",
+        "campagne_email_parcours_id_parcours_parcours_id_fk": {
+          "name": "campagne_email_parcours_id_parcours_parcours_id_fk",
           "tableFrom": "campagne_email",
           "columnsFrom": [
             "parcours_id"
           ],
           "tableTo": "parcours",
           "columnsTo": [
-            "id"
+            "parcours_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -167,8 +167,8 @@
       "name": "candidature",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "candidature_id": {
+          "name": "candidature_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -186,52 +186,52 @@
           "primaryKey": false,
           "notNull": true
         },
-        "numero_dossier": {
-          "name": "numero_dossier",
+        "candidature_numero_dossier": {
+          "name": "candidature_numero_dossier",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "serie_bac": {
-          "name": "serie_bac",
+        "candidature_serie_bac": {
+          "name": "candidature_serie_bac",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "annee_bac": {
-          "name": "annee_bac",
+        "candidature_annee_bac": {
+          "name": "candidature_annee_bac",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "note": {
-          "name": "note",
+        "candidature_note": {
+          "name": "candidature_note",
           "type": "numeric(4, 2)",
           "primaryKey": false,
           "notNull": false
         },
-        "rang": {
-          "name": "rang",
+        "candidature_rang": {
+          "name": "candidature_rang",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
         },
-        "motif_rejet": {
-          "name": "motif_rejet",
+        "candidature_motif_rejet": {
+          "name": "candidature_motif_rejet",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "statut": {
-          "name": "statut",
+        "candidature_statut": {
+          "name": "candidature_statut",
           "type": "statut_candidature",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
           "default": "'EN_ATTENTE_PAIEMENT'"
         },
-        "cree_le": {
-          "name": "cree_le",
+        "candidature_depose_le": {
+          "name": "candidature_depose_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
@@ -262,28 +262,28 @@
         }
       },
       "foreignKeys": {
-        "candidature_concours_id_concours_id_fk": {
-          "name": "candidature_concours_id_concours_id_fk",
+        "candidature_concours_id_concours_concours_id_fk": {
+          "name": "candidature_concours_id_concours_concours_id_fk",
           "tableFrom": "candidature",
           "columnsFrom": [
             "concours_id"
           ],
           "tableTo": "concours",
           "columnsTo": [
-            "id"
+            "concours_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "candidature_candidat_id_utilisateur_id_fk": {
-          "name": "candidature_candidat_id_utilisateur_id_fk",
+        "candidature_candidat_id_utilisateur_utilisateur_id_fk": {
+          "name": "candidature_candidat_id_utilisateur_utilisateur_id_fk",
           "tableFrom": "candidature",
           "columnsFrom": [
             "candidat_id"
           ],
           "tableTo": "utilisateur",
           "columnsTo": [
-            "id"
+            "utilisateur_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -291,10 +291,10 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "candidature_numero_dossier_unique": {
-          "name": "candidature_numero_dossier_unique",
+        "candidature_candidature_numero_dossier_unique": {
+          "name": "candidature_candidature_numero_dossier_unique",
           "columns": [
-            "numero_dossier"
+            "candidature_numero_dossier"
           ],
           "nullsNotDistinct": false
         }
@@ -307,8 +307,8 @@
       "name": "concours",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "concours_id": {
+          "name": "concours_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -326,78 +326,78 @@
           "primaryKey": false,
           "notNull": true
         },
-        "titre": {
-          "name": "titre",
+        "concours_titre": {
+          "name": "concours_titre",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "description": {
-          "name": "description",
+        "concours_description": {
+          "name": "concours_description",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "default": "''"
         },
-        "niveau": {
-          "name": "niveau",
+        "concours_niveau": {
+          "name": "concours_niveau",
           "type": "niveau",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
         },
-        "annee_universitaire": {
-          "name": "annee_universitaire",
+        "concours_annee_universitaire": {
+          "name": "concours_annee_universitaire",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "nb_places": {
-          "name": "nb_places",
+        "concours_nb_places": {
+          "name": "concours_nb_places",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "date_ouverture": {
-          "name": "date_ouverture",
+        "concours_date_ouverture": {
+          "name": "concours_date_ouverture",
           "type": "date",
           "primaryKey": false,
           "notNull": true
         },
-        "date_cloture": {
-          "name": "date_cloture",
+        "concours_date_cloture": {
+          "name": "concours_date_cloture",
           "type": "date",
           "primaryKey": false,
           "notNull": true
         },
-        "date_epreuve": {
-          "name": "date_epreuve",
+        "concours_date_epreuve": {
+          "name": "concours_date_epreuve",
           "type": "date",
           "primaryKey": false,
           "notNull": true
         },
-        "frais_concours": {
-          "name": "frais_concours",
+        "concours_frais_concours": {
+          "name": "concours_frais_concours",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "frais_inscription": {
-          "name": "frais_inscription",
+        "concours_frais_inscription": {
+          "name": "concours_frais_inscription",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "statut": {
-          "name": "statut",
+        "concours_statut": {
+          "name": "concours_statut",
           "type": "statut_concours",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
           "default": "'BROUILLON'"
         },
-        "cree_le": {
-          "name": "cree_le",
+        "concours_cree_le": {
+          "name": "concours_cree_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
@@ -415,7 +415,7 @@
               "nulls": "last"
             },
             {
-              "expression": "statut",
+              "expression": "concours_statut",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -428,28 +428,28 @@
         }
       },
       "foreignKeys": {
-        "concours_universite_id_universite_id_fk": {
-          "name": "concours_universite_id_universite_id_fk",
+        "concours_universite_id_universite_universite_id_fk": {
+          "name": "concours_universite_id_universite_universite_id_fk",
           "tableFrom": "concours",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "concours_parcours_id_parcours_id_fk": {
-          "name": "concours_parcours_id_parcours_id_fk",
+        "concours_parcours_id_parcours_parcours_id_fk": {
+          "name": "concours_parcours_id_parcours_parcours_id_fk",
           "tableFrom": "concours",
           "columnsFrom": [
             "parcours_id"
           ],
           "tableTo": "parcours",
           "columnsTo": [
-            "id"
+            "parcours_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -465,8 +465,8 @@
       "name": "document",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "document_id": {
+          "name": "document_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -484,21 +484,21 @@
           "primaryKey": false,
           "notNull": true
         },
-        "type": {
-          "name": "type",
+        "document_type": {
+          "name": "document_type",
           "type": "type_document",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
         },
-        "numero": {
-          "name": "numero",
+        "document_numero": {
+          "name": "document_numero",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "code_verification": {
-          "name": "code_verification",
+        "document_code_verification": {
+          "name": "document_code_verification",
           "type": "text",
           "primaryKey": false,
           "notNull": true
@@ -515,8 +515,8 @@
           "primaryKey": false,
           "notNull": false
         },
-        "cree_le": {
-          "name": "cree_le",
+        "document_emis_le": {
+          "name": "document_emis_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
@@ -525,54 +525,54 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "document_universite_id_universite_id_fk": {
-          "name": "document_universite_id_universite_id_fk",
+        "document_universite_id_universite_universite_id_fk": {
+          "name": "document_universite_id_universite_universite_id_fk",
           "tableFrom": "document",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "document_titulaire_id_utilisateur_id_fk": {
-          "name": "document_titulaire_id_utilisateur_id_fk",
+        "document_titulaire_id_utilisateur_utilisateur_id_fk": {
+          "name": "document_titulaire_id_utilisateur_utilisateur_id_fk",
           "tableFrom": "document",
           "columnsFrom": [
             "titulaire_id"
           ],
           "tableTo": "utilisateur",
           "columnsTo": [
-            "id"
+            "utilisateur_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "document_paiement_id_paiement_id_fk": {
-          "name": "document_paiement_id_paiement_id_fk",
+        "document_paiement_id_paiement_paiement_id_fk": {
+          "name": "document_paiement_id_paiement_paiement_id_fk",
           "tableFrom": "document",
           "columnsFrom": [
             "paiement_id"
           ],
           "tableTo": "paiement",
           "columnsTo": [
-            "id"
+            "paiement_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "document_inscription_id_inscription_id_fk": {
-          "name": "document_inscription_id_inscription_id_fk",
+        "document_inscription_id_inscription_inscription_id_fk": {
+          "name": "document_inscription_id_inscription_inscription_id_fk",
           "tableFrom": "document",
           "columnsFrom": [
             "inscription_id"
           ],
           "tableTo": "inscription",
           "columnsTo": [
-            "id"
+            "inscription_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -580,10 +580,10 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "document_code_verification_unique": {
-          "name": "document_code_verification_unique",
+        "document_document_code_verification_unique": {
+          "name": "document_document_code_verification_unique",
           "columns": [
-            "code_verification"
+            "document_code_verification"
           ],
           "nullsNotDistinct": false
         }
@@ -596,8 +596,8 @@
       "name": "faq",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "faq_id": {
+          "name": "faq_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -609,27 +609,27 @@
           "primaryKey": false,
           "notNull": true
         },
-        "question": {
-          "name": "question",
+        "faq_question": {
+          "name": "faq_question",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "reponse": {
-          "name": "reponse",
+        "faq_reponse": {
+          "name": "faq_reponse",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "ordre": {
-          "name": "ordre",
+        "faq_ordre": {
+          "name": "faq_ordre",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "default": 0
         },
-        "publiee": {
-          "name": "publiee",
+        "faq_publiee": {
+          "name": "faq_publiee",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -638,15 +638,15 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "faq_universite_id_universite_id_fk": {
-          "name": "faq_universite_id_universite_id_fk",
+        "faq_universite_id_universite_universite_id_fk": {
+          "name": "faq_universite_id_universite_universite_id_fk",
           "tableFrom": "faq",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "cascade"
@@ -662,8 +662,8 @@
       "name": "inscription",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "inscription_id": {
+          "name": "inscription_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -693,54 +693,54 @@
           "primaryKey": false,
           "notNull": true
         },
-        "niveau": {
-          "name": "niveau",
+        "inscription_niveau": {
+          "name": "inscription_niveau",
           "type": "niveau",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
         },
-        "annee_universitaire": {
-          "name": "annee_universitaire",
+        "inscription_annee_universitaire": {
+          "name": "inscription_annee_universitaire",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "matricule": {
-          "name": "matricule",
+        "inscription_matricule": {
+          "name": "inscription_matricule",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "adresse": {
-          "name": "adresse",
+        "inscription_adresse": {
+          "name": "inscription_adresse",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "contact_urgence": {
-          "name": "contact_urgence",
+        "inscription_contact_urgence": {
+          "name": "inscription_contact_urgence",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "statut": {
-          "name": "statut",
+        "inscription_statut": {
+          "name": "inscription_statut",
           "type": "statut_inscription",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
           "default": "'EN_ATTENTE_PAIEMENT'"
         },
-        "cree_le": {
-          "name": "cree_le",
+        "inscription_cree_le": {
+          "name": "inscription_cree_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
         },
-        "validee_le": {
-          "name": "validee_le",
+        "inscription_validee_le": {
+          "name": "inscription_validee_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
@@ -757,7 +757,7 @@
               "nulls": "last"
             },
             {
-              "expression": "matricule",
+              "expression": "inscription_matricule",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -770,54 +770,54 @@
         }
       },
       "foreignKeys": {
-        "inscription_universite_id_universite_id_fk": {
-          "name": "inscription_universite_id_universite_id_fk",
+        "inscription_universite_id_universite_universite_id_fk": {
+          "name": "inscription_universite_id_universite_universite_id_fk",
           "tableFrom": "inscription",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "inscription_candidature_id_candidature_id_fk": {
-          "name": "inscription_candidature_id_candidature_id_fk",
+        "inscription_candidature_id_candidature_candidature_id_fk": {
+          "name": "inscription_candidature_id_candidature_candidature_id_fk",
           "tableFrom": "inscription",
           "columnsFrom": [
             "candidature_id"
           ],
           "tableTo": "candidature",
           "columnsTo": [
-            "id"
+            "candidature_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "inscription_etudiant_id_utilisateur_id_fk": {
-          "name": "inscription_etudiant_id_utilisateur_id_fk",
+        "inscription_etudiant_id_utilisateur_utilisateur_id_fk": {
+          "name": "inscription_etudiant_id_utilisateur_utilisateur_id_fk",
           "tableFrom": "inscription",
           "columnsFrom": [
             "etudiant_id"
           ],
           "tableTo": "utilisateur",
           "columnsTo": [
-            "id"
+            "utilisateur_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "inscription_parcours_id_parcours_id_fk": {
-          "name": "inscription_parcours_id_parcours_id_fk",
+        "inscription_parcours_id_parcours_parcours_id_fk": {
+          "name": "inscription_parcours_id_parcours_parcours_id_fk",
           "tableFrom": "inscription",
           "columnsFrom": [
             "parcours_id"
           ],
           "tableTo": "parcours",
           "columnsTo": [
-            "id"
+            "parcours_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -841,8 +841,8 @@
       "name": "journal_export",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "journal_export_id": {
+          "name": "journal_export_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -860,34 +860,34 @@
           "primaryKey": false,
           "notNull": true
         },
-        "liste": {
-          "name": "liste",
+        "journal_export_liste": {
+          "name": "journal_export_liste",
           "type": "type_liste",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
         },
-        "format": {
-          "name": "format",
+        "journal_export_format": {
+          "name": "journal_export_format",
           "type": "format_export",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
         },
-        "filtres": {
-          "name": "filtres",
+        "journal_export_filtres": {
+          "name": "journal_export_filtres",
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true
         },
-        "nb_lignes": {
-          "name": "nb_lignes",
+        "journal_export_nb_lignes": {
+          "name": "journal_export_nb_lignes",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "cree_le": {
-          "name": "cree_le",
+        "journal_export_cree_le": {
+          "name": "journal_export_cree_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
@@ -896,28 +896,28 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "journal_export_universite_id_universite_id_fk": {
-          "name": "journal_export_universite_id_universite_id_fk",
+        "journal_export_universite_id_universite_universite_id_fk": {
+          "name": "journal_export_universite_id_universite_universite_id_fk",
           "tableFrom": "journal_export",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "journal_export_utilisateur_id_utilisateur_id_fk": {
-          "name": "journal_export_utilisateur_id_utilisateur_id_fk",
+        "journal_export_utilisateur_id_utilisateur_utilisateur_id_fk": {
+          "name": "journal_export_utilisateur_id_utilisateur_utilisateur_id_fk",
           "tableFrom": "journal_export",
           "columnsFrom": [
             "utilisateur_id"
           ],
           "tableTo": "utilisateur",
           "columnsTo": [
-            "id"
+            "utilisateur_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -933,8 +933,8 @@
       "name": "mention",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "mention_id": {
+          "name": "mention_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -946,14 +946,14 @@
           "primaryKey": false,
           "notNull": true
         },
-        "code": {
-          "name": "code",
+        "mention_code": {
+          "name": "mention_code",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "nom": {
-          "name": "nom",
+        "mention_nom": {
+          "name": "mention_nom",
           "type": "text",
           "primaryKey": false,
           "notNull": true
@@ -970,7 +970,7 @@
               "nulls": "last"
             },
             {
-              "expression": "code",
+              "expression": "mention_code",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -983,15 +983,15 @@
         }
       },
       "foreignKeys": {
-        "mention_universite_id_universite_id_fk": {
-          "name": "mention_universite_id_universite_id_fk",
+        "mention_universite_id_universite_universite_id_fk": {
+          "name": "mention_universite_id_universite_universite_id_fk",
           "tableFrom": "mention",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "cascade"
@@ -1007,8 +1007,8 @@
       "name": "paiement",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "paiement_id": {
+          "name": "paiement_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -1026,8 +1026,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "objet": {
-          "name": "objet",
+        "paiement_objet": {
+          "name": "paiement_objet",
           "type": "objet_paiement",
           "typeSchema": "public",
           "primaryKey": false,
@@ -1045,78 +1045,78 @@
           "primaryKey": false,
           "notNull": false
         },
-        "montant": {
-          "name": "montant",
+        "paiement_montant": {
+          "name": "paiement_montant",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "statut": {
-          "name": "statut",
+        "paiement_statut": {
+          "name": "paiement_statut",
           "type": "statut_paiement",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
           "default": "'EN_ATTENTE'"
         },
-        "jeton_hash": {
-          "name": "jeton_hash",
+        "paiement_jeton_hash": {
+          "name": "paiement_jeton_hash",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "notification_token_hash": {
-          "name": "notification_token_hash",
+        "paiement_notification_token_hash": {
+          "name": "paiement_notification_token_hash",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "url_paiement": {
-          "name": "url_paiement",
+        "paiement_url": {
+          "name": "paiement_url",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "visite_le": {
-          "name": "visite_le",
+        "paiement_visite_le": {
+          "name": "paiement_visite_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
         },
-        "reference_externe": {
-          "name": "reference_externe",
+        "paiement_reference_externe": {
+          "name": "paiement_reference_externe",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "methode": {
-          "name": "methode",
+        "paiement_methode": {
+          "name": "paiement_methode",
           "type": "methode_paiement",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": false
         },
-        "montant_recu": {
-          "name": "montant_recu",
+        "paiement_montant_recu": {
+          "name": "paiement_montant_recu",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
         },
-        "erreur": {
-          "name": "erreur",
+        "paiement_erreur": {
+          "name": "paiement_erreur",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "cree_le": {
-          "name": "cree_le",
+        "paiement_cree_le": {
+          "name": "paiement_cree_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
         },
-        "confirme_le": {
-          "name": "confirme_le",
+        "paiement_confirme_le": {
+          "name": "paiement_confirme_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
@@ -1133,7 +1133,7 @@
               "nulls": "last"
             },
             {
-              "expression": "statut",
+              "expression": "paiement_statut",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -1157,7 +1157,7 @@
           "isUnique": true,
           "with": {},
           "method": "btree",
-          "where": "statut = 'EN_ATTENTE'",
+          "where": "paiement_statut = 'EN_ATTENTE'",
           "concurrently": false
         },
         "paiement_un_en_attente_inscription": {
@@ -1173,59 +1173,59 @@
           "isUnique": true,
           "with": {},
           "method": "btree",
-          "where": "statut = 'EN_ATTENTE'",
+          "where": "paiement_statut = 'EN_ATTENTE'",
           "concurrently": false
         }
       },
       "foreignKeys": {
-        "paiement_universite_id_universite_id_fk": {
-          "name": "paiement_universite_id_universite_id_fk",
+        "paiement_universite_id_universite_universite_id_fk": {
+          "name": "paiement_universite_id_universite_universite_id_fk",
           "tableFrom": "paiement",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "paiement_utilisateur_id_utilisateur_id_fk": {
-          "name": "paiement_utilisateur_id_utilisateur_id_fk",
+        "paiement_utilisateur_id_utilisateur_utilisateur_id_fk": {
+          "name": "paiement_utilisateur_id_utilisateur_utilisateur_id_fk",
           "tableFrom": "paiement",
           "columnsFrom": [
             "utilisateur_id"
           ],
           "tableTo": "utilisateur",
           "columnsTo": [
-            "id"
+            "utilisateur_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "paiement_candidature_id_candidature_id_fk": {
-          "name": "paiement_candidature_id_candidature_id_fk",
+        "paiement_candidature_id_candidature_candidature_id_fk": {
+          "name": "paiement_candidature_id_candidature_candidature_id_fk",
           "tableFrom": "paiement",
           "columnsFrom": [
             "candidature_id"
           ],
           "tableTo": "candidature",
           "columnsTo": [
-            "id"
+            "candidature_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "paiement_inscription_id_inscription_id_fk": {
-          "name": "paiement_inscription_id_inscription_id_fk",
+        "paiement_inscription_id_inscription_inscription_id_fk": {
+          "name": "paiement_inscription_id_inscription_inscription_id_fk",
           "tableFrom": "paiement",
           "columnsFrom": [
             "inscription_id"
           ],
           "tableTo": "inscription",
           "columnsTo": [
-            "id"
+            "inscription_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1233,10 +1233,10 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "paiement_reference_externe_unique": {
-          "name": "paiement_reference_externe_unique",
+        "paiement_paiement_reference_externe_unique": {
+          "name": "paiement_paiement_reference_externe_unique",
           "columns": [
-            "reference_externe"
+            "paiement_reference_externe"
           ],
           "nullsNotDistinct": false
         }
@@ -1249,8 +1249,8 @@
       "name": "parcours",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "parcours_id": {
+          "name": "parcours_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -1262,14 +1262,14 @@
           "primaryKey": false,
           "notNull": true
         },
-        "code": {
-          "name": "code",
+        "parcours_code": {
+          "name": "parcours_code",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "nom": {
-          "name": "nom",
+        "parcours_nom": {
+          "name": "parcours_nom",
           "type": "text",
           "primaryKey": false,
           "notNull": true
@@ -1286,7 +1286,7 @@
               "nulls": "last"
             },
             {
-              "expression": "code",
+              "expression": "parcours_code",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -1299,15 +1299,15 @@
         }
       },
       "foreignKeys": {
-        "parcours_mention_id_mention_id_fk": {
-          "name": "parcours_mention_id_mention_id_fk",
+        "parcours_mention_id_mention_mention_id_fk": {
+          "name": "parcours_mention_id_mention_mention_id_fk",
           "tableFrom": "parcours",
           "columnsFrom": [
             "mention_id"
           ],
           "tableTo": "mention",
           "columnsTo": [
-            "id"
+            "mention_id"
           ],
           "onUpdate": "no action",
           "onDelete": "cascade"
@@ -1323,8 +1323,8 @@
       "name": "publication",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "publication_id": {
+          "name": "publication_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -1342,34 +1342,34 @@
           "primaryKey": false,
           "notNull": true
         },
-        "titre": {
-          "name": "titre",
+        "publication_titre": {
+          "name": "publication_titre",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "contenu": {
-          "name": "contenu",
+        "publication_contenu": {
+          "name": "publication_contenu",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "image_url": {
-          "name": "image_url",
+        "publication_image_url": {
+          "name": "publication_image_url",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "type": {
-          "name": "type",
+        "publication_type": {
+          "name": "publication_type",
           "type": "type_publication",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
           "default": "'ACTUALITE'"
         },
-        "audience": {
-          "name": "audience",
+        "publication_audience": {
+          "name": "publication_audience",
           "type": "audience",
           "typeSchema": "public",
           "primaryKey": false,
@@ -1388,36 +1388,36 @@
           "primaryKey": false,
           "notNull": false
         },
-        "niveau": {
-          "name": "niveau",
+        "publication_niveau": {
+          "name": "publication_niveau",
           "type": "niveau",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": false
         },
-        "epinglee": {
-          "name": "epinglee",
+        "publication_epinglee": {
+          "name": "publication_epinglee",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
           "default": false
         },
-        "statut": {
-          "name": "statut",
+        "publication_statut": {
+          "name": "publication_statut",
           "type": "statut_publication",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
           "default": "'BROUILLON'"
         },
-        "publiee_le": {
-          "name": "publiee_le",
+        "publication_publiee_le": {
+          "name": "publication_publiee_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
         },
-        "cree_le": {
-          "name": "cree_le",
+        "publication_cree_le": {
+          "name": "publication_cree_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
@@ -1435,13 +1435,13 @@
               "nulls": "last"
             },
             {
-              "expression": "statut",
+              "expression": "publication_statut",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
             },
             {
-              "expression": "audience",
+              "expression": "publication_audience",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -1454,54 +1454,54 @@
         }
       },
       "foreignKeys": {
-        "publication_universite_id_universite_id_fk": {
-          "name": "publication_universite_id_universite_id_fk",
+        "publication_universite_id_universite_universite_id_fk": {
+          "name": "publication_universite_id_universite_universite_id_fk",
           "tableFrom": "publication",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "publication_auteur_id_utilisateur_id_fk": {
-          "name": "publication_auteur_id_utilisateur_id_fk",
+        "publication_auteur_id_utilisateur_utilisateur_id_fk": {
+          "name": "publication_auteur_id_utilisateur_utilisateur_id_fk",
           "tableFrom": "publication",
           "columnsFrom": [
             "auteur_id"
           ],
           "tableTo": "utilisateur",
           "columnsTo": [
-            "id"
+            "utilisateur_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "publication_concours_id_concours_id_fk": {
-          "name": "publication_concours_id_concours_id_fk",
+        "publication_concours_id_concours_concours_id_fk": {
+          "name": "publication_concours_id_concours_concours_id_fk",
           "tableFrom": "publication",
           "columnsFrom": [
             "concours_id"
           ],
           "tableTo": "concours",
           "columnsTo": [
-            "id"
+            "concours_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "publication_parcours_id_parcours_id_fk": {
-          "name": "publication_parcours_id_parcours_id_fk",
+        "publication_parcours_id_parcours_parcours_id_fk": {
+          "name": "publication_parcours_id_parcours_parcours_id_fk",
           "tableFrom": "publication",
           "columnsFrom": [
             "parcours_id"
           ],
           "tableTo": "parcours",
           "columnsTo": [
-            "id"
+            "parcours_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1517,8 +1517,8 @@
       "name": "question_visiteur",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "question_visiteur_id": {
+          "name": "question_visiteur_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -1530,38 +1530,38 @@
           "primaryKey": false,
           "notNull": true
         },
-        "nom": {
-          "name": "nom",
+        "question_visiteur_nom": {
+          "name": "question_visiteur_nom",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "email": {
-          "name": "email",
+        "question_visiteur_email": {
+          "name": "question_visiteur_email",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "sujet": {
-          "name": "sujet",
+        "question_visiteur_sujet": {
+          "name": "question_visiteur_sujet",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "message": {
-          "name": "message",
+        "question_visiteur_message": {
+          "name": "question_visiteur_message",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "reponse": {
-          "name": "reponse",
+        "question_visiteur_reponse": {
+          "name": "question_visiteur_reponse",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "statut": {
-          "name": "statut",
+        "question_visiteur_statut": {
+          "name": "question_visiteur_statut",
           "type": "statut_question",
           "typeSchema": "public",
           "primaryKey": false,
@@ -1574,15 +1574,15 @@
           "primaryKey": false,
           "notNull": false
         },
-        "cree_le": {
-          "name": "cree_le",
+        "question_visiteur_posee_le": {
+          "name": "question_visiteur_posee_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
         },
-        "repondu_le": {
-          "name": "repondu_le",
+        "question_visiteur_repondu_le": {
+          "name": "question_visiteur_repondu_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
@@ -1590,28 +1590,28 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "question_visiteur_universite_id_universite_id_fk": {
-          "name": "question_visiteur_universite_id_universite_id_fk",
+        "question_visiteur_universite_id_universite_universite_id_fk": {
+          "name": "question_visiteur_universite_id_universite_universite_id_fk",
           "tableFrom": "question_visiteur",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
-        "question_visiteur_repondant_id_utilisateur_id_fk": {
-          "name": "question_visiteur_repondant_id_utilisateur_id_fk",
+        "question_visiteur_repondant_id_utilisateur_utilisateur_id_fk": {
+          "name": "question_visiteur_repondant_id_utilisateur_utilisateur_id_fk",
           "tableFrom": "question_visiteur",
           "columnsFrom": [
             "repondant_id"
           ],
           "tableTo": "utilisateur",
           "columnsTo": [
-            "id"
+            "utilisateur_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1627,74 +1627,74 @@
       "name": "universite",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "universite_id": {
+          "name": "universite_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
           "default": "gen_random_uuid()"
         },
-        "nom": {
-          "name": "nom",
+        "universite_nom": {
+          "name": "universite_nom",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "sigle": {
-          "name": "sigle",
+        "universite_sigle": {
+          "name": "universite_sigle",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "slug": {
-          "name": "slug",
+        "universite_slug": {
+          "name": "universite_slug",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "type": {
-          "name": "type",
+        "universite_type": {
+          "name": "universite_type",
           "type": "type_universite",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
           "default": "'PRIVEE'"
         },
-        "presentation": {
-          "name": "presentation",
+        "universite_presentation": {
+          "name": "universite_presentation",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "default": "''"
         },
-        "email_contact": {
-          "name": "email_contact",
+        "universite_email_contact": {
+          "name": "universite_email_contact",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "telephone_contact": {
-          "name": "telephone_contact",
+        "universite_telephone_contact": {
+          "name": "universite_telephone_contact",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "logo_url": {
-          "name": "logo_url",
+        "universite_logo_url": {
+          "name": "universite_logo_url",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "statut": {
-          "name": "statut",
+        "universite_statut": {
+          "name": "universite_statut",
           "type": "statut_universite",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
           "default": "'ACTIVE'"
         },
-        "cree_le": {
-          "name": "cree_le",
+        "universite_cree_le": {
+          "name": "universite_cree_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
@@ -1705,10 +1705,10 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "universite_slug_unique": {
-          "name": "universite_slug_unique",
+        "universite_universite_slug_unique": {
+          "name": "universite_universite_slug_unique",
           "columns": [
-            "slug"
+            "universite_slug"
           ],
           "nullsNotDistinct": false
         }
@@ -1721,8 +1721,8 @@
       "name": "utilisateur",
       "schema": "",
       "columns": {
-        "id": {
-          "name": "id",
+        "utilisateur_id": {
+          "name": "utilisateur_id",
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
@@ -1734,58 +1734,58 @@
           "primaryKey": false,
           "notNull": false
         },
-        "nom": {
-          "name": "nom",
+        "utilisateur_nom": {
+          "name": "utilisateur_nom",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "prenom": {
-          "name": "prenom",
+        "utilisateur_prenom": {
+          "name": "utilisateur_prenom",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "email": {
-          "name": "email",
+        "utilisateur_email": {
+          "name": "utilisateur_email",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "telephone": {
-          "name": "telephone",
+        "utilisateur_telephone": {
+          "name": "utilisateur_telephone",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "date_naissance": {
-          "name": "date_naissance",
+        "utilisateur_date_naissance": {
+          "name": "utilisateur_date_naissance",
           "type": "date",
           "primaryKey": false,
           "notNull": false
         },
-        "mot_de_passe_hash": {
-          "name": "mot_de_passe_hash",
+        "utilisateur_mot_de_passe_hash": {
+          "name": "utilisateur_mot_de_passe_hash",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "role": {
-          "name": "role",
+        "utilisateur_role": {
+          "name": "utilisateur_role",
           "type": "role",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
         },
-        "actif": {
-          "name": "actif",
+        "utilisateur_actif": {
+          "name": "utilisateur_actif",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
           "default": true
         },
-        "cree_le": {
-          "name": "cree_le",
+        "utilisateur_cree_le": {
+          "name": "utilisateur_cree_le",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
@@ -1803,7 +1803,7 @@
               "nulls": "last"
             },
             {
-              "expression": "role",
+              "expression": "utilisateur_role",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -1816,15 +1816,15 @@
         }
       },
       "foreignKeys": {
-        "utilisateur_universite_id_universite_id_fk": {
-          "name": "utilisateur_universite_id_universite_id_fk",
+        "utilisateur_universite_id_universite_universite_id_fk": {
+          "name": "utilisateur_universite_id_universite_universite_id_fk",
           "tableFrom": "utilisateur",
           "columnsFrom": [
             "universite_id"
           ],
           "tableTo": "universite",
           "columnsTo": [
-            "id"
+            "universite_id"
           ],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1832,10 +1832,10 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "utilisateur_email_unique": {
-          "name": "utilisateur_email_unique",
+        "utilisateur_utilisateur_email_unique": {
+          "name": "utilisateur_utilisateur_email_unique",
           "columns": [
-            "email"
+            "utilisateur_email"
           ],
           "nullsNotDistinct": false
         }

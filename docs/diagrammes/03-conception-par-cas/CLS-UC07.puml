@@ -14,30 +14,30 @@ class CandidatureService <<control>> {
   + deposer(concoursId, dto): Candidature
 }
 class Concours <<entity>> {
-  - id: UUID
-  - titre: String
-  - description: Text
-  - niveau: Niveau
-  - anneeUniversitaire: String
-  - nbPlaces: Int
+  - concoursId: UUID
+  - concoursTitre: String
+  - concoursDescription: String
+  - concoursNiveau: Niveau
+  - concoursAnneeUniversitaire: String
+  - concoursNbPlaces: Int
   ...
 }
 class Utilisateur <<entity>> {
-  - id: UUID
-  - nom: String
-  - prenom: String
-  - email: String
-  - telephone: String
-  - dateNaissance: Date
+  - utilisateurId: UUID
+  - utilisateurNom: String
+  - utilisateurPrenom: String
+  - utilisateurEmail: String
+  - utilisateurTelephone: String
+  - utilisateurDateNaissance: Date
   ...
 }
 class Candidature <<entity>> {
-  - id: UUID
-  - numeroDossier: String
-  - serieBac: String
-  - anneeBac: Int
-  - note: Decimal
-  - rang: Int
+  - candidatureId: UUID
+  - candidatureNumeroDossier: String
+  - candidatureSerieBac: String
+  - candidatureAnneeBac: Int
+  - candidatureNote: Decimal
+  - candidatureRang: Int
   ...
 }
 class BrevoClient <<control>> {

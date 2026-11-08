@@ -16,12 +16,12 @@ class PersonnelService <<control>> {
   + desactiver(id)
 }
 class Utilisateur <<entity>> {
-  - id: UUID
-  - nom: String
-  - prenom: String
-  - email: String
-  - telephone: String
-  - dateNaissance: Date
+  - utilisateurId: UUID
+  - utilisateurNom: String
+  - utilisateurPrenom: String
+  - utilisateurEmail: String
+  - utilisateurTelephone: String
+  - utilisateurDateNaissance: Date
   ...
 }
 class BrevoClient <<control>> {

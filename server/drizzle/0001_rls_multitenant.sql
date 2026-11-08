@@ -10,7 +10,7 @@ CREATE OR REPLACE FUNCTION app_universite() RETURNS uuid
 CREATE OR REPLACE FUNCTION app_systeme() RETURNS boolean
   LANGUAGE sql STABLE AS $$ SELECT coalesce(current_setting('app.systeme', true), 'off') = 'on' $$;--> statement-breakpoint
 
--- Tables portant directement universite_id
+-- Tables portant directement la clé étrangère universite_id
 DO $$
 DECLARE t text;
 BEGIN
@@ -25,14 +25,15 @@ BEGIN
   END LOOP;
 END $$;--> statement-breakpoint
 
--- Tables rattachées indirectement : parcours (via mention) et candidature (via concours)
+-- Tables rattachées indirectement : parcours (via mention) et candidature (via concours).
+-- Les colonnes sont QUALIFIÉES (parcours.mention_id) : sinon la sous-requête comparerait la mention à elle-même.
 ALTER TABLE parcours ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 ALTER TABLE parcours FORCE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE POLICY isolation_universite ON parcours
-  USING (app_systeme() OR EXISTS (SELECT 1 FROM mention m WHERE m.id = mention_id AND m.universite_id = app_universite()))
-  WITH CHECK (app_systeme() OR EXISTS (SELECT 1 FROM mention m WHERE m.id = mention_id AND m.universite_id = app_universite()));--> statement-breakpoint
+  USING (app_systeme() OR EXISTS (SELECT 1 FROM mention m WHERE m.mention_id = parcours.mention_id AND m.universite_id = app_universite()))
+  WITH CHECK (app_systeme() OR EXISTS (SELECT 1 FROM mention m WHERE m.mention_id = parcours.mention_id AND m.universite_id = app_universite()));--> statement-breakpoint
 ALTER TABLE candidature ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 ALTER TABLE candidature FORCE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE POLICY isolation_universite ON candidature
-  USING (app_systeme() OR EXISTS (SELECT 1 FROM concours c WHERE c.id = concours_id AND c.universite_id = app_universite()))
-  WITH CHECK (app_systeme() OR EXISTS (SELECT 1 FROM concours c WHERE c.id = concours_id AND c.universite_id = app_universite()));
+  USING (app_systeme() OR EXISTS (SELECT 1 FROM concours c WHERE c.concours_id = candidature.concours_id AND c.universite_id = app_universite()))
+  WITH CHECK (app_systeme() OR EXISTS (SELECT 1 FROM concours c WHERE c.concours_id = candidature.concours_id AND c.universite_id = app_universite()));

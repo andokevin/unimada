@@ -18,20 +18,20 @@ class QuestionService <<control>> {
   + versFaq(id): Faq
 }
 class QuestionVisiteur <<entity>> {
-  - id: UUID
-  - nom: String
-  - email: String
-  - sujet: String
-  - message: Text
-  - reponse: Text
+  - questionVisiteurId: UUID
+  - questionVisiteurNom: String
+  - questionVisiteurEmail: String
+  - questionVisiteurSujet: String
+  - questionVisiteurMessage: String
+  - questionVisiteurReponse: String
   ...
 }
 class Faq <<entity>> {
-  - id: UUID
-  - question: String
-  - reponse: Text
-  - ordre: Int
-  - publiee: Boolean
+  - faqId: UUID
+  - faqQuestion: String
+  - faqReponse: String
+  - faqOrdre: Int
+  - faqPubliee: Boolean
 }
 class BrevoClient <<control>> {
   + envoyerEmail(dest, objet, html): Boolean

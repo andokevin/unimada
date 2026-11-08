@@ -18,21 +18,21 @@ class UniversiteService <<control>> {
   + changerStatut(id, statut)
 }
 class Universite <<entity>> {
-  - id: UUID
-  - nom: String
-  - sigle: String
-  - slug: String
-  - type: TypeUniversite
-  - presentation: Text
+  - universiteId: UUID
+  - universiteNom: String
+  - universiteSigle: String
+  - universiteSlug: String
+  - universiteType: TypeUniversite
+  - universitePresentation: String
   ...
 }
 class Utilisateur <<entity>> {
-  - id: UUID
-  - nom: String
-  - prenom: String
-  - email: String
-  - telephone: String
-  - dateNaissance: Date
+  - utilisateurId: UUID
+  - utilisateurNom: String
+  - utilisateurPrenom: String
+  - utilisateurEmail: String
+  - utilisateurTelephone: String
+  - utilisateurDateNaissance: Date
   ...
 }
 class BrevoClient <<control>> {

@@ -19,9 +19,9 @@ export async function indicateurs(universiteId: string) {
     .where(and(eq(paiements.universiteId, universiteId), eq(paiements.statut, "REUSSI")));
   const parConcours = await db.select({
     concours: concours.titre, statut: concours.statut,
-    candidats: sql<number>`(select count(*)::int from candidature c where c.concours_id = "concours"."id")`,
-    encaisse: sql<number>`(select coalesce(sum(p.montant),0)::int from paiement p join candidature c on c.id = p.candidature_id
-      where c.concours_id = "concours"."id" and p.statut = 'REUSSI')`,
+    candidats: sql<number>`(select count(*)::int from candidature c where c.concours_id = "concours"."concours_id")`,
+    encaisse: sql<number>`(select coalesce(sum(p.paiement_montant),0)::int from paiement p join candidature c on c.candidature_id = p.candidature_id
+      where c.concours_id = "concours"."concours_id" and p.paiement_statut = 'REUSSI')`,
   }).from(concours).where(eq(concours.universiteId, universiteId)).orderBy(desc(concours.creeLe));
   return {
     concoursOuverts: await compte(concours, and(eq(concours.universiteId, universiteId), eq(concours.statut, "OUVERT"))),

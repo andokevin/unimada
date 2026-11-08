@@ -18,30 +18,30 @@ class PaiementService <<control>> {
   + statut(id, utilisateur)
 }
 class Paiement <<entity>> {
-  - id: UUID
-  - objet: ObjetPaiement
-  - montant: Int
-  - statut: StatutPaiement
-  - jetonHash: String
-  - notificationTokenHash: String
+  - paiementId: UUID
+  - paiementObjet: ObjetPaiement
+  - paiementMontant: Int
+  - paiementStatut: StatutPaiement
+  - paiementJetonHash: String
+  - paiementNotificationTokenHash: String
   ...
 }
 class Candidature <<entity>> {
-  - id: UUID
-  - numeroDossier: String
-  - serieBac: String
-  - anneeBac: Int
-  - note: Decimal
-  - rang: Int
+  - candidatureId: UUID
+  - candidatureNumeroDossier: String
+  - candidatureSerieBac: String
+  - candidatureAnneeBac: Int
+  - candidatureNote: Decimal
+  - candidatureRang: Int
   ...
 }
 class Inscription <<entity>> {
-  - id: UUID
-  - matricule: String
-  - niveau: Niveau
-  - anneeUniversitaire: String
-  - adresse: String
-  - contactUrgence: String
+  - inscriptionId: UUID
+  - inscriptionNiveau: Niveau
+  - inscriptionAnneeUniversitaire: String
+  - inscriptionMatricule: String
+  - inscriptionAdresse: String
+  - inscriptionContactUrgence: String
   ...
 }
 class PapiClient <<control>> {

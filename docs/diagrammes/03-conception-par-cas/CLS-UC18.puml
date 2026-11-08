@@ -18,11 +18,11 @@ class FaqService <<control>> {
   + supprimer(id)
 }
 class Faq <<entity>> {
-  - id: UUID
-  - question: String
-  - reponse: Text
-  - ordre: Int
-  - publiee: Boolean
+  - faqId: UUID
+  - faqQuestion: String
+  - faqReponse: String
+  - faqOrdre: Int
+  - faqPubliee: Boolean
 }
 V ..> FaqController
 FaqController --> FaqService

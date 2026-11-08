@@ -16,43 +16,43 @@ class VitrineService <<control>> {
   + concours(slug, id): Concours
 }
 class Universite <<entity>> {
-  - id: UUID
-  - nom: String
-  - sigle: String
-  - slug: String
-  - type: TypeUniversite
-  - presentation: Text
+  - universiteId: UUID
+  - universiteNom: String
+  - universiteSigle: String
+  - universiteSlug: String
+  - universiteType: TypeUniversite
+  - universitePresentation: String
   ...
 }
 class Parcours <<entity>> {
-  - id: UUID
-  - code: String
-  - nom: String
+  - parcoursId: UUID
+  - parcoursCode: String
+  - parcoursNom: String
 }
 class Concours <<entity>> {
-  - id: UUID
-  - titre: String
-  - description: Text
-  - niveau: Niveau
-  - anneeUniversitaire: String
-  - nbPlaces: Int
+  - concoursId: UUID
+  - concoursTitre: String
+  - concoursDescription: String
+  - concoursNiveau: Niveau
+  - concoursAnneeUniversitaire: String
+  - concoursNbPlaces: Int
   ...
 }
 class Publication <<entity>> {
-  - id: UUID
-  - titre: String
-  - contenu: Text
-  - imageUrl: String
-  - type: TypePublication
-  - audience: Audience
+  - publicationId: UUID
+  - publicationTitre: String
+  - publicationContenu: String
+  - publicationImageUrl: String
+  - publicationType: TypePublication
+  - publicationAudience: Audience
   ...
 }
 class Faq <<entity>> {
-  - id: UUID
-  - question: String
-  - reponse: Text
-  - ordre: Int
-  - publiee: Boolean
+  - faqId: UUID
+  - faqQuestion: String
+  - faqReponse: String
+  - faqOrdre: Int
+  - faqPubliee: Boolean
 }
 V ..> VitrineController
 VitrineController --> VitrineService

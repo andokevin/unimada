@@ -114,59 +114,60 @@
 <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="L_StatutCampagne_TERMINEE_AVEC_ERREURS" name="TERMINEE_AVEC_ERREURS"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Universite" name="Universite">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_nom" name="nom" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_sigle" name="sigle" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_slug" name="slug" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_type" name="type" visibility="private" type="T_TypeUniversite"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_presentation" name="presentation" visibility="private" type="T_Text"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_emailContact" name="emailContact" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_telephoneContact" name="telephoneContact" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_logoUrl" name="logoUrl" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_statut" name="statut" visibility="private" type="T_StatutUniversite"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_creeLe" name="creeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteId" name="universiteId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteNom" name="universiteNom" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteSigle" name="universiteSigle" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteSlug" name="universiteSlug" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteType" name="universiteType" visibility="private" type="T_TypeUniversite"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universitePresentation" name="universitePresentation" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteEmailContact" name="universiteEmailContact" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteTelephoneContact" name="universiteTelephoneContact" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteLogoUrl" name="universiteLogoUrl" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteStatut" name="universiteStatut" visibility="private" type="T_StatutUniversite"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Universite_universiteCreeLe" name="universiteCreeLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Universite_0" name="estActive" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Universite_1" name="suspendre" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Universite_2" name="reactiver" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Utilisateur" name="Utilisateur">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_nom" name="nom" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_prenom" name="prenom" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_email" name="email" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_telephone" name="telephone" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_dateNaissance" name="dateNaissance" visibility="private" type="T_Date"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_motDePasseHash" name="motDePasseHash" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_role" name="role" visibility="private" type="T_Role"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_actif" name="actif" visibility="private" type="T_Boolean"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_creeLe" name="creeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_utilisateurId" name="utilisateurId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_utilisateurNom" name="utilisateurNom" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_utilisateurPrenom" name="utilisateurPrenom" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_utilisateurEmail" name="utilisateurEmail" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_utilisateurTelephone" name="utilisateurTelephone" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_utilisateurDateNaissance" name="utilisateurDateNaissance" visibility="private" type="T_Date"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_utilisateurMotDePasseHash" name="utilisateurMotDePasseHash" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_utilisateurRole" name="utilisateurRole" visibility="private" type="T_Role"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_utilisateurActif" name="utilisateurActif" visibility="private" type="T_Boolean"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Utilisateur_utilisateurCreeLe" name="utilisateurCreeLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Utilisateur_0" name="verifierMotDePasse" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Utilisateur_1" name="devenirEtudiant" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Utilisateur_2" name="nomComplet" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Mention" name="Mention">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Mention_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Mention_code" name="code" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Mention_nom" name="nom" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Mention_mentionId" name="mentionId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Mention_mentionCode" name="mentionCode" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Mention_mentionNom" name="mentionNom" visibility="private" type="T_String"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Parcours" name="Parcours">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_code" name="code" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_nom" name="nom" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_parcoursId" name="parcoursId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_parcoursCode" name="parcoursCode" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Parcours_parcoursNom" name="parcoursNom" visibility="private" type="T_String"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Concours" name="Concours">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_titre" name="titre" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_description" name="description" visibility="private" type="T_Text"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_niveau" name="niveau" visibility="private" type="T_Niveau"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_anneeUniversitaire" name="anneeUniversitaire" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_nbPlaces" name="nbPlaces" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_dateOuverture" name="dateOuverture" visibility="private" type="T_Date"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_dateCloture" name="dateCloture" visibility="private" type="T_Date"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_dateEpreuve" name="dateEpreuve" visibility="private" type="T_Date"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_fraisConcours" name="fraisConcours" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_fraisInscription" name="fraisInscription" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_statut" name="statut" visibility="private" type="T_StatutConcours"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursId" name="concoursId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursTitre" name="concoursTitre" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursDescription" name="concoursDescription" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursNiveau" name="concoursNiveau" visibility="private" type="T_Niveau"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursAnneeUniversitaire" name="concoursAnneeUniversitaire" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursNbPlaces" name="concoursNbPlaces" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursDateOuverture" name="concoursDateOuverture" visibility="private" type="T_Date"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursDateCloture" name="concoursDateCloture" visibility="private" type="T_Date"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursDateEpreuve" name="concoursDateEpreuve" visibility="private" type="T_Date"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursFraisConcours" name="concoursFraisConcours" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursFraisInscription" name="concoursFraisInscription" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursStatut" name="concoursStatut" visibility="private" type="T_StatutConcours"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Concours_concoursCreeLe" name="concoursCreeLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Concours_0" name="estOuvert" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Concours_1" name="publier" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Concours_2" name="cloturer" visibility="public"/>
@@ -174,47 +175,48 @@
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Concours_4" name="publierResultats" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Candidature" name="Candidature">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_numeroDossier" name="numeroDossier" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_serieBac" name="serieBac" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_anneeBac" name="anneeBac" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_note" name="note" visibility="private" type="T_Decimal"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_rang" name="rang" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_motifRejet" name="motifRejet" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_statut" name="statut" visibility="private" type="T_StatutCandidature"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_deposeLe" name="deposeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureId" name="candidatureId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureNumeroDossier" name="candidatureNumeroDossier" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureSerieBac" name="candidatureSerieBac" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureAnneeBac" name="candidatureAnneeBac" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureNote" name="candidatureNote" visibility="private" type="T_Decimal"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureRang" name="candidatureRang" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureMotifRejet" name="candidatureMotifRejet" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureStatut" name="candidatureStatut" visibility="private" type="T_StatutCandidature"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Candidature_candidatureDeposeLe" name="candidatureDeposeLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_0" name="genererNumero" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_1" name="marquerPayee" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_2" name="valider" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Candidature_3" name="rejeter" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Inscription" name="Inscription">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_matricule" name="matricule" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_niveau" name="niveau" visibility="private" type="T_Niveau"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_anneeUniversitaire" name="anneeUniversitaire" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_adresse" name="adresse" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_contactUrgence" name="contactUrgence" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_statut" name="statut" visibility="private" type="T_StatutInscription"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_valideeLe" name="valideeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionId" name="inscriptionId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionNiveau" name="inscriptionNiveau" visibility="private" type="T_Niveau"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionAnneeUniversitaire" name="inscriptionAnneeUniversitaire" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionMatricule" name="inscriptionMatricule" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionAdresse" name="inscriptionAdresse" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionContactUrgence" name="inscriptionContactUrgence" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionStatut" name="inscriptionStatut" visibility="private" type="T_StatutInscription"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionCreeLe" name="inscriptionCreeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Inscription_inscriptionValideeLe" name="inscriptionValideeLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Inscription_0" name="attribuerMatricule" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Inscription_1" name="valider" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Paiement" name="Paiement">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_objet" name="objet" visibility="private" type="T_ObjetPaiement"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_montant" name="montant" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_statut" name="statut" visibility="private" type="T_StatutPaiement"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_jetonHash" name="jetonHash" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_notificationTokenHash" name="notificationTokenHash" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_urlPaiement" name="urlPaiement" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_visiteLe" name="visiteLe" visibility="private" type="T_DateTime"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_referenceExterne" name="referenceExterne" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_methode" name="methode" visibility="private" type="T_MethodePaiement"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_montantRecu" name="montantRecu" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_erreur" name="erreur" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_creeLe" name="creeLe" visibility="private" type="T_DateTime"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_confirmeLe" name="confirmeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementId" name="paiementId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementObjet" name="paiementObjet" visibility="private" type="T_ObjetPaiement"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementMontant" name="paiementMontant" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementStatut" name="paiementStatut" visibility="private" type="T_StatutPaiement"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementJetonHash" name="paiementJetonHash" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementNotificationTokenHash" name="paiementNotificationTokenHash" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementUrl" name="paiementUrl" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementVisiteLe" name="paiementVisiteLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementReferenceExterne" name="paiementReferenceExterne" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementMethode" name="paiementMethode" visibility="private" type="T_MethodePaiement"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementMontantRecu" name="paiementMontantRecu" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementErreur" name="paiementErreur" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementCreeLe" name="paiementCreeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Paiement_paiementConfirmeLe" name="paiementConfirmeLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Paiement_0" name="estEnAttente" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Paiement_1" name="marquerReussi" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Paiement_2" name="marquerEchoue" visibility="public"/>
@@ -222,73 +224,74 @@
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Paiement_4" name="peutEtreReutilise" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Document" name="Document">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Document_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Document_type" name="type" visibility="private" type="T_TypeDocument"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Document_numero" name="numero" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Document_codeVerification" name="codeVerification" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Document_emisLe" name="emisLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Document_documentId" name="documentId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Document_documentType" name="documentType" visibility="private" type="T_TypeDocument"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Document_documentNumero" name="documentNumero" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Document_documentCodeVerification" name="documentCodeVerification" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Document_documentEmisLe" name="documentEmisLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Document_0" name="genererCode" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Document_1" name="urlVerification" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Publication" name="Publication">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_titre" name="titre" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_contenu" name="contenu" visibility="private" type="T_Text"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_imageUrl" name="imageUrl" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_type" name="type" visibility="private" type="T_TypePublication"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_audience" name="audience" visibility="private" type="T_Audience"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_niveau" name="niveau" visibility="private" type="T_Niveau"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_epinglee" name="epinglee" visibility="private" type="T_Boolean"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_statut" name="statut" visibility="private" type="T_StatutPublication"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publieeLe" name="publieeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationId" name="publicationId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationTitre" name="publicationTitre" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationContenu" name="publicationContenu" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationImageUrl" name="publicationImageUrl" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationType" name="publicationType" visibility="private" type="T_TypePublication"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationAudience" name="publicationAudience" visibility="private" type="T_Audience"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationNiveau" name="publicationNiveau" visibility="private" type="T_Niveau"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationEpinglee" name="publicationEpinglee" visibility="private" type="T_Boolean"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationStatut" name="publicationStatut" visibility="private" type="T_StatutPublication"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationPublieeLe" name="publicationPublieeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Publication_publicationCreeLe" name="publicationCreeLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Publication_0" name="publier" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Publication_1" name="depublier" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Publication_2" name="estVisiblePar" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_Faq" name="Faq">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Faq_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Faq_question" name="question" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Faq_reponse" name="reponse" visibility="private" type="T_Text"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Faq_ordre" name="ordre" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_Faq_publiee" name="publiee" visibility="private" type="T_Boolean"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Faq_faqId" name="faqId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Faq_faqQuestion" name="faqQuestion" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Faq_faqReponse" name="faqReponse" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Faq_faqOrdre" name="faqOrdre" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_Faq_faqPubliee" name="faqPubliee" visibility="private" type="T_Boolean"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Faq_0" name="publier" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_Faq_1" name="masquer" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_QuestionVisiteur" name="QuestionVisiteur">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_nom" name="nom" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_email" name="email" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_sujet" name="sujet" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_message" name="message" visibility="private" type="T_Text"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_reponse" name="reponse" visibility="private" type="T_Text"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_statut" name="statut" visibility="private" type="T_StatutQuestion"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_poseeLe" name="poseeLe" visibility="private" type="T_DateTime"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_reponduLe" name="reponduLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_questionVisiteurId" name="questionVisiteurId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_questionVisiteurNom" name="questionVisiteurNom" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_questionVisiteurEmail" name="questionVisiteurEmail" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_questionVisiteurSujet" name="questionVisiteurSujet" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_questionVisiteurMessage" name="questionVisiteurMessage" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_questionVisiteurReponse" name="questionVisiteurReponse" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_questionVisiteurStatut" name="questionVisiteurStatut" visibility="private" type="T_StatutQuestion"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_questionVisiteurPoseeLe" name="questionVisiteurPoseeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_QuestionVisiteur_questionVisiteurReponduLe" name="questionVisiteurReponduLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_QuestionVisiteur_0" name="repondre" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_QuestionVisiteur_1" name="archiver" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_QuestionVisiteur_2" name="versFaq" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_CampagneEmail" name="CampagneEmail">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_objet" name="objet" visibility="private" type="T_String"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_message" name="message" visibility="private" type="T_Text"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_cible" name="cible" visibility="private" type="T_CibleCampagne"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_niveau" name="niveau" visibility="private" type="T_Niveau"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_nbDestinataires" name="nbDestinataires" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_nbEnvoyes" name="nbEnvoyes" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_nbEchecs" name="nbEchecs" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_statut" name="statut" visibility="private" type="T_StatutCampagne"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_envoyeeLe" name="envoyeeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_campagneEmailId" name="campagneEmailId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_campagneEmailObjet" name="campagneEmailObjet" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_campagneEmailMessage" name="campagneEmailMessage" visibility="private" type="T_String"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_campagneEmailCible" name="campagneEmailCible" visibility="private" type="T_CibleCampagne"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_campagneEmailNiveau" name="campagneEmailNiveau" visibility="private" type="T_Niveau"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_campagneEmailNbDestinataires" name="campagneEmailNbDestinataires" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_campagneEmailNbEnvoyes" name="campagneEmailNbEnvoyes" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_campagneEmailNbEchecs" name="campagneEmailNbEchecs" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_campagneEmailStatut" name="campagneEmailStatut" visibility="private" type="T_StatutCampagne"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_CampagneEmail_campagneEmailEnvoyeeLe" name="campagneEmailEnvoyeeLe" visibility="private" type="T_DateTime"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_CampagneEmail_0" name="destinataires" visibility="public"/>
 <ownedOperation xmi:type="uml:Operation" xmi:id="O_CampagneEmail_1" name="enregistrerResultat" visibility="public"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Class" xmi:id="C_JournalExport" name="JournalExport">
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_id" name="id" visibility="private" type="T_UUID"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_liste" name="liste" visibility="private" type="T_TypeListe"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_format" name="format" visibility="private" type="T_FormatExport"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_filtres" name="filtres" visibility="private" type="T_Json"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_nbLignes" name="nbLignes" visibility="private" type="T_Int"/>
-<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_creeLe" name="creeLe" visibility="private" type="T_DateTime"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_journalExportId" name="journalExportId" visibility="private" type="T_UUID"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_journalExportListe" name="journalExportListe" visibility="private" type="T_TypeListe"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_journalExportFormat" name="journalExportFormat" visibility="private" type="T_FormatExport"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_journalExportFiltres" name="journalExportFiltres" visibility="private" type="T_Json"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_journalExportNbLignes" name="journalExportNbLignes" visibility="private" type="T_Int"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="A_JournalExport_journalExportCreeLe" name="journalExportCreeLe" visibility="private" type="T_DateTime"/>
 </packagedElement>
 <packagedElement xmi:type="uml:Association" xmi:id="AS0" name="emploie / accueille" memberEnd="E0s E0t"><ownedEnd xmi:type="uml:Property" xmi:id="E0s" type="C_Universite" association="AS0"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E0sl" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E0su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E0t" type="C_Utilisateur" association="AS0"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E0tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E0tu" value="-1"/></ownedEnd></packagedElement>
 <packagedElement xmi:type="uml:Association" xmi:id="AS1" name="" memberEnd="E1s E1t"><ownedEnd xmi:type="uml:Property" xmi:id="E1s" type="C_Universite" association="AS1" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E1sl" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E1su" value="1"/></ownedEnd><ownedEnd xmi:type="uml:Property" xmi:id="E1t" type="C_Mention" association="AS1"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="E1tl" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="E1tu" value="-1"/></ownedEnd></packagedElement>

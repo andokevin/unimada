@@ -8,133 +8,150 @@ hide circle
 
 title Modèle du domaine — UniMada
 class Universite {
-  nom
-  sigle
-  slug
-  type
-  presentation
-  emailContact
-  telephoneContact
-  logoUrl
-  statut
-  creeLe
+  universiteId
+  universiteNom
+  universiteSigle
+  universiteSlug
+  universiteType
+  universitePresentation
+  universiteEmailContact
+  universiteTelephoneContact
+  universiteLogoUrl
+  universiteStatut
+  universiteCreeLe
 }
 class Utilisateur {
-  nom
-  prenom
-  email
-  telephone
-  dateNaissance
-  motDePasseHash
-  role
-  actif
-  creeLe
+  utilisateurId
+  utilisateurNom
+  utilisateurPrenom
+  utilisateurEmail
+  utilisateurTelephone
+  utilisateurDateNaissance
+  utilisateurMotDePasseHash
+  utilisateurRole
+  utilisateurActif
+  utilisateurCreeLe
 }
 class Mention {
-  code
-  nom
+  mentionId
+  mentionCode
+  mentionNom
 }
 class Parcours {
-  code
-  nom
+  parcoursId
+  parcoursCode
+  parcoursNom
 }
 class Concours {
-  titre
-  description
-  niveau
-  anneeUniversitaire
-  nbPlaces
-  dateOuverture
-  dateCloture
-  dateEpreuve
-  fraisConcours
-  fraisInscription
-  statut
+  concoursId
+  concoursTitre
+  concoursDescription
+  concoursNiveau
+  concoursAnneeUniversitaire
+  concoursNbPlaces
+  concoursDateOuverture
+  concoursDateCloture
+  concoursDateEpreuve
+  concoursFraisConcours
+  concoursFraisInscription
+  concoursStatut
+  concoursCreeLe
 }
 class Candidature {
-  numeroDossier
-  serieBac
-  anneeBac
-  note
-  rang
-  motifRejet
-  statut
-  deposeLe
+  candidatureId
+  candidatureNumeroDossier
+  candidatureSerieBac
+  candidatureAnneeBac
+  candidatureNote
+  candidatureRang
+  candidatureMotifRejet
+  candidatureStatut
+  candidatureDeposeLe
 }
 class Inscription {
-  matricule
-  niveau
-  anneeUniversitaire
-  adresse
-  contactUrgence
-  statut
-  valideeLe
+  inscriptionId
+  inscriptionNiveau
+  inscriptionAnneeUniversitaire
+  inscriptionMatricule
+  inscriptionAdresse
+  inscriptionContactUrgence
+  inscriptionStatut
+  inscriptionCreeLe
+  inscriptionValideeLe
 }
 class Paiement {
-  objet
-  montant
-  statut
-  jetonHash
-  notificationTokenHash
-  urlPaiement
-  visiteLe
-  referenceExterne
-  methode
-  montantRecu
-  erreur
-  creeLe
-  confirmeLe
+  paiementId
+  paiementObjet
+  paiementMontant
+  paiementStatut
+  paiementJetonHash
+  paiementNotificationTokenHash
+  paiementUrl
+  paiementVisiteLe
+  paiementReferenceExterne
+  paiementMethode
+  paiementMontantRecu
+  paiementErreur
+  paiementCreeLe
+  paiementConfirmeLe
 }
 class Document {
-  type
-  numero
-  codeVerification
-  emisLe
+  documentId
+  documentType
+  documentNumero
+  documentCodeVerification
+  documentEmisLe
 }
 class Publication {
-  titre
-  contenu
-  imageUrl
-  type
-  audience
-  niveau
-  epinglee
-  statut
-  publieeLe
+  publicationId
+  publicationTitre
+  publicationContenu
+  publicationImageUrl
+  publicationType
+  publicationAudience
+  publicationNiveau
+  publicationEpinglee
+  publicationStatut
+  publicationPublieeLe
+  publicationCreeLe
 }
 class Faq {
-  question
-  reponse
-  ordre
-  publiee
+  faqId
+  faqQuestion
+  faqReponse
+  faqOrdre
+  faqPubliee
 }
 class QuestionVisiteur {
-  nom
-  email
-  sujet
-  message
-  reponse
-  statut
-  poseeLe
-  reponduLe
+  questionVisiteurId
+  questionVisiteurNom
+  questionVisiteurEmail
+  questionVisiteurSujet
+  questionVisiteurMessage
+  questionVisiteurReponse
+  questionVisiteurStatut
+  questionVisiteurPoseeLe
+  questionVisiteurReponduLe
 }
 class CampagneEmail {
-  objet
-  message
-  cible
-  niveau
-  nbDestinataires
-  nbEnvoyes
-  nbEchecs
-  statut
-  envoyeeLe
+  campagneEmailId
+  campagneEmailObjet
+  campagneEmailMessage
+  campagneEmailCible
+  campagneEmailNiveau
+  campagneEmailNbDestinataires
+  campagneEmailNbEnvoyes
+  campagneEmailNbEchecs
+  campagneEmailStatut
+  campagneEmailEnvoyeeLe
 }
 class JournalExport {
-  liste
-  format
-  filtres
-  nbLignes
-  creeLe
+  journalExportId
+  journalExportListe
+  journalExportFormat
+  journalExportFiltres
+  journalExportNbLignes
+  journalExportCreeLe
 }
 Universite "1" -- "*" Utilisateur : emploie / accueille
 Universite "1" *-- "*" Mention

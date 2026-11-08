@@ -18,39 +18,39 @@ class ExportService <<control>> {
   + versCsv(lignes): String
 }
 class Candidature <<entity>> {
-  - id: UUID
-  - numeroDossier: String
-  - serieBac: String
-  - anneeBac: Int
-  - note: Decimal
-  - rang: Int
+  - candidatureId: UUID
+  - candidatureNumeroDossier: String
+  - candidatureSerieBac: String
+  - candidatureAnneeBac: Int
+  - candidatureNote: Decimal
+  - candidatureRang: Int
   ...
 }
 class Inscription <<entity>> {
-  - id: UUID
-  - matricule: String
-  - niveau: Niveau
-  - anneeUniversitaire: String
-  - adresse: String
-  - contactUrgence: String
+  - inscriptionId: UUID
+  - inscriptionNiveau: Niveau
+  - inscriptionAnneeUniversitaire: String
+  - inscriptionMatricule: String
+  - inscriptionAdresse: String
+  - inscriptionContactUrgence: String
   ...
 }
 class Utilisateur <<entity>> {
-  - id: UUID
-  - nom: String
-  - prenom: String
-  - email: String
-  - telephone: String
-  - dateNaissance: Date
+  - utilisateurId: UUID
+  - utilisateurNom: String
+  - utilisateurPrenom: String
+  - utilisateurEmail: String
+  - utilisateurTelephone: String
+  - utilisateurDateNaissance: Date
   ...
 }
 class JournalExport <<entity>> {
-  - id: UUID
-  - liste: TypeListe
-  - format: FormatExport
-  - filtres: Json
-  - nbLignes: Int
-  - creeLe: DateTime
+  - journalExportId: UUID
+  - journalExportListe: TypeListe
+  - journalExportFormat: FormatExport
+  - journalExportFiltres: Json
+  - journalExportNbLignes: Int
+  - journalExportCreeLe: DateTime
 }
 V ..> ListeController
 ListeController --> ExportService

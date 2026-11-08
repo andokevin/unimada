@@ -8,63 +8,64 @@ hide circle
 
 title Diagramme de classes de conception global — UniMada
 class Universite {
-  - id: UUID
-  - nom: String
-  - sigle: String
-  - slug: String
-  - type: TypeUniversite
-  - presentation: Text
-  - emailContact: String
-  - telephoneContact: String
-  - logoUrl: String
-  - statut: StatutUniversite
-  - creeLe: DateTime
+  - universiteId: UUID
+  - universiteNom: String
+  - universiteSigle: String
+  - universiteSlug: String
+  - universiteType: TypeUniversite
+  - universitePresentation: String
+  - universiteEmailContact: String
+  - universiteTelephoneContact: String
+  - universiteLogoUrl: String
+  - universiteStatut: StatutUniversite
+  - universiteCreeLe: DateTime
   --
   + estActive(): Boolean
   + suspendre(): void
   + reactiver(): void
 }
 class Utilisateur {
-  - id: UUID
-  - nom: String
-  - prenom: String
-  - email: String
-  - telephone: String
-  - dateNaissance: Date
-  - motDePasseHash: String
-  - role: Role
-  - actif: Boolean
-  - creeLe: DateTime
+  - utilisateurId: UUID
+  - utilisateurNom: String
+  - utilisateurPrenom: String
+  - utilisateurEmail: String
+  - utilisateurTelephone: String
+  - utilisateurDateNaissance: Date
+  - utilisateurMotDePasseHash: String
+  - utilisateurRole: Role
+  - utilisateurActif: Boolean
+  - utilisateurCreeLe: DateTime
   --
   + verifierMotDePasse(mdp: String): Boolean
   + devenirEtudiant(): void
   + nomComplet(): String
 }
 class Mention {
-  - id: UUID
-  - code: String
-  - nom: String
+  - mentionId: UUID
+  - mentionCode: String
+  - mentionNom: String
   --
 }
 class Parcours {
-  - id: UUID
-  - code: String
-  - nom: String
+  - parcoursId: UUID
+  - parcoursCode: String
+  - parcoursNom: String
   --
 }
 class Concours {
-  - id: UUID
-  - titre: String
-  - description: Text
-  - niveau: Niveau
-  - anneeUniversitaire: String
-  - nbPlaces: Int
-  - dateOuverture: Date
-  - dateCloture: Date
-  - dateEpreuve: Date
-  - fraisConcours: Int
-  - fraisInscription: Int
-  - statut: StatutConcours
+  - concoursId: UUID
+  - concoursTitre: String
+  - concoursDescription: String
+  - concoursNiveau: Niveau
+  - concoursAnneeUniversitaire: String
+  - concoursNbPlaces: Int
+  - concoursDateOuverture: Date
+  - concoursDateCloture: Date
+  - concoursDateEpreuve: Date
+  - concoursFraisConcours: Int
+  - concoursFraisInscription: Int
+  - concoursStatut: StatutConcours
+  - concoursCreeLe: DateTime
   --
   + estOuvert(date: Date): Boolean
   + publier(): void
@@ -73,15 +74,15 @@ class Concours {
   + publierResultats(): void
 }
 class Candidature {
-  - id: UUID
-  - numeroDossier: String
-  - serieBac: String
-  - anneeBac: Int
-  - note: Decimal
-  - rang: Int
-  - motifRejet: String
-  - statut: StatutCandidature
-  - deposeLe: DateTime
+  - candidatureId: UUID
+  - candidatureNumeroDossier: String
+  - candidatureSerieBac: String
+  - candidatureAnneeBac: Int
+  - candidatureNote: Decimal
+  - candidatureRang: Int
+  - candidatureMotifRejet: String
+  - candidatureStatut: StatutCandidature
+  - candidatureDeposeLe: DateTime
   --
   + genererNumero(sigle: String, annee: String): String
   + marquerPayee(): void
@@ -89,33 +90,34 @@ class Candidature {
   + rejeter(motif: String): void
 }
 class Inscription {
-  - id: UUID
-  - matricule: String
-  - niveau: Niveau
-  - anneeUniversitaire: String
-  - adresse: String
-  - contactUrgence: String
-  - statut: StatutInscription
-  - valideeLe: DateTime
+  - inscriptionId: UUID
+  - inscriptionNiveau: Niveau
+  - inscriptionAnneeUniversitaire: String
+  - inscriptionMatricule: String
+  - inscriptionAdresse: String
+  - inscriptionContactUrgence: String
+  - inscriptionStatut: StatutInscription
+  - inscriptionCreeLe: DateTime
+  - inscriptionValideeLe: DateTime
   --
   + attribuerMatricule(): String
   + valider(): void
 }
 class Paiement {
-  - id: UUID
-  - objet: ObjetPaiement
-  - montant: Int
-  - statut: StatutPaiement
-  - jetonHash: String
-  - notificationTokenHash: String
-  - urlPaiement: String
-  - visiteLe: DateTime
-  - referenceExterne: String
-  - methode: MethodePaiement
-  - montantRecu: Int
-  - erreur: String
-  - creeLe: DateTime
-  - confirmeLe: DateTime
+  - paiementId: UUID
+  - paiementObjet: ObjetPaiement
+  - paiementMontant: Int
+  - paiementStatut: StatutPaiement
+  - paiementJetonHash: String
+  - paiementNotificationTokenHash: String
+  - paiementUrl: String
+  - paiementVisiteLe: DateTime
+  - paiementReferenceExterne: String
+  - paiementMethode: MethodePaiement
+  - paiementMontantRecu: Int
+  - paiementErreur: String
+  - paiementCreeLe: DateTime
+  - paiementConfirmeLe: DateTime
   --
   + estEnAttente(): Boolean
   + marquerReussi(ref: String, methode: MethodePaiement): void
@@ -124,78 +126,79 @@ class Paiement {
   + peutEtreReutilise(): Boolean
 }
 class Document {
-  - id: UUID
-  - type: TypeDocument
-  - numero: String
-  - codeVerification: String
-  - emisLe: DateTime
+  - documentId: UUID
+  - documentType: TypeDocument
+  - documentNumero: String
+  - documentCodeVerification: String
+  - documentEmisLe: DateTime
   --
   + genererCode(): String
   + urlVerification(): String
 }
 class Publication {
-  - id: UUID
-  - titre: String
-  - contenu: Text
-  - imageUrl: String
-  - type: TypePublication
-  - audience: Audience
-  - niveau: Niveau
-  - epinglee: Boolean
-  - statut: StatutPublication
-  - publieeLe: DateTime
+  - publicationId: UUID
+  - publicationTitre: String
+  - publicationContenu: String
+  - publicationImageUrl: String
+  - publicationType: TypePublication
+  - publicationAudience: Audience
+  - publicationNiveau: Niveau
+  - publicationEpinglee: Boolean
+  - publicationStatut: StatutPublication
+  - publicationPublieeLe: DateTime
+  - publicationCreeLe: DateTime
   --
   + publier(epinglee: Boolean): void
   + depublier(): void
   + estVisiblePar(u: Utilisateur): Boolean
 }
 class Faq {
-  - id: UUID
-  - question: String
-  - reponse: Text
-  - ordre: Int
-  - publiee: Boolean
+  - faqId: UUID
+  - faqQuestion: String
+  - faqReponse: String
+  - faqOrdre: Int
+  - faqPubliee: Boolean
   --
   + publier(): void
   + masquer(): void
 }
 class QuestionVisiteur {
-  - id: UUID
-  - nom: String
-  - email: String
-  - sujet: String
-  - message: Text
-  - reponse: Text
-  - statut: StatutQuestion
-  - poseeLe: DateTime
-  - reponduLe: DateTime
+  - questionVisiteurId: UUID
+  - questionVisiteurNom: String
+  - questionVisiteurEmail: String
+  - questionVisiteurSujet: String
+  - questionVisiteurMessage: String
+  - questionVisiteurReponse: String
+  - questionVisiteurStatut: StatutQuestion
+  - questionVisiteurPoseeLe: DateTime
+  - questionVisiteurReponduLe: DateTime
   --
   + repondre(reponse: String, auteur: Utilisateur): void
   + archiver(): void
   + versFaq(): Faq
 }
 class CampagneEmail {
-  - id: UUID
-  - objet: String
-  - message: Text
-  - cible: CibleCampagne
-  - niveau: Niveau
-  - nbDestinataires: Int
-  - nbEnvoyes: Int
-  - nbEchecs: Int
-  - statut: StatutCampagne
-  - envoyeeLe: DateTime
+  - campagneEmailId: UUID
+  - campagneEmailObjet: String
+  - campagneEmailMessage: String
+  - campagneEmailCible: CibleCampagne
+  - campagneEmailNiveau: Niveau
+  - campagneEmailNbDestinataires: Int
+  - campagneEmailNbEnvoyes: Int
+  - campagneEmailNbEchecs: Int
+  - campagneEmailStatut: StatutCampagne
+  - campagneEmailEnvoyeeLe: DateTime
   --
   + destinataires(): Utilisateur[]
   + enregistrerResultat(envoyes: Int, echecs: Int): void
 }
 class JournalExport {
-  - id: UUID
-  - liste: TypeListe
-  - format: FormatExport
-  - filtres: Json
-  - nbLignes: Int
-  - creeLe: DateTime
+  - journalExportId: UUID
+  - journalExportListe: TypeListe
+  - journalExportFormat: FormatExport
+  - journalExportFiltres: Json
+  - journalExportNbLignes: Int
+  - journalExportCreeLe: DateTime
   --
 }
 enum TypeUniversite {

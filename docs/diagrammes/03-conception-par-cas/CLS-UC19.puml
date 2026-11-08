@@ -14,21 +14,21 @@ class QuestionService <<control>> {
   + poser(slug, dto): QuestionVisiteur
 }
 class QuestionVisiteur <<entity>> {
-  - id: UUID
-  - nom: String
-  - email: String
-  - sujet: String
-  - message: Text
-  - reponse: Text
+  - questionVisiteurId: UUID
+  - questionVisiteurNom: String
+  - questionVisiteurEmail: String
+  - questionVisiteurSujet: String
+  - questionVisiteurMessage: String
+  - questionVisiteurReponse: String
   ...
 }
 class Universite <<entity>> {
-  - id: UUID
-  - nom: String
-  - sigle: String
-  - slug: String
-  - type: TypeUniversite
-  - presentation: Text
+  - universiteId: UUID
+  - universiteNom: String
+  - universiteSigle: String
+  - universiteSlug: String
+  - universiteType: TypeUniversite
+  - universitePresentation: String
   ...
 }
 V ..> QuestionController

@@ -20,30 +20,30 @@ class ResultatService <<control>> {
   + publier(concoursId)
 }
 class Concours <<entity>> {
-  - id: UUID
-  - titre: String
-  - description: Text
-  - niveau: Niveau
-  - anneeUniversitaire: String
-  - nbPlaces: Int
+  - concoursId: UUID
+  - concoursTitre: String
+  - concoursDescription: String
+  - concoursNiveau: Niveau
+  - concoursAnneeUniversitaire: String
+  - concoursNbPlaces: Int
   ...
 }
 class Candidature <<entity>> {
-  - id: UUID
-  - numeroDossier: String
-  - serieBac: String
-  - anneeBac: Int
-  - note: Decimal
-  - rang: Int
+  - candidatureId: UUID
+  - candidatureNumeroDossier: String
+  - candidatureSerieBac: String
+  - candidatureAnneeBac: Int
+  - candidatureNote: Decimal
+  - candidatureRang: Int
   ...
 }
 class Publication <<entity>> {
-  - id: UUID
-  - titre: String
-  - contenu: Text
-  - imageUrl: String
-  - type: TypePublication
-  - audience: Audience
+  - publicationId: UUID
+  - publicationTitre: String
+  - publicationContenu: String
+  - publicationImageUrl: String
+  - publicationType: TypePublication
+  - publicationAudience: Audience
   ...
 }
 class BrevoClient <<control>> {

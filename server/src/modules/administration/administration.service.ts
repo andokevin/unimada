@@ -13,7 +13,7 @@ export async function listerUniversites() {
     .select({
       id: universites.id, nom: universites.nom, sigle: universites.sigle, slug: universites.slug,
       type: universites.type, statut: universites.statut, creeLe: universites.creeLe,
-      nbUtilisateurs: sql<number>`(select count(*)::int from utilisateur u where u.universite_id = "universite"."id")`,
+      nbUtilisateurs: sql<number>`(select count(*)::int from utilisateur u where u.universite_id = "universite"."universite_id")`,
     })
     .from(universites)
     .orderBy(asc(universites.nom));

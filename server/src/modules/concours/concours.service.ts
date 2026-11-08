@@ -28,8 +28,8 @@ export async function lister(universiteId: string) {
     dateEpreuve: concours.dateEpreuve, fraisConcours: concours.fraisConcours, fraisInscription: concours.fraisInscription,
     statut: concours.statut, parcoursId: concours.parcoursId, description: concours.description,
     parcours: parcours.nom, mention: mentions.nom,
-    nbCandidatures: sql<number>`(select count(*)::int from candidature c where c.concours_id = "concours"."id")`,
-    nbPayees: sql<number>`(select count(*)::int from candidature c where c.concours_id = "concours"."id" and c.statut <> 'EN_ATTENTE_PAIEMENT')`,
+    nbCandidatures: sql<number>`(select count(*)::int from candidature c where c.concours_id = "concours"."concours_id")`,
+    nbPayees: sql<number>`(select count(*)::int from candidature c where c.concours_id = "concours"."concours_id" and c.candidature_statut <> 'EN_ATTENTE_PAIEMENT')`,
   }).from(concours)
     .innerJoin(parcours, eq(concours.parcoursId, parcours.id))
     .innerJoin(mentions, eq(parcours.mentionId, mentions.id))

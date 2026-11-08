@@ -18,27 +18,27 @@ class PublicationService <<control>> {
   + visiblesPour(utilisateur)
 }
 class Publication <<entity>> {
-  - id: UUID
-  - titre: String
-  - contenu: Text
-  - imageUrl: String
-  - type: TypePublication
-  - audience: Audience
+  - publicationId: UUID
+  - publicationTitre: String
+  - publicationContenu: String
+  - publicationImageUrl: String
+  - publicationType: TypePublication
+  - publicationAudience: Audience
   ...
 }
 class Concours <<entity>> {
-  - id: UUID
-  - titre: String
-  - description: Text
-  - niveau: Niveau
-  - anneeUniversitaire: String
-  - nbPlaces: Int
+  - concoursId: UUID
+  - concoursTitre: String
+  - concoursDescription: String
+  - concoursNiveau: Niveau
+  - concoursAnneeUniversitaire: String
+  - concoursNbPlaces: Int
   ...
 }
 class Parcours <<entity>> {
-  - id: UUID
-  - code: String
-  - nom: String
+  - parcoursId: UUID
+  - parcoursCode: String
+  - parcoursNom: String
 }
 V ..> PublicationController
 PublicationController --> PublicationService
