@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC07 S'inscrire à un concours
+actor "Visiteur" as A
+boundary "PageCandidature" as V
+control "CandidatureController" as C
+control "CandidatureService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+participant "Brevo" as EXT <<système>>
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = slug de l'URL → RLS PostgreSQL
+A -> V : remplir le formulaire de candidature
+V -> C : POST /api/public/u/:slug/concours/:id/candidatures
+C -> SV : deposer(concoursId, dto)
+SV -> DB : concours.findFirst(id) — vérifier OUVERT et dates
+SV -> DB : transaction(utilisateur.upsert CANDIDAT, candidature.create n° dossier)
+DB --> SV : candidature
+SV -> EXT : envoyerEmail(candidature enregistrée)
+SV --> C : candidature + jeton de session
+C --> V : 201
+V --> A : n° de dossier + « Payer les frais »
+@enduml

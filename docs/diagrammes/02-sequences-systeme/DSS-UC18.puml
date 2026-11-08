@@ -1,0 +1,14 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC18 Gérer la FAQ
+actor "Chargé de communication" as U
+participant "UniMada" as S <<système>>
+U -> S : ajouterFaq(question, reponse, ordre)
+S --> U : entrée créée
+U -> S : publierFaq(idFaq, publiee) / reordonner(idFaq, ordre)
+S --> U : FAQ mise à jour
+@enduml

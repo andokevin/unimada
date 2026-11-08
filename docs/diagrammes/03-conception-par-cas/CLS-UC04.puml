@@ -1,0 +1,34 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC04 Gérer les comptes du personnel
+class "PagePersonnel" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class PersonnelController <<control>> {
+  + creer(req, res)
+  + desactiver(req, res)
+}
+class PersonnelService <<control>> {
+  + creer(univId, dto): Utilisateur
+  + desactiver(id)
+}
+class Utilisateur <<entity>> {
+  - id: UUID
+  - nom: String
+  - prenom: String
+  - email: String
+  - telephone: String
+  - dateNaissance: Date
+  ...
+}
+class BrevoClient <<control>> {
+  + envoyerEmail(dest, objet, html): Boolean
+}
+PersonnelService ..> BrevoClient
+V ..> PersonnelController
+PersonnelController --> PersonnelService
+PersonnelService ..> Utilisateur
+@enduml

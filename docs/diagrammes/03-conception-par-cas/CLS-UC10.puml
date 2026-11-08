@@ -1,0 +1,58 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC10 Traiter les candidatures et publier les résultats
+class "PageCandidatures" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class CandidatureController <<control>> {
+  + lister(req, res)
+  + decider(req, res)
+  + saisirNotes(req, res)
+  + publierResultats(req, res)
+}
+class ResultatService <<control>> {
+  + decider(id, decision, motif)
+  + saisirNotes(concoursId, notes)
+  + classer(concoursId)
+  + publier(concoursId)
+}
+class Concours <<entity>> {
+  - id: UUID
+  - titre: String
+  - description: Text
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - nbPlaces: Int
+  ...
+}
+class Candidature <<entity>> {
+  - id: UUID
+  - numeroDossier: String
+  - serieBac: String
+  - anneeBac: Int
+  - note: Decimal
+  - rang: Int
+  ...
+}
+class Publication <<entity>> {
+  - id: UUID
+  - titre: String
+  - contenu: Text
+  - imageUrl: String
+  - type: TypePublication
+  - audience: Audience
+  ...
+}
+class BrevoClient <<control>> {
+  + envoyerEmail(dest, objet, html): Boolean
+}
+ResultatService ..> BrevoClient
+V ..> CandidatureController
+CandidatureController --> ResultatService
+ResultatService ..> Concours
+ResultatService ..> Candidature
+ResultatService ..> Publication
+@enduml

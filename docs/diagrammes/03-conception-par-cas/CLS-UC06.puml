@@ -1,0 +1,64 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC06 Consulter la vitrine publique
+class "PageVitrine" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class VitrineController <<control>> {
+  + universite(req, res)
+  + concours(req, res)
+}
+class VitrineService <<control>> {
+  + charger(slug): Vitrine
+  + concours(slug, id): Concours
+}
+class Universite <<entity>> {
+  - id: UUID
+  - nom: String
+  - sigle: String
+  - slug: String
+  - type: TypeUniversite
+  - presentation: Text
+  ...
+}
+class Parcours <<entity>> {
+  - id: UUID
+  - code: String
+  - nom: String
+}
+class Concours <<entity>> {
+  - id: UUID
+  - titre: String
+  - description: Text
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - nbPlaces: Int
+  ...
+}
+class Publication <<entity>> {
+  - id: UUID
+  - titre: String
+  - contenu: Text
+  - imageUrl: String
+  - type: TypePublication
+  - audience: Audience
+  ...
+}
+class Faq <<entity>> {
+  - id: UUID
+  - question: String
+  - reponse: Text
+  - ordre: Int
+  - publiee: Boolean
+}
+V ..> VitrineController
+VitrineController --> VitrineService
+VitrineService ..> Universite
+VitrineService ..> Parcours
+VitrineService ..> Concours
+VitrineService ..> Publication
+VitrineService ..> Faq
+@enduml

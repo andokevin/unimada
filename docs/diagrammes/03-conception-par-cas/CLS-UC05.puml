@@ -1,0 +1,38 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC05 Gérer les concours
+class "PageConcours" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class ConcoursController <<control>> {
+  + creer(req, res)
+  + publier(req, res)
+  + cloturer(req, res)
+}
+class ConcoursService <<control>> {
+  + creer(univId, dto): Concours
+  + publier(id)
+  + cloturer(id)
+}
+class Concours <<entity>> {
+  - id: UUID
+  - titre: String
+  - description: Text
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - nbPlaces: Int
+  ...
+}
+class Parcours <<entity>> {
+  - id: UUID
+  - code: String
+  - nom: String
+}
+V ..> ConcoursController
+ConcoursController --> ConcoursService
+ConcoursService ..> Concours
+ConcoursService ..> Parcours
+@enduml

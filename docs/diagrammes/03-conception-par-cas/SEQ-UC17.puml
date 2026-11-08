@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC17 Envoyer un email groupé
+actor "Communication / Scolarité" as A
+boundary "PageEmails" as V
+control "CampagneController" as C
+control "CampagneService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+participant "Brevo" as EXT <<système>>
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : choisir la cible
+V -> C : POST /api/communication/campagnes/compter
+C -> SV : destinataires(universiteId, cible)
+SV -> DB : utilisateurs actifs ciblés (dédoublonnés)
+C --> V : nombre
+A -> V : rédiger et confirmer
+V -> C : POST /api/communication/campagnes
+C -> SV : envoyer(universiteId, auteur, dto)
+SV -> DB : campagneEmail.create(EN_COURS)
+loop lots de 50
+  SV -> EXT : POST /v3/smtp/email
+  EXT --> SV : succès / échec
+end
+SV -> DB : campagne.update(compteurs, TERMINEE)
+C --> V : 201 campagne
+@enduml

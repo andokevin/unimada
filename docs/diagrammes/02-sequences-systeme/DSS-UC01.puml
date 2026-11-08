@@ -1,0 +1,20 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC01 S'authentifier
+actor Utilisateur as U
+participant "UniMada" as S <<système>>
+U -> S : ouvrirConnexion()
+S --> U : formulaire de connexion
+U -> S : seConnecter(email, motDePasse)
+alt identifiants valides et université active
+  S --> U : jeton JWT + redirection vers l'espace du rôle
+else identifiants incorrects
+  S --> U : « Email ou mot de passe incorrect »
+else université suspendue
+  S --> U : accès refusé
+end
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC12 Consulter son dossier et ses paiements
+actor "Candidat / Étudiant" as A
+boundary "PageMonEspace" as V
+control "EspaceController" as C
+control "EspaceService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : ouvrir « Mon espace »
+V -> C : GET /api/moi/dossier
+C -> SV : dossier(utilisateurId)
+SV -> DB : candidatures, inscription, paiements, documents de l'utilisateur
+C --> V : 200 dossier
+A -> V : ouvrir un document
+V -> C : GET /api/moi/documents/:id
+C --> V : document + URL de vérification (QR)
+V --> A : page imprimable
+@enduml

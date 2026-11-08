@@ -1,0 +1,22 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC15 Consulter et exporter les listes
+actor "Agent de scolarité" as A
+boundary "PageListes" as V
+control "ListeController" as C
+control "ExportService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : cliquer « Exporter Excel »
+V -> C : GET /api/gestion/listes/candidats/export?format=xlsx&concours&statut
+C -> SV : lister(universiteId, CANDIDATS, filtres)
+SV -> DB : candidature.findMany(where universiteId + filtres)
+SV -> SV : versXlsx(lignes) (ExcelJS) | versCsv(lignes) (; + BOM)
+SV -> DB : journalExport.create
+C --> V : fichier (Content-Disposition: attachment)
+V --> A : téléchargement
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC05 Gérer les concours
+actor "Agent de scolarité" as A
+boundary "PageConcours" as V
+control "ConcoursController" as C
+control "ConcoursService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : remplir le formulaire du concours
+V -> C : POST /api/concours
+C -> C : valider le DTO (Zod) : dates, frais >= 300
+C -> SV : creer(universiteId, dto)
+SV -> DB : parcours.findFirst(id, universiteId)
+SV -> DB : concours.create (BROUILLON)
+C --> V : 201
+A -> V : publier
+V -> C : POST /api/concours/:id/publier
+C -> SV : publier(id)
+SV -> DB : concours.update(statut = OUVERT)
+C --> V : 200
+@enduml

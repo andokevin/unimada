@@ -1,0 +1,23 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC02 Gérer les universités
+actor "Super-admin" as U
+participant "UniMada" as S <<système>>
+participant Brevo <<système>>
+U -> S : listerUniversites()
+S --> U : liste des universités
+U -> S : creerUniversite(nom, sigle, slug, type, contact, admin)
+alt slug et email uniques
+  S -> S : créer université (ACTIVE) + administrateur
+  S -> Brevo : envoyerEmail(accès administrateur)
+  S --> U : université créée
+else doublon
+  S --> U : erreur « slug ou email déjà utilisé »
+end
+U -> S : changerStatut(idUniversite, SUSPENDUE | ACTIVE)
+S --> U : statut mis à jour
+@enduml

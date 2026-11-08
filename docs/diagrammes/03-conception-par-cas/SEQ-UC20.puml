@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC20 Répondre aux questions des visiteurs
+actor "Chargé de communication" as A
+boundary "PageQuestions" as V
+control "QuestionController" as C
+control "QuestionService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+participant "Brevo" as EXT <<système>>
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : rédiger la réponse
+V -> C : POST /api/communication/questions/:id/reponse
+C -> SV : repondre(id, auteur, reponse)
+SV -> DB : questionVisiteur.updateMany(NOUVELLE → REPONDUE)
+SV -> EXT : envoyerEmail(réponse au visiteur)
+C --> V : 200
+opt ajouter à la FAQ
+  V -> C : POST /api/communication/questions/:id/faq
+  C -> SV : versFaq(id)
+  SV -> DB : faq.create(question, réponse)
+  C --> V : 201
+end
+@enduml

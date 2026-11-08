@@ -1,0 +1,16 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC13 Vérifier un document
+actor Visiteur as U
+participant "UniMada" as S <<système>>
+U -> S : verifierDocument(codeVerification)
+alt code connu
+  S --> U : type, université, titulaire, date — « Document authentique »
+else code inconnu
+  S --> U : « Document introuvable »
+end
+@enduml

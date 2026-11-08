@@ -1,0 +1,87 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam usecaseBackgroundColor #EEF4FF
+skinparam usecaseBorderColor #3B5BA9
+actor "Visiteur" as Visiteur
+actor "Candidat" as Candidat
+actor "Étudiant" as Etudiant
+actor "Agent de scolarité" as Scolarite
+actor "Chargé de communication" as Communication
+actor "Administrateur université" as AdminUniv
+actor "Super-admin" as SuperAdmin
+actor "Papi" as Papi <<système>>
+actor "Brevo" as Brevo <<système>>
+Candidat -|> Visiteur
+Etudiant -|> Visiteur
+AdminUniv -|> Scolarite
+AdminUniv -|> Communication
+rectangle "UniMada" {
+  usecase "UC06 Consulter la vitrine publique" as UC06
+  usecase "UC19 Poser une question à l'université" as UC19
+  usecase "UC13 Vérifier un document" as UC13
+  usecase "UC07 S'inscrire à un concours" as UC07
+  usecase "UC08 Payer des frais en ligne" as UC08
+  usecase "UC11 S'inscrire administrativement" as UC11
+  usecase "UC12 Consulter son dossier et ses paiements" as UC12
+  usecase "UC09 Recevoir la confirmation de paiement" as UC09
+  usecase "UC01 S'authentifier" as UC01
+  usecase "UC05 Gérer les concours" as UC05
+  usecase "UC10 Traiter les candidatures et publier les résultats" as UC10
+  usecase "UC14 Suivre le tableau de bord et les encaissements" as UC14
+  usecase "UC15 Consulter et exporter les listes" as UC15
+  usecase "UC03 Paramétrer l'université" as UC03
+  usecase "UC04 Gérer les comptes du personnel" as UC04
+  usecase "UC16 Gérer les publications" as UC16
+  usecase "UC17 Envoyer un email groupé" as UC17
+  usecase "UC20 Répondre aux questions des visiteurs" as UC20
+  usecase "UC18 Gérer la FAQ" as UC18
+  usecase "UC02 Gérer les universités" as UC02
+}
+Visiteur -- UC06
+Visiteur -- UC07
+Visiteur -- UC13
+Visiteur -- UC19
+Candidat -- UC08
+Candidat -- UC11
+Candidat -- UC12
+Etudiant -- UC12
+Etudiant -- UC08
+Scolarite -- UC05
+Scolarite -- UC10
+Scolarite -- UC14
+Scolarite -- UC15
+Scolarite -- UC17
+Communication -- UC16
+Communication -- UC17
+Communication -- UC18
+Communication -- UC20
+AdminUniv -- UC03
+AdminUniv -- UC04
+SuperAdmin -- UC02
+UC08 -- Papi
+UC09 -- Papi
+UC07 -- Brevo
+UC09 -- Brevo
+UC10 -- Brevo
+UC11 -- Brevo
+UC17 -- Brevo
+UC20 -- Brevo
+UC07 ..> UC08 : <<include>>
+UC11 ..> UC08 : <<include>>
+UC02 ..> UC01 : <<include>>
+UC03 ..> UC01 : <<include>>
+UC04 ..> UC01 : <<include>>
+UC05 ..> UC01 : <<include>>
+UC10 ..> UC01 : <<include>>
+UC11 ..> UC01 : <<include>>
+UC12 ..> UC01 : <<include>>
+UC14 ..> UC01 : <<include>>
+UC15 ..> UC01 : <<include>>
+UC16 ..> UC01 : <<include>>
+UC17 ..> UC01 : <<include>>
+UC18 ..> UC01 : <<include>>
+UC20 ..> UC01 : <<include>>
+UC08 ..> UC12 : <<extend>>
+UC18 ..> UC20 : <<extend>>
+@enduml

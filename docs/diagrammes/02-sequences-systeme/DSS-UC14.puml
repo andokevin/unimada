@@ -1,0 +1,16 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC14 Suivre le tableau de bord et les encaissements
+actor "Agent de scolarité" as U
+participant "UniMada" as S <<système>>
+U -> S : ouvrirTableauDeBord()
+S --> U : indicateurs (candidats, admis, inscrits, encaissé, questions)
+U -> S : listerPaiements(filtres)
+S --> U : paiements + total encaissé (anomalies en évidence)
+U -> S : marquerRembourse(idPaiement)
+S --> U : paiement REMBOURSE
+@enduml

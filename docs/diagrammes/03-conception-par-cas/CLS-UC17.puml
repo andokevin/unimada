@@ -1,0 +1,64 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC17 Envoyer un email groupé
+class "PageEmails" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class CampagneController <<control>> {
+  + compter(req, res)
+  + envoyer(req, res)
+}
+class CampagneService <<control>> {
+  + destinataires(univId, cible): Utilisateur[]
+  + envoyer(univId, auteur, dto): CampagneEmail
+}
+class CampagneEmail <<entity>> {
+  - id: UUID
+  - objet: String
+  - message: Text
+  - cible: CibleCampagne
+  - niveau: Niveau
+  - nbDestinataires: Int
+  ...
+}
+class Utilisateur <<entity>> {
+  - id: UUID
+  - nom: String
+  - prenom: String
+  - email: String
+  - telephone: String
+  - dateNaissance: Date
+  ...
+}
+class Inscription <<entity>> {
+  - id: UUID
+  - matricule: String
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - adresse: String
+  - contactUrgence: String
+  ...
+}
+class Candidature <<entity>> {
+  - id: UUID
+  - numeroDossier: String
+  - serieBac: String
+  - anneeBac: Int
+  - note: Decimal
+  - rang: Int
+  ...
+}
+class BrevoClient <<control>> {
+  + envoyerEmail(dest, objet, html): Boolean
+}
+CampagneService ..> BrevoClient
+V ..> CampagneController
+CampagneController --> CampagneService
+CampagneService ..> CampagneEmail
+CampagneService ..> Utilisateur
+CampagneService ..> Inscription
+CampagneService ..> Candidature
+@enduml

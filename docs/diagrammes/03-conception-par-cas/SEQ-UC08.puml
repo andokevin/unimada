@@ -1,0 +1,40 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC08 Payer des frais en ligne
+actor "Candidat / Étudiant" as A
+boundary "PagePaiement / PagePaiementRetour" as V
+control "PaiementController" as C
+control "PaiementService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+participant "Papi" as EXT <<système>>
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : cliquer « Payer avec Mobile Money »
+V -> C : POST /api/paiements {candidatureId | inscriptionId}
+C -> SV : demanderPaiement(utilisateur, cible)
+SV -> DB : charger la cible (appartient à l'utilisateur, EN_ATTENTE_PAIEMENT)
+SV -> SV : montant = frais du concours (serveur)
+alt lien EN_ATTENTE < 30 s et non visité
+  SV --> C : même lien
+else
+  SV -> DB : paiement.create(EN_ATTENTE, jetonHash)
+  SV -> EXT : POST /dashboard/api/payment-links (hors transaction)
+  EXT --> SV : paymentLink, notificationToken
+  SV -> DB : paiement.update(urlPaiement, notificationTokenHash)
+end
+C --> V : 201 {paiementId, url}
+V --> A : redirection vers Papi
+A -> V : retour depuis Papi (/paiement/retour?paiement=id)
+V -> C : POST /api/paiements/:id/retour
+C -> SV : signalerRetour(id) — visiteLe = maintenant
+loop toutes les 2 s, 60 s max
+  V -> C : GET /api/paiements/:id
+  C -> SV : statut(id, utilisateur)
+  SV -> DB : paiement.findUnique
+  C --> V : statut
+end
+V --> A : résultat + lien du reçu
+@enduml

@@ -1,0 +1,61 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC15 Consulter et exporter les listes
+class "PageListes" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class ListeController <<control>> {
+  + candidats(req, res)
+  + etudiants(req, res)
+  + exporter(req, res)
+}
+class ExportService <<control>> {
+  + lister(univId, liste, filtres)
+  + versXlsx(lignes): Buffer
+  + versCsv(lignes): String
+}
+class Candidature <<entity>> {
+  - id: UUID
+  - numeroDossier: String
+  - serieBac: String
+  - anneeBac: Int
+  - note: Decimal
+  - rang: Int
+  ...
+}
+class Inscription <<entity>> {
+  - id: UUID
+  - matricule: String
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - adresse: String
+  - contactUrgence: String
+  ...
+}
+class Utilisateur <<entity>> {
+  - id: UUID
+  - nom: String
+  - prenom: String
+  - email: String
+  - telephone: String
+  - dateNaissance: Date
+  ...
+}
+class JournalExport <<entity>> {
+  - id: UUID
+  - liste: TypeListe
+  - format: FormatExport
+  - filtres: Json
+  - nbLignes: Int
+  - creeLe: DateTime
+}
+V ..> ListeController
+ListeController --> ExportService
+ExportService ..> Candidature
+ExportService ..> Inscription
+ExportService ..> Utilisateur
+ExportService ..> JournalExport
+@enduml

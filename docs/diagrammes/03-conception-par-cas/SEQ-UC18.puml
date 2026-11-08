@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC18 Gérer la FAQ
+actor "Chargé de communication" as A
+boundary "PageFaq" as V
+control "FaqController" as C
+control "FaqService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : ajouter question / réponse / ordre
+V -> C : POST /api/communication/faq
+C -> SV : creer(universiteId, dto)
+SV -> DB : faq.create
+C --> V : 201
+A -> V : publier / réordonner
+V -> C : PATCH /api/communication/faq/:id
+C -> SV : modifier(id, dto)
+SV -> DB : faq.update
+C --> V : 200
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC14 Suivre le tableau de bord et les encaissements
+actor "Agent de scolarité" as A
+boundary "PageTableauDeBord / PagePaiements" as V
+control "TableauDeBordController" as C
+control "TableauDeBordService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : ouvrir le tableau de bord
+V -> C : GET /api/gestion/tableau-de-bord
+C -> SV : indicateurs(universiteId)
+SV -> DB : count / groupBy / aggregate(sum montant REUSSI)
+C --> V : indicateurs
+A -> V : filtrer les paiements
+V -> C : GET /api/gestion/paiements?statut&objet&du&au
+C -> SV : paiements(universiteId, filtres)
+SV -> DB : paiement.findMany + aggregate
+C --> V : liste + total
+@enduml

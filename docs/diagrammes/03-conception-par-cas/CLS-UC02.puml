@@ -1,0 +1,46 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC02 Gérer les universités
+class "PageUniversites" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class UniversiteController <<control>> {
+  + creer(req, res)
+  + lister(req, res)
+  + changerStatut(req, res)
+}
+class UniversiteService <<control>> {
+  + creer(dto): Universite
+  + lister(): Universite[]
+  + changerStatut(id, statut)
+}
+class Universite <<entity>> {
+  - id: UUID
+  - nom: String
+  - sigle: String
+  - slug: String
+  - type: TypeUniversite
+  - presentation: Text
+  ...
+}
+class Utilisateur <<entity>> {
+  - id: UUID
+  - nom: String
+  - prenom: String
+  - email: String
+  - telephone: String
+  - dateNaissance: Date
+  ...
+}
+class BrevoClient <<control>> {
+  + envoyerEmail(dest, objet, html): Boolean
+}
+UniversiteService ..> BrevoClient
+V ..> UniversiteController
+UniversiteController --> UniversiteService
+UniversiteService ..> Universite
+UniversiteService ..> Utilisateur
+@enduml

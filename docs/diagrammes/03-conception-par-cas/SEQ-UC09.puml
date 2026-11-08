@@ -1,0 +1,32 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC09 Recevoir la confirmation de paiement
+participant "Papi" as A <<système>>
+control "PaiementController" as C
+control "PaiementService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+participant "Brevo" as EXT <<système>>
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = contexte SYSTÈME → RLS PostgreSQL
+A -> C : POST /api/paiements/notification?paiement&jeton
+C -> SV : recevoirNotification(query, corps)
+SV -> DB : paiement.findFirst(id)
+SV -> SV : comparer SHA-256(jeton) à jetonHash (timingSafeEqual)
+alt jeton invalide
+  C --> A : 401
+else valide
+  SV -> SV : vérifier notificationToken, référence, montant, MGA
+  alt SUCCESS et conforme
+    SV -> DB : transaction(\n paiement.updateMany(EN_ATTENTE → REUSSI),\n cible : candidature PAYEE | inscription VALIDEE + matricule,\n document.create(reçu, certificat))
+    SV -> EXT : envoyerEmail(reçu)
+  else FAILED
+    SV -> DB : paiement ECHOUE
+  else montant incohérent
+    SV -> DB : paiement ANOMALIE
+  end
+  C --> A : 200 {recu: true}
+end
+@enduml

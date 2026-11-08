@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC10 Traiter les candidatures et publier les résultats
+actor "Agent de scolarité" as A
+boundary "PageCandidatures" as V
+control "CandidatureController" as C
+control "ResultatService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+participant "Brevo" as EXT <<système>>
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : saisir les notes
+V -> C : PUT /api/concours/:id/notes
+C -> SV : saisirNotes(concoursId, notes)
+SV -> DB : candidature.update(note) × n
+SV -> SV : classer() : rang, ADMIS / LISTE_ATTENTE / NON_ADMIS
+C --> V : classement
+A -> V : publier les résultats
+V -> C : POST /api/concours/:id/resultats
+C -> SV : publier(concoursId)
+SV -> DB : vérifier les notes manquantes
+SV -> DB : transaction(concours RESULTATS_PUBLIES, publication RESULTAT_CONCOURS)
+SV -> EXT : envoyerEmails(résultat individuel)
+C --> V : 200
+V --> A : résultats publiés
+@enduml

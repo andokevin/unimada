@@ -1,0 +1,56 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC08 Payer des frais en ligne
+class "PagePaiement / PagePaiementRetour" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class PaiementController <<control>> {
+  + creer(req, res)
+  + retour(req, res)
+  + statut(req, res)
+}
+class PaiementService <<control>> {
+  + demanderPaiement(utilisateur, cible): LienPaiement
+  + signalerRetour(id)
+  + statut(id, utilisateur)
+}
+class Paiement <<entity>> {
+  - id: UUID
+  - objet: ObjetPaiement
+  - montant: Int
+  - statut: StatutPaiement
+  - jetonHash: String
+  - notificationTokenHash: String
+  ...
+}
+class Candidature <<entity>> {
+  - id: UUID
+  - numeroDossier: String
+  - serieBac: String
+  - anneeBac: Int
+  - note: Decimal
+  - rang: Int
+  ...
+}
+class Inscription <<entity>> {
+  - id: UUID
+  - matricule: String
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - adresse: String
+  - contactUrgence: String
+  ...
+}
+class PapiClient <<control>> {
+  + creerLienPaiement(demande): Lien
+}
+PaiementService ..> PapiClient
+V ..> PaiementController
+PaiementController --> PaiementService
+PaiementService ..> Paiement
+PaiementService ..> Candidature
+PaiementService ..> Inscription
+@enduml

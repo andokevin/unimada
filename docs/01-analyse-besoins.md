@@ -354,7 +354,11 @@ Lecture des liens :
 
 ## 7. Règles de gestion (→ mémoire 5.3)
 
-- **RG01** Chaque donnée métier appartient à une université (`universiteId`). Un utilisateur ne voit que les données de son université. Seul le Super-admin voit toutes les universités.
+- **RG01 (multitenant)** Chaque université est un *tenant* isolé, et chaque donnée métier lui appartient (`universiteId`). Un utilisateur ne voit et ne modifie que les données de son université. Seul le Super-admin a une vue transverse. L'université de la requête est déterminée par le serveur, jamais par une valeur envoyée par le navigateur :
+  - par le **jeton** pour le back-office et l'espace candidat ;
+  - par le **slug** de l'URL pour la vitrine.
+
+  L'isolation est vérifiée deux fois : par l'application (filtre `universiteId` dans chaque requête) et par la base (Row-Level Security PostgreSQL). Voir §9.
 - **RG02** Rôles : SUPER_ADMIN, ADMIN_UNIV, SCOLARITE, COMMUNICATION, CANDIDAT, ETUDIANT. L'email est unique sur toute la plateforme.
 - **RG03** Le slug d'une université est unique. Une université SUSPENDUE n'a plus de vitrine, et ses utilisateurs ne peuvent plus se connecter.
 - **RG04** Une mention a un code unique dans l'université, et un parcours a un code unique dans sa mention.
@@ -460,3 +464,17 @@ Lecture des liens :
 | nbDestinataires, nbEnvoyes, nbEchecs | Compteurs | Entier | ≥ 0 |
 | statutCampagne | Statut | Énumération | EN_COURS, TERMINEE, TERMINEE_AVEC_ERREURS |
 | idExport, typeListe, nbLignes, formatExport | Journal des exports | UUID / Texte / Entier / Énumération | — / CANDIDATS, ETUDIANTS / — / XLSX, CSV |
+
+## 9. Exigence de sécurité centrale : le multitenant (→ mémoire 3.2 et 5.5)
+
+UniMada est un **SaaS multitenant** : une seule application et une seule base servent toutes les universités clientes. Chaque université est un **tenant**. Ce choix réduit les coûts (un seul serveur, une seule mise à jour pour tous). Il impose en contrepartie une exigence de sécurité absolue : **aucune université ne doit pouvoir lire ou modifier les données d'une autre**. Une fuite serait un risque légal (loi malgache n° 2014-038 sur les données personnelles) et commercial majeur.
+
+| Élément | Choix |
+|---|---|
+| Modèle de données | Base et schéma **partagés**, colonne `universite_id` sur chaque table métier. Les tables enfants (parcours, candidature) sont rattachées par leur parent. |
+| Registre des tenants | Table `universite` (slug unique, statut ACTIVE / SUSPENDUE). Une université suspendue n'a plus de vitrine et ses comptes ne peuvent plus se connecter (RG03). |
+| Résolution du tenant | **Jeton JWT** (`universiteId`, signé par le serveur) pour les utilisateurs connectés ; **slug** de l'URL (`/u/eni`) pour la vitrine ; **contexte système**, seulement pour le super-admin, la connexion (recherche par email), le webhook Papi (authentifié par deux secrets) et la vérification d'un document (code secret). |
+| Isolation, niveau 1 : application | Chaque service filtre explicitement par `universiteId`. Le contrôleur ne lit jamais l'université dans la requête du client. |
+| Isolation, niveau 2 : base de données | **Row-Level Security PostgreSQL** (`ENABLE` + `FORCE`) sur les 13 tables métier. Pour chaque requête HTTP, le serveur ouvre une connexion dédiée et fixe `app.universite_id`. Les politiques ne laissent passer que les lignes de ce tenant. Sans contexte, la base ne renvoie **rien** (*fail closed*). L'application se connecte avec un rôle **non superutilisateur**, pour que la RLS ne puisse pas être contournée. |
+| Isolation, niveau 3 : tests | Le script de test vérifie que la scolarité d'une université B voit 0 candidat et reçoit « introuvable » sur un concours de l'université A. |
+| Rôles | RBAC par université (RG02). Un même email ne peut appartenir qu'à une université. |

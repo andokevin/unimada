@@ -1,0 +1,26 @@
+@startuml
+title Diagramme de déploiement — UniMada
+skinparam shadowing false
+node "Poste client\n(PC ou smartphone Android)" as client {
+  artifact "Navigateur web" as nav
+}
+node "Serveur d'application (VPS Linux, Docker)" as srv {
+  node "Nginx (reverse proxy, HTTPS)" as nginx {
+    artifact "client/dist\n(React buildé)" as front
+  }
+  node "Node.js 22" as node {
+    artifact "server (API Express)" as api
+  }
+}
+node "Serveur de base de données" as dbs {
+  database "PostgreSQL 16\n(RLS multitenant)" as db
+}
+cloud "Papi.mg" as papi
+cloud "Brevo" as brevo
+nav --> nginx : HTTPS 443
+nginx --> api : HTTP 4000 (/api)
+api --> db : TCP 5432 (Drizzle / pg)\nrôle « unimada » non superutilisateur
+api --> papi : HTTPS (payment-links)
+papi --> nginx : HTTPS webhook\n/api/paiements/notification
+api --> brevo : HTTPS (v3/smtp/email)
+@enduml

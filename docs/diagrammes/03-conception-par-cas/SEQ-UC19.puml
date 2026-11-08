@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC19 Poser une question à l'université
+actor "Visiteur" as A
+boundary "PageVitrine (formulaire)" as V
+control "QuestionController" as C
+control "QuestionService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = slug de l'URL → RLS PostgreSQL
+A -> V : saisir nom, email, sujet, message
+V -> C : POST /api/public/u/:slug/questions
+C -> C : limiteur (5 / heure / IP)
+alt limite atteinte
+  C --> V : 429
+else
+  C -> SV : poser(slug, dto)
+  SV -> DB : universite.findFirst(slug) ; questionVisiteur.create(NOUVELLE)
+  C --> V : 201
+  V --> A : « Question envoyée »
+end
+@enduml

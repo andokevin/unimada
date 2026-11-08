@@ -1,0 +1,14 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC12 Consulter son dossier et ses paiements
+actor "Candidat / Étudiant" as U
+participant "UniMada" as S <<système>>
+U -> S : ouvrirMonEspace()
+S --> U : candidatures, résultats, inscription, paiements
+U -> S : ouvrirDocument(idDocument)
+S --> U : reçu / certificat imprimable avec QR code
+@enduml

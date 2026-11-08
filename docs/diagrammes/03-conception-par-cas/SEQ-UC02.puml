@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC02 Gérer les universités
+actor "Super-admin" as A
+boundary "PageUniversites" as V
+control "UniversiteController" as C
+control "UniversiteService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+participant "Brevo" as EXT <<système>>
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = contexte SYSTÈME → RLS PostgreSQL
+A -> V : remplir le formulaire université + administrateur
+V -> C : POST /api/admin/universites
+C -> C : authentifier + autoriser(SUPER_ADMIN)
+C -> SV : creer(dto)
+SV -> DB : transaction(universite.create, utilisateur.create ADMIN_UNIV)
+DB --> SV : université
+SV -> EXT : envoyerEmail(identifiants)
+SV --> C : université
+C --> V : 201
+V --> A : université ajoutée à la liste
+@enduml

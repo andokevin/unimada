@@ -1,0 +1,20 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC05 Gérer les concours
+actor "Agent de scolarité" as U
+participant "UniMada" as S <<système>>
+U -> S : creerConcours(titre, parcours, niveau, annee, places, dates, frais)
+alt dates et frais valides
+  S --> U : concours créé (BROUILLON)
+else invalides
+  S --> U : erreur de validation
+end
+U -> S : publierConcours(idConcours)
+S --> U : concours OUVERT (visible sur la vitrine)
+U -> S : cloturerConcours(idConcours)
+S --> U : concours CLOS
+@enduml

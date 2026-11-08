@@ -1,0 +1,52 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC07 S'inscrire à un concours
+class "PageCandidature" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class CandidatureController <<control>> {
+  + deposer(req, res)
+}
+class CandidatureService <<control>> {
+  + deposer(concoursId, dto): Candidature
+}
+class Concours <<entity>> {
+  - id: UUID
+  - titre: String
+  - description: Text
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - nbPlaces: Int
+  ...
+}
+class Utilisateur <<entity>> {
+  - id: UUID
+  - nom: String
+  - prenom: String
+  - email: String
+  - telephone: String
+  - dateNaissance: Date
+  ...
+}
+class Candidature <<entity>> {
+  - id: UUID
+  - numeroDossier: String
+  - serieBac: String
+  - anneeBac: Int
+  - note: Decimal
+  - rang: Int
+  ...
+}
+class BrevoClient <<control>> {
+  + envoyerEmail(dest, objet, html): Boolean
+}
+CandidatureService ..> BrevoClient
+V ..> CandidatureController
+CandidatureController --> CandidatureService
+CandidatureService ..> Concours
+CandidatureService ..> Utilisateur
+CandidatureService ..> Candidature
+@enduml

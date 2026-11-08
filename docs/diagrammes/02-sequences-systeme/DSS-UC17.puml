@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC17 Envoyer un email groupé
+actor "Communication / Scolarité" as U
+participant "UniMada" as S <<système>>
+participant Brevo <<système>>
+U -> S : compterDestinataires(cible, parcours, niveau, concours)
+S --> U : nombre de destinataires
+U -> S : envoyerCampagne(cible, objet, message)
+alt au moins un destinataire
+  S -> S : créer Campagne (EN_COURS)
+  loop par lots de 50
+    S -> Brevo : envoyerEmail(lot)
+    Brevo --> S : envoyés / échecs
+  end
+  S --> U : campagne TERMINEE (compteurs)
+else aucun destinataire
+  S --> U : envoi impossible
+end
+@enduml

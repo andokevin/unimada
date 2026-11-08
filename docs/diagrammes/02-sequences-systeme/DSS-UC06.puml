@@ -1,0 +1,18 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC06 Consulter la vitrine publique
+actor Visiteur as U
+participant "UniMada" as S <<système>>
+U -> S : ouvrirVitrine(slug)
+alt université active
+  S --> U : présentation, parcours, concours ouverts,\npublications publiques, résultats, FAQ
+else inconnue ou suspendue
+  S --> U : page introuvable
+end
+U -> S : consulterConcours(idConcours)
+S --> U : détail du concours (dates, places, frais)
+@enduml

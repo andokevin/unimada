@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC01 S'authentifier
+actor "Utilisateur" as A
+boundary "PageConnexion" as V
+control "AuthController" as C
+control "AuthService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = contexte SYSTÈME → RLS PostgreSQL
+A -> V : saisir email, mot de passe
+V -> C : POST /api/auth/connexion
+C -> SV : connecter(email, mdp)
+SV -> DB : utilisateur.findFirst(email) + universite
+DB --> SV : utilisateur
+alt mot de passe correct (bcrypt) et université ACTIVE
+  SV -> SV : signer JWT {id, role, universiteId}
+  SV --> C : session
+  C --> V : 200 {jeton, utilisateur}
+  V --> A : redirection vers l'espace du rôle
+else échec
+  SV --> C : erreur 401 / 403
+  C --> V : message d'erreur
+end
+@enduml

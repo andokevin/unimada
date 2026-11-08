@@ -1,0 +1,48 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC16 Gérer les publications
+class "PagePublications" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class PublicationController <<control>> {
+  + creer(req, res)
+  + publier(req, res)
+  + supprimer(req, res)
+}
+class PublicationService <<control>> {
+  + creer(univId, auteur, dto)
+  + publier(id, epinglee)
+  + visiblesPour(utilisateur)
+}
+class Publication <<entity>> {
+  - id: UUID
+  - titre: String
+  - contenu: Text
+  - imageUrl: String
+  - type: TypePublication
+  - audience: Audience
+  ...
+}
+class Concours <<entity>> {
+  - id: UUID
+  - titre: String
+  - description: Text
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - nbPlaces: Int
+  ...
+}
+class Parcours <<entity>> {
+  - id: UUID
+  - code: String
+  - nom: String
+}
+V ..> PublicationController
+PublicationController --> PublicationService
+PublicationService ..> Publication
+PublicationService ..> Concours
+PublicationService ..> Parcours
+@enduml

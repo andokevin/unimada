@@ -1,0 +1,44 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC03 Paramétrer l'université
+class "PageParametres" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class StructureController <<control>> {
+  + modifierUniversite(req, res)
+  + creerMention(req, res)
+  + creerParcours(req, res)
+}
+class StructureService <<control>> {
+  + modifierUniversite(id, dto)
+  + creerMention(univId, dto)
+  + creerParcours(mentionId, dto)
+}
+class Universite <<entity>> {
+  - id: UUID
+  - nom: String
+  - sigle: String
+  - slug: String
+  - type: TypeUniversite
+  - presentation: Text
+  ...
+}
+class Mention <<entity>> {
+  - id: UUID
+  - code: String
+  - nom: String
+}
+class Parcours <<entity>> {
+  - id: UUID
+  - code: String
+  - nom: String
+}
+V ..> StructureController
+StructureController --> StructureService
+StructureService ..> Universite
+StructureService ..> Mention
+StructureService ..> Parcours
+@enduml

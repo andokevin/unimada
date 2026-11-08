@@ -1,0 +1,38 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC19 Poser une question à l'université
+class "PageVitrine (formulaire)" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class QuestionController <<control>> {
+  + poser(req, res)
+}
+class QuestionService <<control>> {
+  + poser(slug, dto): QuestionVisiteur
+}
+class QuestionVisiteur <<entity>> {
+  - id: UUID
+  - nom: String
+  - email: String
+  - sujet: String
+  - message: Text
+  - reponse: Text
+  ...
+}
+class Universite <<entity>> {
+  - id: UUID
+  - nom: String
+  - sigle: String
+  - slug: String
+  - type: TypeUniversite
+  - presentation: Text
+  ...
+}
+V ..> QuestionController
+QuestionController --> QuestionService
+QuestionService ..> QuestionVisiteur
+QuestionService ..> Universite
+@enduml

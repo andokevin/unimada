@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC03 Paramétrer l'université
+actor "Administrateur université" as A
+boundary "PageParametres" as V
+control "StructureController" as C
+control "StructureService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : ajouter un parcours (mention, code, nom)
+V -> C : POST /api/admin/parcours
+C -> SV : creerParcours(mentionId, dto)
+SV -> DB : mention.findFirst(id, universiteId)
+SV -> DB : parcours.create
+alt code unique
+  DB --> SV : parcours
+  C --> V : 201
+else contrainte d'unicité
+  C --> V : 409 « code déjà utilisé »
+end
+@enduml

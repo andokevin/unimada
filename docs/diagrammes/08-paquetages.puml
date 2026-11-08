@@ -1,0 +1,63 @@
+@startuml
+title Diagramme de paquetages — UniMada
+skinparam shadowing false
+package unimada {
+  package client {
+    package pages {
+      package public {
+      }
+      package espace {
+      }
+      package admin {
+      }
+    }
+    package composants {
+    }
+    package api {
+    }
+    package contexte {
+    }
+  }
+  package server {
+    package routes {
+    }
+    package middlewares {
+    }
+    package modules {
+      package auth {
+      }
+      package structure {
+      }
+      package concours {
+      }
+      package inscription {
+      }
+      package paiement {
+      }
+      package document {
+      }
+      package vitrine {
+      }
+      package campagne {
+      }
+      package listes {
+      }
+    }
+    package lib {
+    }
+    package db {
+    }
+  }
+}
+pages ..> composants
+pages ..> api
+pages ..> contexte
+api ..> routes : HTTP / JSON
+routes ..> middlewares
+note bottom of middlewares : auth, tenant\n(multitenant), erreurs
+routes ..> modules
+modules ..> lib
+modules ..> db
+note right of lib : papi, brevo,\nexport xlsx/csv,\nqr code, jwt
+note right of db : schema.ts (Drizzle),\nmigrations SQL + RLS,\ncontexte tenant, seed
+@enduml

@@ -21,7 +21,7 @@ Tous les diagrammes sont dans `diagrammes/` en **PNG**, prêts à insérer dans 
 2TUP sépare le travail en deux branches, réunies ensuite par la conception :
 
 - **Branche fonctionnelle** : capture des besoins fonctionnels et analyse. Elle produit les cas d'utilisation, les descriptions textuelles, les DSS et le modèle du domaine.
-- **Branche technique** : capture des besoins techniques et conception générique. Elle produit l'architecture n-tiers, la pile technique et le déploiement.
+- **Branche technique** : capture des besoins techniques et conception générique. Elle produit l'architecture n-tiers, le **multitenant**, la pile technique et le déploiement.
 - **Conception préliminaire puis détaillée** : séquences de conception, classes de conception et paquetages.
 
 Puis viennent le codage, les tests et la recette.
@@ -38,15 +38,16 @@ Puis viennent le codage, les tests et la recette.
 |---|---|
 | Front-end | React 18 + TypeScript (Vite), React Router, Tailwind CSS, interface adaptée au mobile |
 | Back-end | Node.js 22, Express 4 + TypeScript, validation Zod |
-| Base de données | PostgreSQL 16, ORM Prisma (migrations, transactions) |
+| Base de données | PostgreSQL 16, ORM **Drizzle** (schéma en TypeScript, migrations SQL, transactions), pilote `pg` |
 | Authentification | JWT (24 h), mots de passe hachés bcrypt, contrôle par rôle (RBAC) |
-| Multitenant | colonne `universiteId` sur chaque table métier. Le filtre vient **du jeton** (back-office) ou du **slug** (vitrine), jamais d'un paramètre libre. La Row-Level Security PostgreSQL est prévue en perspective. |
+| Multitenant | base et schéma partagés, colonne `universite_id` sur chaque table. Le tenant vient **du jeton** (back-office) ou du **slug** (vitrine), jamais d'un paramètre libre. Il y a **deux niveaux d'isolation** : le filtre applicatif et la **Row-Level Security PostgreSQL** (`ENABLE` + `FORCE`, rôle applicatif non superutilisateur, `app.universite_id` fixé par requête grâce à `AsyncLocalStorage`). |
 | Paiement | Papi.mg, API `payment-links` (en-tête `Token`), webhook vérifié par jeton secret haché et `notificationToken` |
 | Emails | Brevo, API transactionnelle `POST /v3/smtp/email` (en-tête `api-key`), plan gratuit de 300 emails par jour |
 | Exports | ExcelJS (`.xlsx`) ; CSV en UTF-8 avec BOM et séparateur `;` |
 | Documents vérifiables | code de vérification aléatoire, QR code (bibliothèque `qrcode`) vers `/verifier/:code` |
 | Sécurité | HTTPS, Helmet, CORS limité au front, limiteur de requêtes (connexion, questions des visiteurs), secrets dans `.env` |
-| Outils | VS Code, Git/GitHub (issues, PR), pnpm, Visual Paradigm, Postman / Thunder Client, Docker (déploiement) |
+| Environnement | Windows + **WSL 2 (Ubuntu)** : Node.js 20+, pnpm et PostgreSQL 16 installés dans WSL ; VS Code (extension WSL) |
+| Outils | VS Code, Git/GitHub (issues, PR), Claude Code (front-end), Visual Paradigm, Thunder Client / curl, Docker (déploiement) |
 
 ## 6.1 Architecture
 
@@ -54,6 +55,12 @@ L'architecture est **n-tiers** sur trois niveaux, et chaque cas d'utilisation es
 
 - **Boundary** : les pages React (vitrine, espace candidat, back-office).
 - **Control** : les contrôleurs Express, qui reçoivent la requête HTTP, valident et autorisent, puis les **services**, qui portent les règles de gestion et les transactions. Les clients `PapiClient` et `BrevoClient` relèvent aussi de cette couche.
-- **Entity** : les modèles Prisma et la base PostgreSQL.
+- **Entity** : le schéma Drizzle (`db/schema.ts`) et la base PostgreSQL.
 
-Chaque requête passe par une chaîne fixe : `authentifier` (JWT) → `autoriser(rôles)` → contrôleur → service. Le service filtre **toujours** par l'`universiteId` du jeton : c'est l'isolation entre universités.
+Chaque requête passe par une chaîne fixe :
+
+`authentifier` (JWT) → `autoriser(rôles)` → **`tenantDuJeton`** ou **`tenantDuSlug`** → contrôleur → service
+
+Le middleware de tenant prend une connexion PostgreSQL dédiée à la requête et y fixe `app.universite_id`. Toutes les requêtes SQL de la suite du traitement, transactions comprises, passent par cette connexion grâce à `AsyncLocalStorage`. La connexion est remise à zéro avant d'être rendue au pool.
+
+Le service filtre **en plus** par l'`universiteId` du jeton. Une erreur de programmation à un niveau est donc rattrapée par l'autre.

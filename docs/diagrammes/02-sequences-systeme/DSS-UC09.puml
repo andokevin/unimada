@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC09 Recevoir la confirmation de paiement
+participant Papi <<système>>
+participant "UniMada" as S <<système>>
+participant Brevo <<système>>
+Papi -> S : notifier(paiement, jeton, paymentStatus, amount, notificationToken, ...)
+alt jeton d'URL invalide
+  S --> Papi : 401
+else jeton valide
+  S -> S : vérifier notificationToken et référence
+  alt SUCCESS et montant conforme
+    S -> S : paiement REUSSI (une seule fois)\nobjet payé mis à jour + reçu / certificat
+    S -> Brevo : envoyerEmail(reçu)
+  else FAILED
+    S -> S : paiement ECHOUE
+  else montant incohérent
+    S -> S : paiement ANOMALIE
+  end
+  S --> Papi : 200 { recu: true }
+end
+@enduml

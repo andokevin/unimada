@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC16 Gérer les publications
+actor "Chargé de communication" as A
+boundary "PagePublications" as V
+control "PublicationController" as C
+control "PublicationService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : rédiger la publication (audience, cible)
+V -> C : POST /api/communication/publications
+C -> C : autoriser(COMMUNICATION, ADMIN_UNIV)
+C -> SV : creer(universiteId, auteur, dto)
+SV -> DB : vérifier que la cible appartient à l'université
+SV -> DB : publication.create(BROUILLON)
+A -> V : publier
+V -> C : POST /api/communication/publications/:id/publier
+C -> SV : publier(id, epinglee)
+SV -> DB : publication.update(PUBLIEE, publieeLe)
+C --> V : 200
+@enduml

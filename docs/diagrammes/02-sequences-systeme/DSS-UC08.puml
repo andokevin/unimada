@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC08 Payer des frais en ligne
+actor "Candidat / Étudiant" as U
+participant "UniMada" as S <<système>>
+participant Papi <<système>>
+U -> S : payer(candidature | inscription)
+S -> S : calculer le montant (serveur)\ncréer Paiement EN_ATTENTE + jeton
+S -> Papi : creerLienPaiement(montant, reference, notificationUrl, successUrl, failureUrl)
+alt Papi répond
+  Papi --> S : paymentLink, notificationToken
+  S --> U : redirection vers la page Papi
+  U -> Papi : choisir l'opérateur et valider sur le téléphone
+  Papi --> U : redirection vers la page de retour
+  U -> S : signalerRetour(idPaiement)
+  loop toutes les 2 s, 60 s au plus
+    U -> S : consulterStatut(idPaiement)
+    S --> U : EN_ATTENTE | REUSSI | ECHOUE
+  end
+  S --> U : « Paiement réussi » + reçu, ou « Réessayer »
+else Papi injoignable (20 s)
+  S --> U : « Service de paiement indisponible »
+end
+@enduml

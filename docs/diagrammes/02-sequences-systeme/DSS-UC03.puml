@@ -1,0 +1,20 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC03 Paramétrer l'université
+actor "Administrateur université" as U
+participant "UniMada" as S <<système>>
+U -> S : modifierUniversite(presentation, contact, logo)
+S --> U : informations enregistrées
+U -> S : ajouterMention(code, nom)
+S --> U : mention créée
+U -> S : ajouterParcours(idMention, code, nom)
+alt code unique
+  S --> U : parcours créé
+else code existant
+  S --> U : erreur « code déjà utilisé »
+end
+@enduml

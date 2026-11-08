@@ -1,0 +1,72 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC14 Suivre le tableau de bord et les encaissements
+class "PageTableauDeBord / PagePaiements" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class TableauDeBordController <<control>> {
+  + indicateurs(req, res)
+  + paiements(req, res)
+  + rembourse(req, res)
+}
+class TableauDeBordService <<control>> {
+  + indicateurs(univId): Indicateurs
+  + paiements(univId, filtres)
+  + marquerRembourse(id)
+}
+class Concours <<entity>> {
+  - id: UUID
+  - titre: String
+  - description: Text
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - nbPlaces: Int
+  ...
+}
+class Candidature <<entity>> {
+  - id: UUID
+  - numeroDossier: String
+  - serieBac: String
+  - anneeBac: Int
+  - note: Decimal
+  - rang: Int
+  ...
+}
+class Inscription <<entity>> {
+  - id: UUID
+  - matricule: String
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - adresse: String
+  - contactUrgence: String
+  ...
+}
+class Paiement <<entity>> {
+  - id: UUID
+  - objet: ObjetPaiement
+  - montant: Int
+  - statut: StatutPaiement
+  - jetonHash: String
+  - notificationTokenHash: String
+  ...
+}
+class QuestionVisiteur <<entity>> {
+  - id: UUID
+  - nom: String
+  - email: String
+  - sujet: String
+  - message: Text
+  - reponse: Text
+  ...
+}
+V ..> TableauDeBordController
+TableauDeBordController --> TableauDeBordService
+TableauDeBordService ..> Concours
+TableauDeBordService ..> Candidature
+TableauDeBordService ..> Inscription
+TableauDeBordService ..> Paiement
+TableauDeBordService ..> QuestionVisiteur
+@enduml

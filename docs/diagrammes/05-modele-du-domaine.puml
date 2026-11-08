@@ -1,0 +1,167 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+skinparam classBorderColor #3B5BA9
+skinparam nodesep 60
+skinparam ranksep 70
+hide circle
+
+title Modèle du domaine — UniMada
+class Universite {
+  nom
+  sigle
+  slug
+  type
+  presentation
+  emailContact
+  telephoneContact
+  logoUrl
+  statut
+  creeLe
+}
+class Utilisateur {
+  nom
+  prenom
+  email
+  telephone
+  dateNaissance
+  motDePasseHash
+  role
+  actif
+  creeLe
+}
+class Mention {
+  code
+  nom
+}
+class Parcours {
+  code
+  nom
+}
+class Concours {
+  titre
+  description
+  niveau
+  anneeUniversitaire
+  nbPlaces
+  dateOuverture
+  dateCloture
+  dateEpreuve
+  fraisConcours
+  fraisInscription
+  statut
+}
+class Candidature {
+  numeroDossier
+  serieBac
+  anneeBac
+  note
+  rang
+  motifRejet
+  statut
+  deposeLe
+}
+class Inscription {
+  matricule
+  niveau
+  anneeUniversitaire
+  adresse
+  contactUrgence
+  statut
+  valideeLe
+}
+class Paiement {
+  objet
+  montant
+  statut
+  jetonHash
+  notificationTokenHash
+  urlPaiement
+  visiteLe
+  referenceExterne
+  methode
+  montantRecu
+  erreur
+  creeLe
+  confirmeLe
+}
+class Document {
+  type
+  numero
+  codeVerification
+  emisLe
+}
+class Publication {
+  titre
+  contenu
+  imageUrl
+  type
+  audience
+  niveau
+  epinglee
+  statut
+  publieeLe
+}
+class Faq {
+  question
+  reponse
+  ordre
+  publiee
+}
+class QuestionVisiteur {
+  nom
+  email
+  sujet
+  message
+  reponse
+  statut
+  poseeLe
+  reponduLe
+}
+class CampagneEmail {
+  objet
+  message
+  cible
+  niveau
+  nbDestinataires
+  nbEnvoyes
+  nbEchecs
+  statut
+  envoyeeLe
+}
+class JournalExport {
+  liste
+  format
+  filtres
+  nbLignes
+  creeLe
+}
+Universite "1" -- "*" Utilisateur : emploie / accueille
+Universite "1" *-- "*" Mention
+Mention "1" *-- "*" Parcours
+Universite "1" -- "*" Concours : organise
+Parcours "1" -- "*" Concours : concerne
+Concours "1" *-- "*" Candidature : reçoit
+Utilisateur "1" -- "*" Candidature : dépose
+Candidature "1" -- "0..1" Inscription : donne lieu à
+Utilisateur "1" -- "*" Inscription : s'inscrit
+Parcours "1" -- "*" Inscription
+Utilisateur "1" -- "*" Paiement : effectue
+Candidature "0..1" -- "*" Paiement : frais de concours
+Inscription "0..1" -- "*" Paiement : frais d'inscription
+Paiement "0..1" -- "0..1" Document : reçu
+Inscription "0..1" -- "0..1" Document : certificat
+Utilisateur "1" -- "*" Document : titulaire
+Universite "1" -- "*" Publication : publie
+Utilisateur "1" -- "*" Publication : rédige
+Concours "0..1" -- "*" Publication : cible / résultats
+Parcours "0..1" -- "*" Publication : cible
+Universite "1" *-- "*" Faq
+Universite "1" -- "*" QuestionVisiteur : reçoit
+Utilisateur "0..1" -- "*" QuestionVisiteur : répond
+Universite "1" -- "*" CampagneEmail
+Utilisateur "1" -- "*" CampagneEmail : envoie
+Concours "0..1" -- "*" CampagneEmail : cible
+Parcours "0..1" -- "*" CampagneEmail : cible
+Utilisateur "1" -- "*" JournalExport : exporte
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+title Architecture n-tiers et BCE — UniMada
+skinparam shadowing false
+skinparam componentStyle rectangle
+package "Tier 1 — Présentation (navigateur / smartphone)" {
+  [Application React (Vite, TypeScript, Tailwind)\nVitrine publique · Espace candidat/étudiant · Back-office] as FE
+}
+package "Tier 2 — Application (API Express + TypeScript)" {
+  [Routes REST /api] as R
+  [Middlewares\nauthentifier (JWT) · autoriser(rôles) · Zod · limiteur] as MW
+  [Middleware MULTITENANT\ntenantDuJeton · tenantDuSlug · tenantSysteme\n(connexion dédiée + app.universite_id)] as TN
+  [Contrôleurs «control»] as CT
+  [Services métier «control»] as SV
+  [Clients externes\nPapiClient · BrevoClient] as CL
+  [Utilitaires\nExport XLSX/CSV · QR code · JWT/bcrypt] as UT
+}
+package "Tier 3 — Données" {
+  [Drizzle ORM — schema.ts «entity»] as PR
+  database "PostgreSQL 16\nuniversite_id sur chaque table\nRow-Level Security (FORCE)" as DB
+}
+cloud "Services externes" {
+  [Papi.mg (Mobile Money)] as PAPI
+  [Brevo (emails)] as BREVO
+}
+FE --> R : HTTPS / JSON (JWT)
+R --> MW
+MW --> TN
+TN --> CT
+CT --> SV
+SV --> PR
+PR --> DB : SQL filtré par universiteId\n+ politiques RLS
+SV --> CL
+SV --> UT
+CL --> PAPI : création de lien
+PAPI --> R : webhook de notification
+CL --> BREVO : API transactionnelle
+@enduml

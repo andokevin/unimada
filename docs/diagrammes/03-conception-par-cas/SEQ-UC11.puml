@@ -1,0 +1,23 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC11 S'inscrire administrativement
+actor "Candidat admis" as A
+boundary "PageInscription" as V
+control "InscriptionController" as C
+control "InscriptionService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : compléter le dossier
+V -> C : POST /api/moi/inscriptions
+C -> SV : creer(utilisateur, candidatureId, dto)
+SV -> DB : candidature (ADMIS, résultats publiés, appartient à l'utilisateur)
+SV -> DB : inscription.create(EN_ATTENTE_PAIEMENT)
+C --> V : 201 inscription
+V -> V : lancer UC08 (paiement des frais d'inscription)
+note over SV, DB : à la confirmation (UC09) : valider(tx) →\nmatricule, rôle ETUDIANT, certificat
+V --> A : matricule + certificat
+@enduml

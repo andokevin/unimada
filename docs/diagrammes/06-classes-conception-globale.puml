@@ -1,0 +1,331 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+skinparam classBorderColor #3B5BA9
+skinparam nodesep 60
+skinparam ranksep 70
+hide circle
+
+title Diagramme de classes de conception global — UniMada
+class Universite {
+  - id: UUID
+  - nom: String
+  - sigle: String
+  - slug: String
+  - type: TypeUniversite
+  - presentation: Text
+  - emailContact: String
+  - telephoneContact: String
+  - logoUrl: String
+  - statut: StatutUniversite
+  - creeLe: DateTime
+  --
+  + estActive(): Boolean
+  + suspendre(): void
+  + reactiver(): void
+}
+class Utilisateur {
+  - id: UUID
+  - nom: String
+  - prenom: String
+  - email: String
+  - telephone: String
+  - dateNaissance: Date
+  - motDePasseHash: String
+  - role: Role
+  - actif: Boolean
+  - creeLe: DateTime
+  --
+  + verifierMotDePasse(mdp: String): Boolean
+  + devenirEtudiant(): void
+  + nomComplet(): String
+}
+class Mention {
+  - id: UUID
+  - code: String
+  - nom: String
+  --
+}
+class Parcours {
+  - id: UUID
+  - code: String
+  - nom: String
+  --
+}
+class Concours {
+  - id: UUID
+  - titre: String
+  - description: Text
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - nbPlaces: Int
+  - dateOuverture: Date
+  - dateCloture: Date
+  - dateEpreuve: Date
+  - fraisConcours: Int
+  - fraisInscription: Int
+  - statut: StatutConcours
+  --
+  + estOuvert(date: Date): Boolean
+  + publier(): void
+  + cloturer(): void
+  + classer(): Candidature[]
+  + publierResultats(): void
+}
+class Candidature {
+  - id: UUID
+  - numeroDossier: String
+  - serieBac: String
+  - anneeBac: Int
+  - note: Decimal
+  - rang: Int
+  - motifRejet: String
+  - statut: StatutCandidature
+  - deposeLe: DateTime
+  --
+  + genererNumero(sigle: String, annee: String): String
+  + marquerPayee(): void
+  + valider(): void
+  + rejeter(motif: String): void
+}
+class Inscription {
+  - id: UUID
+  - matricule: String
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - adresse: String
+  - contactUrgence: String
+  - statut: StatutInscription
+  - valideeLe: DateTime
+  --
+  + attribuerMatricule(): String
+  + valider(): void
+}
+class Paiement {
+  - id: UUID
+  - objet: ObjetPaiement
+  - montant: Int
+  - statut: StatutPaiement
+  - jetonHash: String
+  - notificationTokenHash: String
+  - urlPaiement: String
+  - visiteLe: DateTime
+  - referenceExterne: String
+  - methode: MethodePaiement
+  - montantRecu: Int
+  - erreur: String
+  - creeLe: DateTime
+  - confirmeLe: DateTime
+  --
+  + estEnAttente(): Boolean
+  + marquerReussi(ref: String, methode: MethodePaiement): void
+  + marquerEchoue(motif: String): void
+  + marquerAnomalie(montantRecu: Int): void
+  + peutEtreReutilise(): Boolean
+}
+class Document {
+  - id: UUID
+  - type: TypeDocument
+  - numero: String
+  - codeVerification: String
+  - emisLe: DateTime
+  --
+  + genererCode(): String
+  + urlVerification(): String
+}
+class Publication {
+  - id: UUID
+  - titre: String
+  - contenu: Text
+  - imageUrl: String
+  - type: TypePublication
+  - audience: Audience
+  - niveau: Niveau
+  - epinglee: Boolean
+  - statut: StatutPublication
+  - publieeLe: DateTime
+  --
+  + publier(epinglee: Boolean): void
+  + depublier(): void
+  + estVisiblePar(u: Utilisateur): Boolean
+}
+class Faq {
+  - id: UUID
+  - question: String
+  - reponse: Text
+  - ordre: Int
+  - publiee: Boolean
+  --
+  + publier(): void
+  + masquer(): void
+}
+class QuestionVisiteur {
+  - id: UUID
+  - nom: String
+  - email: String
+  - sujet: String
+  - message: Text
+  - reponse: Text
+  - statut: StatutQuestion
+  - poseeLe: DateTime
+  - reponduLe: DateTime
+  --
+  + repondre(reponse: String, auteur: Utilisateur): void
+  + archiver(): void
+  + versFaq(): Faq
+}
+class CampagneEmail {
+  - id: UUID
+  - objet: String
+  - message: Text
+  - cible: CibleCampagne
+  - niveau: Niveau
+  - nbDestinataires: Int
+  - nbEnvoyes: Int
+  - nbEchecs: Int
+  - statut: StatutCampagne
+  - envoyeeLe: DateTime
+  --
+  + destinataires(): Utilisateur[]
+  + enregistrerResultat(envoyes: Int, echecs: Int): void
+}
+class JournalExport {
+  - id: UUID
+  - liste: TypeListe
+  - format: FormatExport
+  - filtres: Json
+  - nbLignes: Int
+  - creeLe: DateTime
+  --
+}
+enum TypeUniversite {
+  PUBLIQUE
+  PRIVEE
+}
+enum StatutUniversite {
+  ACTIVE
+  SUSPENDUE
+}
+enum StatutPublication {
+  BROUILLON
+  PUBLIEE
+}
+enum TypeListe {
+  CANDIDATS
+  ETUDIANTS
+}
+enum FormatExport {
+  XLSX
+  CSV
+}
+enum Role {
+  SUPER_ADMIN
+  ADMIN_UNIV
+  SCOLARITE
+  COMMUNICATION
+  CANDIDAT
+  ETUDIANT
+}
+enum Niveau {
+  L1
+  L2
+  L3
+  M1
+  M2
+}
+enum StatutConcours {
+  BROUILLON
+  OUVERT
+  CLOS
+  RESULTATS_PUBLIES
+}
+enum StatutCandidature {
+  EN_ATTENTE_PAIEMENT
+  PAYEE
+  VALIDEE
+  REJETEE
+  ADMIS
+  LISTE_ATTENTE
+  NON_ADMIS
+}
+enum StatutInscription {
+  EN_ATTENTE_PAIEMENT
+  VALIDEE
+  ANNULEE
+}
+enum ObjetPaiement {
+  FRAIS_CONCOURS
+  FRAIS_INSCRIPTION
+}
+enum StatutPaiement {
+  EN_ATTENTE
+  REUSSI
+  ECHOUE
+  ANOMALIE
+  REMBOURSE
+}
+enum MethodePaiement {
+  MVOLA
+  ORANGE_MONEY
+  AIRTEL_MONEY
+  CARTE
+}
+enum TypeDocument {
+  RECU
+  CERTIFICAT_SCOLARITE
+}
+enum Audience {
+  PUBLIC
+  ETUDIANTS
+  CANDIDATS
+}
+enum TypePublication {
+  ACTUALITE
+  EVENEMENT
+  ANNONCE
+  RESULTAT_CONCOURS
+}
+enum StatutQuestion {
+  NOUVELLE
+  REPONDUE
+  ARCHIVEE
+}
+enum CibleCampagne {
+  ETUDIANTS
+  CANDIDATS_CONCOURS
+  ADMIS_CONCOURS
+}
+enum StatutCampagne {
+  EN_COURS
+  TERMINEE
+  TERMINEE_AVEC_ERREURS
+}
+Universite "1" -- "*" Utilisateur : emploie / accueille
+Universite "1" *-- "*" Mention
+Mention "1" *-- "*" Parcours
+Universite "1" -- "*" Concours : organise
+Parcours "1" -- "*" Concours : concerne
+Concours "1" *-- "*" Candidature : reçoit
+Utilisateur "1" -- "*" Candidature : dépose
+Candidature "1" -- "0..1" Inscription : donne lieu à
+Utilisateur "1" -- "*" Inscription : s'inscrit
+Parcours "1" -- "*" Inscription
+Utilisateur "1" -- "*" Paiement : effectue
+Candidature "0..1" -- "*" Paiement : frais de concours
+Inscription "0..1" -- "*" Paiement : frais d'inscription
+Paiement "0..1" -- "0..1" Document : reçu
+Inscription "0..1" -- "0..1" Document : certificat
+Utilisateur "1" -- "*" Document : titulaire
+Universite "1" -- "*" Publication : publie
+Utilisateur "1" -- "*" Publication : rédige
+Concours "0..1" -- "*" Publication : cible / résultats
+Parcours "0..1" -- "*" Publication : cible
+Universite "1" *-- "*" Faq
+Universite "1" -- "*" QuestionVisiteur : reçoit
+Utilisateur "0..1" -- "*" QuestionVisiteur : répond
+Universite "1" -- "*" CampagneEmail
+Utilisateur "1" -- "*" CampagneEmail : envoie
+Concours "0..1" -- "*" CampagneEmail : cible
+Parcours "0..1" -- "*" CampagneEmail : cible
+Utilisateur "1" -- "*" JournalExport : exporte
+@enduml

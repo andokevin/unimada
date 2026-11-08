@@ -1,0 +1,23 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC04 Gérer les comptes du personnel
+actor "Administrateur université" as A
+boundary "PagePersonnel" as V
+control "PersonnelController" as C
+control "PersonnelService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+participant "Brevo" as EXT <<système>>
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = universiteId du JWT → RLS PostgreSQL
+A -> V : saisir nom, email, rôle
+V -> C : POST /api/admin/personnel
+C -> SV : creer(universiteId, dto)
+SV -> SV : générer mot de passe provisoire + bcrypt
+SV -> DB : utilisateur.create
+SV -> EXT : envoyerEmail(identifiants)
+C --> V : 201
+V --> A : compte créé
+@enduml

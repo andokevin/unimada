@@ -1,0 +1,17 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC04 Gérer les comptes du personnel
+actor "Administrateur université" as U
+participant "UniMada" as S <<système>>
+participant Brevo <<système>>
+U -> S : creerCompte(nom, prenom, email, role)
+S -> S : générer mot de passe provisoire
+S -> Brevo : envoyerEmail(identifiants)
+S --> U : compte créé
+U -> S : desactiverCompte(idUtilisateur)
+S --> U : compte désactivé
+@enduml

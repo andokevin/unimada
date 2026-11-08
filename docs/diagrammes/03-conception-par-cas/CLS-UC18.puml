@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC18 Gérer la FAQ
+class "PageFaq" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class FaqController <<control>> {
+  + creer(req, res)
+  + modifier(req, res)
+  + supprimer(req, res)
+}
+class FaqService <<control>> {
+  + creer(univId, dto)
+  + modifier(id, dto)
+  + supprimer(id)
+}
+class Faq <<entity>> {
+  - id: UUID
+  - question: String
+  - reponse: Text
+  - ordre: Int
+  - publiee: Boolean
+}
+V ..> FaqController
+FaqController --> FaqService
+FaqService ..> Faq
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC01 S'authentifier
+class "PageConnexion" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class AuthController <<control>> {
+  + connexion(req, res)
+}
+class AuthService <<control>> {
+  + connecter(email, mdp): Session
+}
+class Utilisateur <<entity>> {
+  - id: UUID
+  - nom: String
+  - prenom: String
+  - email: String
+  - telephone: String
+  - dateNaissance: Date
+  ...
+}
+class Universite <<entity>> {
+  - id: UUID
+  - nom: String
+  - sigle: String
+  - slug: String
+  - type: TypeUniversite
+  - presentation: Text
+  ...
+}
+V ..> AuthController
+AuthController --> AuthService
+AuthService ..> Utilisateur
+AuthService ..> Universite
+@enduml

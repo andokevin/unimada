@@ -1,0 +1,58 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC12 Consulter son dossier et ses paiements
+class "PageMonEspace" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class EspaceController <<control>> {
+  + monDossier(req, res)
+  + document(req, res)
+}
+class EspaceService <<control>> {
+  + dossier(utilisateurId): Dossier
+  + document(id, utilisateurId): Document
+}
+class Candidature <<entity>> {
+  - id: UUID
+  - numeroDossier: String
+  - serieBac: String
+  - anneeBac: Int
+  - note: Decimal
+  - rang: Int
+  ...
+}
+class Inscription <<entity>> {
+  - id: UUID
+  - matricule: String
+  - niveau: Niveau
+  - anneeUniversitaire: String
+  - adresse: String
+  - contactUrgence: String
+  ...
+}
+class Paiement <<entity>> {
+  - id: UUID
+  - objet: ObjetPaiement
+  - montant: Int
+  - statut: StatutPaiement
+  - jetonHash: String
+  - notificationTokenHash: String
+  ...
+}
+class Document <<entity>> {
+  - id: UUID
+  - type: TypeDocument
+  - numero: String
+  - codeVerification: String
+  - emisLe: DateTime
+}
+V ..> EspaceController
+EspaceController --> EspaceService
+EspaceService ..> Candidature
+EspaceService ..> Inscription
+EspaceService ..> Paiement
+EspaceService ..> Document
+@enduml

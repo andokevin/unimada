@@ -1,0 +1,23 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC11 S'inscrire administrativement
+actor "Candidat admis" as U
+participant "UniMada" as S <<système>>
+participant Brevo <<système>>
+U -> S : finaliserInscription(idCandidature)
+alt candidature ADMIS et résultats publiés
+  S --> U : formulaire de dossier
+  U -> S : completerDossier(adresse, contactUrgence)
+  S -> S : créer Inscription (EN_ATTENTE_PAIEMENT)
+  ref over U, S : UC08 Payer des frais en ligne
+  note over S : après UC09 : inscription VALIDEE,\nmatricule, rôle ETUDIANT, certificat
+  S -> Brevo : envoyerEmail(inscription validée)
+  S --> U : matricule + certificat de scolarité
+else non admis
+  S --> U : accès refusé
+end
+@enduml

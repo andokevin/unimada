@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC13 Vérifier un document
+actor "Visiteur" as A
+boundary "PageVerification" as V
+control "DocumentController" as C
+control "DocumentService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = contexte SYSTÈME → RLS PostgreSQL
+A -> V : scanner le QR / saisir le code
+V -> C : GET /api/public/verifier/:code
+C -> SV : verifier(code)
+SV -> DB : document.findFirst(codeVerification) + titulaire + université
+alt trouvé
+  C --> V : 200 informations publiques
+  V --> A : « Document authentique »
+else
+  C --> V : 404
+  V --> A : « Document introuvable »
+end
+@enduml

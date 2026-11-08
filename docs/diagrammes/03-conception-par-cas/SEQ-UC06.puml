@@ -1,0 +1,23 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+hide footbox
+
+title Séquence de conception — UC06 Consulter la vitrine publique
+actor "Visiteur" as A
+boundary "PageVitrine" as V
+control "VitrineController" as C
+control "VitrineService" as SV
+database "Drizzle ORM / PostgreSQL (RLS)" as DB
+note over C, DB #FFF5D6 : MULTITENANT — middleware tenant : connexion dédiée,\napp.universite_id = slug de l'URL → RLS PostgreSQL
+A -> V : ouvrir /u/:slug
+V -> C : GET /api/public/u/:slug
+C -> SV : charger(slug)
+SV -> DB : universite.findFirst(slug, ACTIVE)
+SV -> DB : concours OUVERTS, publications PUBLIC PUBLIEES, faq publiées
+DB --> SV : données
+SV --> C : vitrine
+C --> V : 200 vitrine
+V --> A : page de l'université
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC15 Consulter et exporter les listes
+actor "Agent de scolarité" as U
+participant "UniMada" as S <<système>>
+U -> S : listerCandidats(idConcours, filtres) / listerEtudiants(annee, filtres)
+S --> U : liste paginée
+U -> S : exporter(liste, filtres, format = XLSX | CSV)
+S -> S : générer le fichier + journaliser l'export
+S --> U : fichier .xlsx / .csv téléchargé
+@enduml

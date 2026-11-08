@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC07 S'inscrire à un concours
+actor Visiteur as U
+participant "UniMada" as S <<système>>
+participant Brevo <<système>>
+U -> S : ouvrirInscription(idConcours)
+S --> U : formulaire de candidature
+U -> S : deposerCandidature(identite, contact, motDePasse, bac)
+alt concours ouvert et pas de candidature existante
+  S -> S : créer compte CANDIDAT + candidature\n(n° de dossier, EN_ATTENTE_PAIEMENT)
+  S -> Brevo : envoyerEmail(candidature enregistrée)
+  S --> U : n° de dossier + bouton « Payer »
+  ref over U, S : UC08 Payer des frais en ligne
+else candidature déjà existante
+  S --> U : « connectez-vous pour reprendre votre dossier »
+else concours clos
+  S --> U : inscription refusée
+end
+@enduml

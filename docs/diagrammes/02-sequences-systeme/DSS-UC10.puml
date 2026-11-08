@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC10 Traiter les candidatures et publier les résultats
+actor "Agent de scolarité" as U
+participant "UniMada" as S <<système>>
+participant Brevo <<système>>
+U -> S : listerCandidatures(idConcours, statut = PAYEE)
+S --> U : candidatures payées
+U -> S : validerDossier(idCandidature) / rejeterDossier(idCandidature, motif)
+S --> U : dossier VALIDEE / REJETEE
+U -> S : saisirNotes(idConcours, [idCandidature, note])
+S --> U : classement proposé (ADMIS, LISTE_ATTENTE, NON_ADMIS)
+U -> S : publierResultats(idConcours)
+alt tous les candidats validés ont une note
+  S -> S : concours RESULTATS_PUBLIES\ncréer la publication publique des résultats
+  S -> Brevo : envoyerEmails(résultat de chaque candidat)
+  S --> U : résultats publiés
+else notes manquantes
+  S --> U : publication refusée
+end
+@enduml

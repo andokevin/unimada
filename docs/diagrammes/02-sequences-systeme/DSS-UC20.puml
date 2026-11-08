@@ -1,0 +1,21 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC20 Répondre aux questions des visiteurs
+actor "Chargé de communication" as U
+participant "UniMada" as S <<système>>
+participant Brevo <<système>>
+U -> S : listerQuestions(statut)
+S --> U : questions (NOUVELLES d'abord)
+U -> S : repondre(idQuestion, reponse)
+S -> S : question REPONDUE
+S -> Brevo : envoyerEmail(réponse au visiteur)
+S --> U : réponse envoyée
+opt ajouter à la FAQ
+  U -> S : ajouterALaFaq(idQuestion)
+  S --> U : entrée de FAQ créée
+end
+@enduml

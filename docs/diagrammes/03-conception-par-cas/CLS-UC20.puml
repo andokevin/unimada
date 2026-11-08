@@ -1,0 +1,44 @@
+@startuml
+skinparam shadowing false
+skinparam classBackgroundColor #EEF4FF
+hide empty members
+title Classes de conception — UC20 Répondre aux questions des visiteurs
+class "PageQuestions" as V <<boundary>> {
+  + afficher()
+  + soumettre()
+}
+class QuestionController <<control>> {
+  + lister(req, res)
+  + repondre(req, res)
+  + versFaq(req, res)
+}
+class QuestionService <<control>> {
+  + lister(univId, statut)
+  + repondre(id, auteur, reponse)
+  + versFaq(id): Faq
+}
+class QuestionVisiteur <<entity>> {
+  - id: UUID
+  - nom: String
+  - email: String
+  - sujet: String
+  - message: Text
+  - reponse: Text
+  ...
+}
+class Faq <<entity>> {
+  - id: UUID
+  - question: String
+  - reponse: Text
+  - ordre: Int
+  - publiee: Boolean
+}
+class BrevoClient <<control>> {
+  + envoyerEmail(dest, objet, html): Boolean
+}
+QuestionService ..> BrevoClient
+V ..> QuestionController
+QuestionController --> QuestionService
+QuestionService ..> QuestionVisiteur
+QuestionService ..> Faq
+@enduml

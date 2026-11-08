@@ -1,0 +1,17 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC19 Poser une question à l'université
+actor Visiteur as U
+participant "UniMada" as S <<système>>
+U -> S : poserQuestion(slug, nom, email, sujet, message)
+alt champs valides et limite non atteinte
+  S -> S : enregistrer la question (NOUVELLE)
+  S --> U : « Question envoyée, réponse par email »
+else limite atteinte (5 par heure)
+  S --> U : « Réessayez plus tard »
+end
+@enduml

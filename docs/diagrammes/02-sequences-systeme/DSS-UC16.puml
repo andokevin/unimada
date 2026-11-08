@@ -1,0 +1,16 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #EEF4FF
+skinparam participantBorderColor #3B5BA9
+hide footbox
+title DSS — UC16 Gérer les publications
+actor "Chargé de communication" as U
+participant "UniMada" as S <<système>>
+U -> S : creerPublication(titre, contenu, image, type, audience, cible)
+S --> U : publication enregistrée (BROUILLON)
+U -> S : publier(idPublication, epinglee)
+S --> U : publication PUBLIEE (vitrine ou espace ciblé)
+U -> S : depublier(idPublication) / supprimer(idPublication)
+S --> U : mise à jour effectuée
+@enduml

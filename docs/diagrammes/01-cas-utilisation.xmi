@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+<uml:Model xmi:type="uml:Model" xmi:id="M1" name="UniMada">
+<packagedElement xmi:type="uml:Package" xmi:id="P_UC" name="Cas d'utilisation">
+<packagedElement xmi:type="uml:Actor" xmi:id="A_Visiteur" name="Visiteur">
+</packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="A_Candidat" name="Candidat">
+<generalization xmi:type="uml:Generalization" xmi:id="G0" general="A_Visiteur"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="A_Etudiant" name="Étudiant">
+<generalization xmi:type="uml:Generalization" xmi:id="G1" general="A_Visiteur"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="A_Scolarite" name="Agent de scolarité">
+</packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="A_Communication" name="Chargé de communication">
+</packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="A_AdminUniv" name="Administrateur université">
+<generalization xmi:type="uml:Generalization" xmi:id="G2" general="A_Scolarite"/>
+<generalization xmi:type="uml:Generalization" xmi:id="G3" general="A_Communication"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="A_SuperAdmin" name="Super-admin">
+</packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="A_Papi" name="Papi">
+</packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="A_Brevo" name="Brevo">
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="P_SYS" name="UniMada (système)">
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC06" name="UC06 Consulter la vitrine publique">
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC19" name="UC19 Poser une question à l'université">
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC13" name="UC13 Vérifier un document">
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC07" name="UC07 S'inscrire à un concours">
+<include xmi:type="uml:Include" xmi:id="I_UC07_UC08" includingCase="U_UC07" addition="U_UC08"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC08" name="UC08 Payer des frais en ligne">
+<extend xmi:type="uml:Extend" xmi:id="X_UC08_UC12" extendedCase="U_UC12" extension="U_UC08" extensionLocation="EP_UC12"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC11" name="UC11 S'inscrire administrativement">
+<include xmi:type="uml:Include" xmi:id="I_UC11_UC08" includingCase="U_UC11" addition="U_UC08"/>
+<include xmi:type="uml:Include" xmi:id="I_UC11_UC01" includingCase="U_UC11" addition="U_UC01"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC12" name="UC12 Consulter son dossier et ses paiements">
+<include xmi:type="uml:Include" xmi:id="I_UC12_UC01" includingCase="U_UC12" addition="U_UC01"/>
+<extensionPoint xmi:type="uml:ExtensionPoint" xmi:id="EP_UC12" name="payer des frais en attente"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC09" name="UC09 Recevoir la confirmation de paiement">
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC01" name="UC01 S'authentifier">
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC05" name="UC05 Gérer les concours">
+<include xmi:type="uml:Include" xmi:id="I_UC05_UC01" includingCase="U_UC05" addition="U_UC01"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC10" name="UC10 Traiter les candidatures et publier les résultats">
+<include xmi:type="uml:Include" xmi:id="I_UC10_UC01" includingCase="U_UC10" addition="U_UC01"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC14" name="UC14 Suivre le tableau de bord et les encaissements">
+<include xmi:type="uml:Include" xmi:id="I_UC14_UC01" includingCase="U_UC14" addition="U_UC01"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC15" name="UC15 Consulter et exporter les listes">
+<include xmi:type="uml:Include" xmi:id="I_UC15_UC01" includingCase="U_UC15" addition="U_UC01"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC03" name="UC03 Paramétrer l'université">
+<include xmi:type="uml:Include" xmi:id="I_UC03_UC01" includingCase="U_UC03" addition="U_UC01"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC04" name="UC04 Gérer les comptes du personnel">
+<include xmi:type="uml:Include" xmi:id="I_UC04_UC01" includingCase="U_UC04" addition="U_UC01"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC16" name="UC16 Gérer les publications">
+<include xmi:type="uml:Include" xmi:id="I_UC16_UC01" includingCase="U_UC16" addition="U_UC01"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC17" name="UC17 Envoyer un email groupé">
+<include xmi:type="uml:Include" xmi:id="I_UC17_UC01" includingCase="U_UC17" addition="U_UC01"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC20" name="UC20 Répondre aux questions des visiteurs">
+<include xmi:type="uml:Include" xmi:id="I_UC20_UC01" includingCase="U_UC20" addition="U_UC01"/>
+<extensionPoint xmi:type="uml:ExtensionPoint" xmi:id="EP_UC20" name="ajouter à la FAQ"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC18" name="UC18 Gérer la FAQ">
+<include xmi:type="uml:Include" xmi:id="I_UC18_UC01" includingCase="U_UC18" addition="U_UC01"/>
+<extend xmi:type="uml:Extend" xmi:id="X_UC18_UC20" extendedCase="U_UC20" extension="U_UC18" extensionLocation="EP_UC20"/>
+</packagedElement>
+<packagedElement xmi:type="uml:UseCase" xmi:id="U_UC02" name="UC02 Gérer les universités">
+<include xmi:type="uml:Include" xmi:id="I_UC02_UC01" includingCase="U_UC02" addition="U_UC01"/>
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS0" memberEnd="E0a E0b"><ownedEnd xmi:type="uml:Property" xmi:id="E0a" type="A_Visiteur" association="AS0"/><ownedEnd xmi:type="uml:Property" xmi:id="E0b" type="U_UC06" association="AS0"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS1" memberEnd="E1a E1b"><ownedEnd xmi:type="uml:Property" xmi:id="E1a" type="A_Visiteur" association="AS1"/><ownedEnd xmi:type="uml:Property" xmi:id="E1b" type="U_UC07" association="AS1"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS2" memberEnd="E2a E2b"><ownedEnd xmi:type="uml:Property" xmi:id="E2a" type="A_Visiteur" association="AS2"/><ownedEnd xmi:type="uml:Property" xmi:id="E2b" type="U_UC13" association="AS2"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS3" memberEnd="E3a E3b"><ownedEnd xmi:type="uml:Property" xmi:id="E3a" type="A_Visiteur" association="AS3"/><ownedEnd xmi:type="uml:Property" xmi:id="E3b" type="U_UC19" association="AS3"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS4" memberEnd="E4a E4b"><ownedEnd xmi:type="uml:Property" xmi:id="E4a" type="A_Candidat" association="AS4"/><ownedEnd xmi:type="uml:Property" xmi:id="E4b" type="U_UC08" association="AS4"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS5" memberEnd="E5a E5b"><ownedEnd xmi:type="uml:Property" xmi:id="E5a" type="A_Candidat" association="AS5"/><ownedEnd xmi:type="uml:Property" xmi:id="E5b" type="U_UC11" association="AS5"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS6" memberEnd="E6a E6b"><ownedEnd xmi:type="uml:Property" xmi:id="E6a" type="A_Candidat" association="AS6"/><ownedEnd xmi:type="uml:Property" xmi:id="E6b" type="U_UC12" association="AS6"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS7" memberEnd="E7a E7b"><ownedEnd xmi:type="uml:Property" xmi:id="E7a" type="A_Etudiant" association="AS7"/><ownedEnd xmi:type="uml:Property" xmi:id="E7b" type="U_UC12" association="AS7"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS8" memberEnd="E8a E8b"><ownedEnd xmi:type="uml:Property" xmi:id="E8a" type="A_Etudiant" association="AS8"/><ownedEnd xmi:type="uml:Property" xmi:id="E8b" type="U_UC08" association="AS8"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS9" memberEnd="E9a E9b"><ownedEnd xmi:type="uml:Property" xmi:id="E9a" type="A_Scolarite" association="AS9"/><ownedEnd xmi:type="uml:Property" xmi:id="E9b" type="U_UC05" association="AS9"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS10" memberEnd="E10a E10b"><ownedEnd xmi:type="uml:Property" xmi:id="E10a" type="A_Scolarite" association="AS10"/><ownedEnd xmi:type="uml:Property" xmi:id="E10b" type="U_UC10" association="AS10"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS11" memberEnd="E11a E11b"><ownedEnd xmi:type="uml:Property" xmi:id="E11a" type="A_Scolarite" association="AS11"/><ownedEnd xmi:type="uml:Property" xmi:id="E11b" type="U_UC14" association="AS11"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS12" memberEnd="E12a E12b"><ownedEnd xmi:type="uml:Property" xmi:id="E12a" type="A_Scolarite" association="AS12"/><ownedEnd xmi:type="uml:Property" xmi:id="E12b" type="U_UC15" association="AS12"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS13" memberEnd="E13a E13b"><ownedEnd xmi:type="uml:Property" xmi:id="E13a" type="A_Scolarite" association="AS13"/><ownedEnd xmi:type="uml:Property" xmi:id="E13b" type="U_UC17" association="AS13"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS14" memberEnd="E14a E14b"><ownedEnd xmi:type="uml:Property" xmi:id="E14a" type="A_Communication" association="AS14"/><ownedEnd xmi:type="uml:Property" xmi:id="E14b" type="U_UC16" association="AS14"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS15" memberEnd="E15a E15b"><ownedEnd xmi:type="uml:Property" xmi:id="E15a" type="A_Communication" association="AS15"/><ownedEnd xmi:type="uml:Property" xmi:id="E15b" type="U_UC17" association="AS15"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS16" memberEnd="E16a E16b"><ownedEnd xmi:type="uml:Property" xmi:id="E16a" type="A_Communication" association="AS16"/><ownedEnd xmi:type="uml:Property" xmi:id="E16b" type="U_UC18" association="AS16"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS17" memberEnd="E17a E17b"><ownedEnd xmi:type="uml:Property" xmi:id="E17a" type="A_Communication" association="AS17"/><ownedEnd xmi:type="uml:Property" xmi:id="E17b" type="U_UC20" association="AS17"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS18" memberEnd="E18a E18b"><ownedEnd xmi:type="uml:Property" xmi:id="E18a" type="A_AdminUniv" association="AS18"/><ownedEnd xmi:type="uml:Property" xmi:id="E18b" type="U_UC03" association="AS18"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS19" memberEnd="E19a E19b"><ownedEnd xmi:type="uml:Property" xmi:id="E19a" type="A_AdminUniv" association="AS19"/><ownedEnd xmi:type="uml:Property" xmi:id="E19b" type="U_UC04" association="AS19"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS20" memberEnd="E20a E20b"><ownedEnd xmi:type="uml:Property" xmi:id="E20a" type="A_SuperAdmin" association="AS20"/><ownedEnd xmi:type="uml:Property" xmi:id="E20b" type="U_UC02" association="AS20"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS21" memberEnd="E21a E21b"><ownedEnd xmi:type="uml:Property" xmi:id="E21a" type="A_Papi" association="AS21"/><ownedEnd xmi:type="uml:Property" xmi:id="E21b" type="U_UC08" association="AS21"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS22" memberEnd="E22a E22b"><ownedEnd xmi:type="uml:Property" xmi:id="E22a" type="A_Papi" association="AS22"/><ownedEnd xmi:type="uml:Property" xmi:id="E22b" type="U_UC09" association="AS22"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS23" memberEnd="E23a E23b"><ownedEnd xmi:type="uml:Property" xmi:id="E23a" type="A_Brevo" association="AS23"/><ownedEnd xmi:type="uml:Property" xmi:id="E23b" type="U_UC07" association="AS23"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS24" memberEnd="E24a E24b"><ownedEnd xmi:type="uml:Property" xmi:id="E24a" type="A_Brevo" association="AS24"/><ownedEnd xmi:type="uml:Property" xmi:id="E24b" type="U_UC09" association="AS24"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS25" memberEnd="E25a E25b"><ownedEnd xmi:type="uml:Property" xmi:id="E25a" type="A_Brevo" association="AS25"/><ownedEnd xmi:type="uml:Property" xmi:id="E25b" type="U_UC10" association="AS25"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS26" memberEnd="E26a E26b"><ownedEnd xmi:type="uml:Property" xmi:id="E26a" type="A_Brevo" association="AS26"/><ownedEnd xmi:type="uml:Property" xmi:id="E26b" type="U_UC11" association="AS26"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS27" memberEnd="E27a E27b"><ownedEnd xmi:type="uml:Property" xmi:id="E27a" type="A_Brevo" association="AS27"/><ownedEnd xmi:type="uml:Property" xmi:id="E27b" type="U_UC17" association="AS27"/></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="AS28" memberEnd="E28a E28b"><ownedEnd xmi:type="uml:Property" xmi:id="E28a" type="A_Brevo" association="AS28"/><ownedEnd xmi:type="uml:Property" xmi:id="E28b" type="U_UC20" association="AS28"/></packagedElement>
+</packagedElement>
+</uml:Model>
+</xmi:XMI>
