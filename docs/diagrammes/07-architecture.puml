@@ -16,7 +16,7 @@ package "Tier 2 — Application (API Express + TypeScript)" {
 }
 package "Tier 3 — Données" {
   [Drizzle ORM — schema.ts «entity»] as PR
-  database "PostgreSQL 16\nuniversite_id sur chaque table\nRow-Level Security (FORCE)" as DB
+  database "PostgreSQL 17\nuniversite_id sur chaque table\nRow-Level Security (FORCE)" as DB
 }
 cloud "Services externes" {
   [Papi.mg (Mobile Money)] as PAPI

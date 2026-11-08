@@ -2,7 +2,7 @@
 
 UniMada est une plateforme SaaS **multitenant** pour les universités malgaches. Elle couvre les concours d'entrée et les inscriptions, le paiement Mobile Money via **Papi**, une vitrine publique pour chaque université, les emails via **Brevo**, et l'export des listes en Excel ou CSV.
 
-- Backend : Express + TypeScript, Drizzle ORM, PostgreSQL 16 avec Row-Level Security (`server/`).
+- Backend : Express + TypeScript, Drizzle ORM, PostgreSQL 17 avec Row-Level Security (`server/`).
 - Frontend : React + Vite + Tailwind (`client/`), généré avec Claude Code (`docs/PROMPT_FRONTEND_CLAUDE_CODE.md`).
 - Documentation : `docs/` (analyse, conception, API, diagrammes).
 

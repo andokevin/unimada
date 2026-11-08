@@ -38,7 +38,7 @@ Puis viennent le codage, les tests et la recette.
 |---|---|
 | Front-end | React 18 + TypeScript (Vite), React Router, Tailwind CSS, interface adaptée au mobile |
 | Back-end | Node.js 22, Express 4 + TypeScript, validation Zod |
-| Base de données | PostgreSQL 16, ORM **Drizzle** (schéma en TypeScript, migrations SQL, transactions), pilote `pg` |
+| Base de données | PostgreSQL 17 (conteneur Docker en développement), ORM **Drizzle** (schéma en TypeScript, migrations SQL, transactions), pilote `pg` |
 | Authentification | JWT (24 h), mots de passe hachés bcrypt, contrôle par rôle (RBAC) |
 | Multitenant | base et schéma partagés, colonne `universite_id` sur chaque table. Le tenant vient **du jeton** (back-office) ou du **slug** (vitrine), jamais d'un paramètre libre. Il y a **deux niveaux d'isolation** : le filtre applicatif et la **Row-Level Security PostgreSQL** (`ENABLE` + `FORCE`, rôle applicatif non superutilisateur, `app.universite_id` fixé par requête grâce à `AsyncLocalStorage`). |
 | Paiement | Papi.mg, API `payment-links` (en-tête `Token`), webhook vérifié par jeton secret haché et `notificationToken` |
@@ -46,7 +46,7 @@ Puis viennent le codage, les tests et la recette.
 | Exports | ExcelJS (`.xlsx`) ; CSV en UTF-8 avec BOM et séparateur `;` |
 | Documents vérifiables | code de vérification aléatoire, QR code (bibliothèque `qrcode`) vers `/verifier/:code` |
 | Sécurité | HTTPS, Helmet, CORS limité au front, limiteur de requêtes (connexion, questions des visiteurs), secrets dans `.env` |
-| Environnement | Windows + **WSL 2 (Ubuntu)** : Node.js 20+, pnpm et PostgreSQL 16 installés dans WSL ; VS Code (extension WSL) |
+| Environnement | Windows + **WSL 2 (Ubuntu)** : Node.js 20+ et pnpm dans WSL ; PostgreSQL 17 dans **Docker Desktop** (docker-compose, port 5433, rôle applicatif non superutilisateur) ; VS Code (extension WSL) |
 | Outils | VS Code, Git/GitHub (issues, PR), Claude Code (front-end), Visual Paradigm, Thunder Client / curl, Docker (déploiement) |
 
 ## 6.1 Architecture
