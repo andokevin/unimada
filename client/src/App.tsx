@@ -3,10 +3,16 @@ import { Route, Routes } from "react-router-dom";
 import type { Role } from "./api/types";
 import { Chargement } from "./composants/Chargement";
 import { MiseEnPageBackOffice } from "./composants/MiseEnPageBackOffice";
+import { MiseEnPagePublique } from "./composants/MiseEnPagePublique";
 import { RouteProtegee } from "./composants/RouteProtegee";
 
 // Chaque page est chargée à la demande : le premier écran reste léger en 3G.
 const PageConnexion = lazy(() => import("./pages/public/PageConnexion"));
+const PageAccueil = lazy(() => import("./pages/public/PageAccueil"));
+const PageVitrine = lazy(() => import("./pages/public/PageVitrine"));
+const PageParcours = lazy(() => import("./pages/public/PageParcours"));
+const PagePublication = lazy(() => import("./pages/public/PagePublication"));
+const PageVerifier = lazy(() => import("./pages/public/PageVerifier"));
 const PageAVenir = lazy(() => import("./pages/PageAVenir"));
 const PageIntrouvable = lazy(() => import("./pages/PageIntrouvable"));
 
@@ -33,11 +39,19 @@ export default function App() {
     <Suspense fallback={<Chargement pleinePage />}>
       <Routes>
         {/* Public */}
-        <Route path="/" element={<PageAVenir />} />
         <Route path="/connexion" element={<PageConnexion />} />
-        <Route path="/u/:slug/*" element={<PageAVenir />} />
-        <Route path="/verifier/:code?" element={<PageAVenir />} />
-        <Route path="/paiement/retour" element={<PageAVenir />} />
+        <Route element={<MiseEnPagePublique />}>
+          <Route path="/" element={<PageAccueil />} />
+          <Route path="/verifier/:code?" element={<PageVerifier />} />
+          <Route path="/paiement/retour" element={<PageAVenir />} />
+        </Route>
+        <Route path="/u/:slug" element={<MiseEnPagePublique />}>
+          <Route index element={<PageVitrine />} />
+          <Route path="parcours/:id" element={<PageParcours />} />
+          <Route path="publications/:id" element={<PagePublication />} />
+          <Route path="concours/:id" element={<PageAVenir />} />
+          <Route path="*" element={<PageIntrouvable />} />
+        </Route>
 
         {/* Espace candidat / étudiant */}
         <Route path="/espace/*" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]} />}>
