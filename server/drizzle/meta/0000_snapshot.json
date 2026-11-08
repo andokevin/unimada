@@ -1,0 +1,2038 @@
+{
+  "id": "2d96c03c-c789-4134-aaf1-a3ecdb70bb21",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.campagne_email": {
+      "name": "campagne_email",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auteur_id": {
+          "name": "auteur_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "objet": {
+          "name": "objet",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "message": {
+          "name": "message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cible": {
+          "name": "cible",
+          "type": "cible_campagne",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "concours_id": {
+          "name": "concours_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parcours_id": {
+          "name": "parcours_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "niveau": {
+          "name": "niveau",
+          "type": "niveau",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nb_destinataires": {
+          "name": "nb_destinataires",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "nb_envoyes": {
+          "name": "nb_envoyes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "nb_echecs": {
+          "name": "nb_echecs",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_campagne",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'EN_COURS'"
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "campagne_email_universite_id_universite_id_fk": {
+          "name": "campagne_email_universite_id_universite_id_fk",
+          "tableFrom": "campagne_email",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "campagne_email_auteur_id_utilisateur_id_fk": {
+          "name": "campagne_email_auteur_id_utilisateur_id_fk",
+          "tableFrom": "campagne_email",
+          "tableTo": "utilisateur",
+          "columnsFrom": [
+            "auteur_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "campagne_email_concours_id_concours_id_fk": {
+          "name": "campagne_email_concours_id_concours_id_fk",
+          "tableFrom": "campagne_email",
+          "tableTo": "concours",
+          "columnsFrom": [
+            "concours_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "campagne_email_parcours_id_parcours_id_fk": {
+          "name": "campagne_email_parcours_id_parcours_id_fk",
+          "tableFrom": "campagne_email",
+          "tableTo": "parcours",
+          "columnsFrom": [
+            "parcours_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.candidature": {
+      "name": "candidature",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "concours_id": {
+          "name": "concours_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "candidat_id": {
+          "name": "candidat_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "numero_dossier": {
+          "name": "numero_dossier",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "serie_bac": {
+          "name": "serie_bac",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "annee_bac": {
+          "name": "annee_bac",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "note": {
+          "name": "note",
+          "type": "numeric(4, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rang": {
+          "name": "rang",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motif_rejet": {
+          "name": "motif_rejet",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_candidature",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'EN_ATTENTE_PAIEMENT'"
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "candidature_unique": {
+          "name": "candidature_unique",
+          "columns": [
+            {
+              "expression": "concours_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "candidat_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "candidature_concours_id_concours_id_fk": {
+          "name": "candidature_concours_id_concours_id_fk",
+          "tableFrom": "candidature",
+          "tableTo": "concours",
+          "columnsFrom": [
+            "concours_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "candidature_candidat_id_utilisateur_id_fk": {
+          "name": "candidature_candidat_id_utilisateur_id_fk",
+          "tableFrom": "candidature",
+          "tableTo": "utilisateur",
+          "columnsFrom": [
+            "candidat_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "candidature_numero_dossier_unique": {
+          "name": "candidature_numero_dossier_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "numero_dossier"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.concours": {
+      "name": "concours",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parcours_id": {
+          "name": "parcours_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "titre": {
+          "name": "titre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "niveau": {
+          "name": "niveau",
+          "type": "niveau",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "annee_universitaire": {
+          "name": "annee_universitaire",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nb_places": {
+          "name": "nb_places",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date_ouverture": {
+          "name": "date_ouverture",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date_cloture": {
+          "name": "date_cloture",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date_epreuve": {
+          "name": "date_epreuve",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "frais_concours": {
+          "name": "frais_concours",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "frais_inscription": {
+          "name": "frais_inscription",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_concours",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'BROUILLON'"
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "concours_univ_statut": {
+          "name": "concours_univ_statut",
+          "columns": [
+            {
+              "expression": "universite_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "statut",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "concours_universite_id_universite_id_fk": {
+          "name": "concours_universite_id_universite_id_fk",
+          "tableFrom": "concours",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "concours_parcours_id_parcours_id_fk": {
+          "name": "concours_parcours_id_parcours_id_fk",
+          "tableFrom": "concours",
+          "tableTo": "parcours",
+          "columnsFrom": [
+            "parcours_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.document": {
+      "name": "document",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "titulaire_id": {
+          "name": "titulaire_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "type_document",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "numero": {
+          "name": "numero",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code_verification": {
+          "name": "code_verification",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "paiement_id": {
+          "name": "paiement_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "inscription_id": {
+          "name": "inscription_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "document_universite_id_universite_id_fk": {
+          "name": "document_universite_id_universite_id_fk",
+          "tableFrom": "document",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "document_titulaire_id_utilisateur_id_fk": {
+          "name": "document_titulaire_id_utilisateur_id_fk",
+          "tableFrom": "document",
+          "tableTo": "utilisateur",
+          "columnsFrom": [
+            "titulaire_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "document_paiement_id_paiement_id_fk": {
+          "name": "document_paiement_id_paiement_id_fk",
+          "tableFrom": "document",
+          "tableTo": "paiement",
+          "columnsFrom": [
+            "paiement_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "document_inscription_id_inscription_id_fk": {
+          "name": "document_inscription_id_inscription_id_fk",
+          "tableFrom": "document",
+          "tableTo": "inscription",
+          "columnsFrom": [
+            "inscription_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "document_code_verification_unique": {
+          "name": "document_code_verification_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "code_verification"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.faq": {
+      "name": "faq",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "question": {
+          "name": "question",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reponse": {
+          "name": "reponse",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordre": {
+          "name": "ordre",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "publiee": {
+          "name": "publiee",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "faq_universite_id_universite_id_fk": {
+          "name": "faq_universite_id_universite_id_fk",
+          "tableFrom": "faq",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.inscription": {
+      "name": "inscription",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "candidature_id": {
+          "name": "candidature_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "etudiant_id": {
+          "name": "etudiant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parcours_id": {
+          "name": "parcours_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "niveau": {
+          "name": "niveau",
+          "type": "niveau",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "annee_universitaire": {
+          "name": "annee_universitaire",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "matricule": {
+          "name": "matricule",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "adresse": {
+          "name": "adresse",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contact_urgence": {
+          "name": "contact_urgence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_inscription",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'EN_ATTENTE_PAIEMENT'"
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "validee_le": {
+          "name": "validee_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "inscription_matricule": {
+          "name": "inscription_matricule",
+          "columns": [
+            {
+              "expression": "universite_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "matricule",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "inscription_universite_id_universite_id_fk": {
+          "name": "inscription_universite_id_universite_id_fk",
+          "tableFrom": "inscription",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "inscription_candidature_id_candidature_id_fk": {
+          "name": "inscription_candidature_id_candidature_id_fk",
+          "tableFrom": "inscription",
+          "tableTo": "candidature",
+          "columnsFrom": [
+            "candidature_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "inscription_etudiant_id_utilisateur_id_fk": {
+          "name": "inscription_etudiant_id_utilisateur_id_fk",
+          "tableFrom": "inscription",
+          "tableTo": "utilisateur",
+          "columnsFrom": [
+            "etudiant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "inscription_parcours_id_parcours_id_fk": {
+          "name": "inscription_parcours_id_parcours_id_fk",
+          "tableFrom": "inscription",
+          "tableTo": "parcours",
+          "columnsFrom": [
+            "parcours_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "inscription_candidature_id_unique": {
+          "name": "inscription_candidature_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "candidature_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.journal_export": {
+      "name": "journal_export",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "utilisateur_id": {
+          "name": "utilisateur_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "liste": {
+          "name": "liste",
+          "type": "type_liste",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "format": {
+          "name": "format",
+          "type": "format_export",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "filtres": {
+          "name": "filtres",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nb_lignes": {
+          "name": "nb_lignes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "journal_export_universite_id_universite_id_fk": {
+          "name": "journal_export_universite_id_universite_id_fk",
+          "tableFrom": "journal_export",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "journal_export_utilisateur_id_utilisateur_id_fk": {
+          "name": "journal_export_utilisateur_id_utilisateur_id_fk",
+          "tableFrom": "journal_export",
+          "tableTo": "utilisateur",
+          "columnsFrom": [
+            "utilisateur_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.mention": {
+      "name": "mention",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nom": {
+          "name": "nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "mention_univ_code": {
+          "name": "mention_univ_code",
+          "columns": [
+            {
+              "expression": "universite_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "mention_universite_id_universite_id_fk": {
+          "name": "mention_universite_id_universite_id_fk",
+          "tableFrom": "mention",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.paiement": {
+      "name": "paiement",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "utilisateur_id": {
+          "name": "utilisateur_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "objet": {
+          "name": "objet",
+          "type": "objet_paiement",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "candidature_id": {
+          "name": "candidature_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "inscription_id": {
+          "name": "inscription_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "montant": {
+          "name": "montant",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_paiement",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'EN_ATTENTE'"
+        },
+        "jeton_hash": {
+          "name": "jeton_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "notification_token_hash": {
+          "name": "notification_token_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "url_paiement": {
+          "name": "url_paiement",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "visite_le": {
+          "name": "visite_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reference_externe": {
+          "name": "reference_externe",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "methode": {
+          "name": "methode",
+          "type": "methode_paiement",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "montant_recu": {
+          "name": "montant_recu",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "erreur": {
+          "name": "erreur",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "confirme_le": {
+          "name": "confirme_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "paiement_univ_statut": {
+          "name": "paiement_univ_statut",
+          "columns": [
+            {
+              "expression": "universite_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "statut",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "paiement_un_en_attente_candidature": {
+          "name": "paiement_un_en_attente_candidature",
+          "columns": [
+            {
+              "expression": "candidature_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "statut = 'EN_ATTENTE'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "paiement_un_en_attente_inscription": {
+          "name": "paiement_un_en_attente_inscription",
+          "columns": [
+            {
+              "expression": "inscription_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "statut = 'EN_ATTENTE'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "paiement_universite_id_universite_id_fk": {
+          "name": "paiement_universite_id_universite_id_fk",
+          "tableFrom": "paiement",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "paiement_utilisateur_id_utilisateur_id_fk": {
+          "name": "paiement_utilisateur_id_utilisateur_id_fk",
+          "tableFrom": "paiement",
+          "tableTo": "utilisateur",
+          "columnsFrom": [
+            "utilisateur_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "paiement_candidature_id_candidature_id_fk": {
+          "name": "paiement_candidature_id_candidature_id_fk",
+          "tableFrom": "paiement",
+          "tableTo": "candidature",
+          "columnsFrom": [
+            "candidature_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "paiement_inscription_id_inscription_id_fk": {
+          "name": "paiement_inscription_id_inscription_id_fk",
+          "tableFrom": "paiement",
+          "tableTo": "inscription",
+          "columnsFrom": [
+            "inscription_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "paiement_reference_externe_unique": {
+          "name": "paiement_reference_externe_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "reference_externe"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.parcours": {
+      "name": "parcours",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "mention_id": {
+          "name": "mention_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nom": {
+          "name": "nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "parcours_mention_code": {
+          "name": "parcours_mention_code",
+          "columns": [
+            {
+              "expression": "mention_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "parcours_mention_id_mention_id_fk": {
+          "name": "parcours_mention_id_mention_id_fk",
+          "tableFrom": "parcours",
+          "tableTo": "mention",
+          "columnsFrom": [
+            "mention_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.publication": {
+      "name": "publication",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auteur_id": {
+          "name": "auteur_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "titre": {
+          "name": "titre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contenu": {
+          "name": "contenu",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "image_url": {
+          "name": "image_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "type": {
+          "name": "type",
+          "type": "type_publication",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ACTUALITE'"
+        },
+        "audience": {
+          "name": "audience",
+          "type": "audience",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PUBLIC'"
+        },
+        "concours_id": {
+          "name": "concours_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parcours_id": {
+          "name": "parcours_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "niveau": {
+          "name": "niveau",
+          "type": "niveau",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "epinglee": {
+          "name": "epinglee",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_publication",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'BROUILLON'"
+        },
+        "publiee_le": {
+          "name": "publiee_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "publication_univ": {
+          "name": "publication_univ",
+          "columns": [
+            {
+              "expression": "universite_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "statut",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "audience",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "publication_universite_id_universite_id_fk": {
+          "name": "publication_universite_id_universite_id_fk",
+          "tableFrom": "publication",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "publication_auteur_id_utilisateur_id_fk": {
+          "name": "publication_auteur_id_utilisateur_id_fk",
+          "tableFrom": "publication",
+          "tableTo": "utilisateur",
+          "columnsFrom": [
+            "auteur_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "publication_concours_id_concours_id_fk": {
+          "name": "publication_concours_id_concours_id_fk",
+          "tableFrom": "publication",
+          "tableTo": "concours",
+          "columnsFrom": [
+            "concours_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "publication_parcours_id_parcours_id_fk": {
+          "name": "publication_parcours_id_parcours_id_fk",
+          "tableFrom": "publication",
+          "tableTo": "parcours",
+          "columnsFrom": [
+            "parcours_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.question_visiteur": {
+      "name": "question_visiteur",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nom": {
+          "name": "nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sujet": {
+          "name": "sujet",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "message": {
+          "name": "message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reponse": {
+          "name": "reponse",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_question",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'NOUVELLE'"
+        },
+        "repondant_id": {
+          "name": "repondant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "repondu_le": {
+          "name": "repondu_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "question_visiteur_universite_id_universite_id_fk": {
+          "name": "question_visiteur_universite_id_universite_id_fk",
+          "tableFrom": "question_visiteur",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "question_visiteur_repondant_id_utilisateur_id_fk": {
+          "name": "question_visiteur_repondant_id_utilisateur_id_fk",
+          "tableFrom": "question_visiteur",
+          "tableTo": "utilisateur",
+          "columnsFrom": [
+            "repondant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.universite": {
+      "name": "universite",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nom": {
+          "name": "nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sigle": {
+          "name": "sigle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "type_universite",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PRIVEE'"
+        },
+        "presentation": {
+          "name": "presentation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "email_contact": {
+          "name": "email_contact",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "telephone_contact": {
+          "name": "telephone_contact",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "logo_url": {
+          "name": "logo_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_universite",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ACTIVE'"
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "universite_slug_unique": {
+          "name": "universite_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.utilisateur": {
+      "name": "utilisateur",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "universite_id": {
+          "name": "universite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nom": {
+          "name": "nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prenom": {
+          "name": "prenom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "telephone": {
+          "name": "telephone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_naissance": {
+          "name": "date_naissance",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mot_de_passe_hash": {
+          "name": "mot_de_passe_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role": {
+          "name": "role",
+          "type": "role",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actif": {
+          "name": "actif",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "utilisateur_univ_role": {
+          "name": "utilisateur_univ_role",
+          "columns": [
+            {
+              "expression": "universite_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "role",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "utilisateur_universite_id_universite_id_fk": {
+          "name": "utilisateur_universite_id_universite_id_fk",
+          "tableFrom": "utilisateur",
+          "tableTo": "universite",
+          "columnsFrom": [
+            "universite_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "utilisateur_email_unique": {
+          "name": "utilisateur_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.audience": {
+      "name": "audience",
+      "schema": "public",
+      "values": [
+        "PUBLIC",
+        "ETUDIANTS",
+        "CANDIDATS"
+      ]
+    },
+    "public.cible_campagne": {
+      "name": "cible_campagne",
+      "schema": "public",
+      "values": [
+        "ETUDIANTS",
+        "CANDIDATS_CONCOURS",
+        "ADMIS_CONCOURS"
+      ]
+    },
+    "public.format_export": {
+      "name": "format_export",
+      "schema": "public",
+      "values": [
+        "XLSX",
+        "CSV"
+      ]
+    },
+    "public.methode_paiement": {
+      "name": "methode_paiement",
+      "schema": "public",
+      "values": [
+        "MVOLA",
+        "ORANGE_MONEY",
+        "AIRTEL_MONEY",
+        "CARTE"
+      ]
+    },
+    "public.niveau": {
+      "name": "niveau",
+      "schema": "public",
+      "values": [
+        "L1",
+        "L2",
+        "L3",
+        "M1",
+        "M2"
+      ]
+    },
+    "public.objet_paiement": {
+      "name": "objet_paiement",
+      "schema": "public",
+      "values": [
+        "FRAIS_CONCOURS",
+        "FRAIS_INSCRIPTION"
+      ]
+    },
+    "public.role": {
+      "name": "role",
+      "schema": "public",
+      "values": [
+        "SUPER_ADMIN",
+        "ADMIN_UNIV",
+        "SCOLARITE",
+        "COMMUNICATION",
+        "CANDIDAT",
+        "ETUDIANT"
+      ]
+    },
+    "public.statut_campagne": {
+      "name": "statut_campagne",
+      "schema": "public",
+      "values": [
+        "EN_COURS",
+        "TERMINEE",
+        "TERMINEE_AVEC_ERREURS"
+      ]
+    },
+    "public.statut_candidature": {
+      "name": "statut_candidature",
+      "schema": "public",
+      "values": [
+        "EN_ATTENTE_PAIEMENT",
+        "PAYEE",
+        "VALIDEE",
+        "REJETEE",
+        "ADMIS",
+        "LISTE_ATTENTE",
+        "NON_ADMIS"
+      ]
+    },
+    "public.statut_concours": {
+      "name": "statut_concours",
+      "schema": "public",
+      "values": [
+        "BROUILLON",
+        "OUVERT",
+        "CLOS",
+        "RESULTATS_PUBLIES"
+      ]
+    },
+    "public.statut_inscription": {
+      "name": "statut_inscription",
+      "schema": "public",
+      "values": [
+        "EN_ATTENTE_PAIEMENT",
+        "VALIDEE",
+        "ANNULEE"
+      ]
+    },
+    "public.statut_paiement": {
+      "name": "statut_paiement",
+      "schema": "public",
+      "values": [
+        "EN_ATTENTE",
+        "REUSSI",
+        "ECHOUE",
+        "ANOMALIE",
+        "REMBOURSE"
+      ]
+    },
+    "public.statut_publication": {
+      "name": "statut_publication",
+      "schema": "public",
+      "values": [
+        "BROUILLON",
+        "PUBLIEE"
+      ]
+    },
+    "public.statut_question": {
+      "name": "statut_question",
+      "schema": "public",
+      "values": [
+        "NOUVELLE",
+        "REPONDUE",
+        "ARCHIVEE"
+      ]
+    },
+    "public.statut_universite": {
+      "name": "statut_universite",
+      "schema": "public",
+      "values": [
+        "ACTIVE",
+        "SUSPENDUE"
+      ]
+    },
+    "public.type_document": {
+      "name": "type_document",
+      "schema": "public",
+      "values": [
+        "RECU",
+        "CERTIFICAT_SCOLARITE"
+      ]
+    },
+    "public.type_liste": {
+      "name": "type_liste",
+      "schema": "public",
+      "values": [
+        "CANDIDATS",
+        "ETUDIANTS"
+      ]
+    },
+    "public.type_publication": {
+      "name": "type_publication",
+      "schema": "public",
+      "values": [
+        "ACTUALITE",
+        "EVENEMENT",
+        "ANNONCE",
+        "RESULTAT_CONCOURS"
+      ]
+    },
+    "public.type_universite": {
+      "name": "type_universite",
+      "schema": "public",
+      "values": [
+        "PUBLIQUE",
+        "PRIVEE"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

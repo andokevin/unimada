@@ -1,0 +1,14 @@
+{
+  "name": "unimada",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Plateforme SaaS multitenant des universités malgaches : concours, inscriptions, paiement Papi, vitrine",
+  "scripts": {
+    "dev": "pnpm --parallel --filter ./server --filter ./client dev",
+    "build": "pnpm --filter ./server build && pnpm --filter ./client build",
+    "db:migrate": "pnpm --filter ./server db:migrate",
+    "db:seed": "pnpm --filter ./server db:seed",
+    "faux-papi": "pnpm --filter ./server faux-papi"
+  },
+  "packageManager": "pnpm@9.15.0"
+}
