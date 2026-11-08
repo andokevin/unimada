@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#faf8ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-container": "#92f5a4", "secondary": "#006d30", "on-secondary-fixed-variant": "#005323", "primary-container": "#1e3a8a", "outline-variant": "#c5c5d3", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-error": "#ffffff", "tertiary-container": "#6c2e00", "on-primary-fixed-variant": "#264191", "on-secondary-container": "#007233", "on-surface-variant": "#444651", "on-surface": "#131b2e", "on-secondary-fixed": "#00210a", "inverse-surface": "#283044", "primary-fixed-dim": "#b6c4ff", "surface-bright": "#faf8ff", "on-tertiary-fixed-variant": "#763300", "on-error-container": "#93000a", "inverse-on-surface": "#eef0ff", "surface-variant": "#dae2fd", "surface-dim": "#d2d9f4", "surface-container-high": "#e2e7ff", "on-tertiary-fixed": "#331200", "on-tertiary-container": "#ff8e49", "surface-container": "#eaedff", "secondary-fixed": "#95f8a7", "on-primary-container": "#90a8ff", "on-tertiary": "#ffffff", "surface-container-low": "#f2f3ff", "on-primary": "#ffffff", "on-secondary": "#ffffff", "primary": "#00236f", "outline": "#757682", "surface-container-highest": "#dae2fd", "surface": "#faf8ff", "tertiary": "#4a1d00", "secondary-fixed-dim": "#79db8d", "primary-fixed": "#dce1ff", "inverse-primary": "#b6c4ff", "on-background": "#131b2e", "surface-tint": "#4059aa", "error": "#ba1a1a", "tertiary-fixed-dim": "#ffb68e", "background": "#faf8ff", "on-primary-fixed": "#00164e", "tertiary-fixed": "#ffdbca" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "margin": "1rem", "space-xl": "2rem", "space-lg": "1.5rem", "space-md": "1rem" }, fontFamily: { "headline-md": ["Inter"], "display": ["Inter"], "label-sm": ["Inter"], "body-sm": ["Inter"], "label-lg": ["Inter"], "body-lg": ["Inter"], "body-md": ["Inter"], "headline-sm": ["Inter"], "headline-lg": ["Inter"], "label-md": ["Inter"] }, fontSize: { "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "display": ["30px", { "lineHeight": "36px", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md flex flex-col min-h-screen antialiased"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0 flex-1"><img alt="UniMada Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBRscCcvHBhT5tYwfhAkkP-3OOaYqYnrhn48dFTsIPOKuuf1PSCm69XEgdSezhggOCtk70dj6i5YomcsYiUb-MpiQZJJp83-Ta-zy7pSICM1qxQxIRC1Cu0YHVq7p0tl_dDfmznESvJ7Ks5Y1XdmuIY-QvsY8mfygBStjYA9RaojacLshJytTY6r3Jk7BbiBB60XV_aY4ZoL0N2mg9GC6dlKka6UQgScdSgoCxrO58"/><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider truncate">UniMada</span><div class="flex items-center gap-space-xs"><span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Aide Et Documents</span><span class="material-symbols-outlined text-outline text-[16px]">expand_more</span></div></div></div><div class="flex items-center gap-space-sm flex-shrink-0"><div class="inline-flex items-center gap-space-xs px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm font-semibold hidden xs:inline">3G Éco</span></div><button aria-label="Profil étudiant" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Action Bar (Mobile Sticky-Aware Utility) -->
+<section class="px-margin pt-space-sm pb-space-md flex flex-col gap-space-sm bg-surface-container-low">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Document officiel sécurisé &amp; vérifiable</span>
+</div>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full font-semibold">
+        Conforme MESupReS
+      </span>
+</div>
+<!-- Main Command Buttons -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-space-xs">
+<button class="h-11 px-space-md bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-space-sm active:scale-[0.98] transition-transform shadow-sm" id="btnPrintDoc" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Imprimer le document</span>
+</button>
+<button class="h-11 px-space-md bg-surface-container-lowest text-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-space-sm active:scale-[0.98] transition-transform shadow-sm" id="btnDownloadPdf" type="button">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+<span>Télécharger PDF (42 Ko)</span>
+</button>
+</div>
+<!-- Quick Micro-feedback Alert -->
+<div class="hidden items-center justify-between bg-surface-container-high px-space-sm py-1.5 rounded text-on-surface font-label-sm text-label-sm" id="downloadFeedback">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+        Génération du PDF officiel achevée (mode basse consommation)
+      </span>
+<button class="p-1" onclick="document.getElementById('downloadFeedback').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+</section>
+<!-- Visual A4 Printable Sheet Container (Shadow & Structured Background) -->
+<div class="px-margin py-space-md flex flex-col items-center">
+<!-- Paper Replica Frame (Format A4 Proportionné) -->
+<article class="w-full max-w-[768px] bg-surface-container-lowest rounded-xl shadow-md p-5 sm:p-8 flex flex-col text-on-surface relative overflow-hidden" id="officialDocument">
+<!-- Subtle Decorative Top Ribbon (Repoblikan'i Madagasikara Colors) -->
+<div class="w-full flex h-1.5 mb-space-md rounded-full overflow-hidden">
+<div class="w-1/3 bg-error"></div>
+<div class="w-1/3 bg-surface-variant"></div>
+<div class="w-1/3 bg-secondary"></div>
+</div>
+<!-- Institutional National Header -->
+<header class="flex flex-col items-center text-center pb-space-md">
+<p class="font-label-md text-label-md tracking-wider text-on-surface uppercase font-bold">
+          REPOBLIKAN'I MADAGASIKARA
+        </p>
+<p class="font-label-sm text-label-sm italic text-on-surface-variant mb-2">
+          Fitiavana — Tanindrazana — Fandrosoana
+        </p>
+<div class="w-16 h-0.5 bg-outline-variant my-1"></div>
+<p class="font-label-md text-label-md uppercase tracking-tight text-primary font-bold mt-1 max-w-md">
+          MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR ET DE LA RECHERCHE SCIENTIFIQUE
+        </p>
+<p class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface font-semibold mt-0.5">
+          UNIVERSITÉ DE FIANARANTSOA
+        </p>
+<p class="font-label-md text-label-md uppercase font-bold text-on-surface mt-0.5">
+          ÉCOLE NATIONALE D'INFORMATIQUE (ENI)
+        </p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">
+          Service de la Scolarité et des Examens
+        </p>
+</header>
+<!-- Reference & Archive Pill -->
+<div class="flex items-center justify-between bg-surface-container-low px-space-sm py-1.5 rounded-lg mb-space-lg text-on-surface">
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]">tag</span>
+<span>Réf. administrative :</span>
+</div>
+<span class="font-label-md text-label-md font-bold tracking-wide text-primary">
+          N° 2026/UF/ENI/SC/0482
+        </span>
+</div>
+<!-- Official Title Banner -->
+<div class="flex flex-col items-center text-center my-space-xs py-space-sm bg-surface-container-high rounded-xl">
+<h1 class="font-headline-md text-headline-md sm:font-headline-lg sm:text-headline-lg font-bold text-primary tracking-tight">
+          CERTIFICAT DE SCOLARITÉ
+        </h1>
+<p class="font-label-md text-label-md uppercase tracking-widest text-secondary font-semibold mt-0.5">
+          Année Universitaire 2025 - 2026
+        </p>
+</div>
+<!-- Institutional Attestation Text -->
+<div class="pt-space-md pb-space-sm">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+          Le Directeur de l'École Nationale d'Informatique de Fianarantsoa soussigné, certifie que :
+        </p>
+</div>
+<!-- Student Credentials Table / Structured Dossier -->
+<div class="flex flex-col gap-2 bg-surface-container-low p-space-md rounded-xl my-space-xs text-on-surface">
+<!-- Nom & Prénoms -->
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between py-1 bg-surface-container-lowest px-2.5 rounded">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold">Nom et Prénoms</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary sm:text-right">RAKOTOARISOA Jean Luc</span>
+</div>
+<!-- Date & Lieu de naissance -->
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between py-1 bg-surface-container-lowest px-2.5 rounded">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold">Né(e) le</span>
+<span class="font-body-md text-body-md font-medium text-on-surface sm:text-right">14 Mai 2004 à Fianarantsoa</span>
+</div>
+<!-- Numéro Matricule -->
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between py-1 bg-surface-container-lowest px-2.5 rounded">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold">Numéro Matricule</span>
+<span class="font-label-lg text-label-lg font-bold text-primary sm:text-right tracking-wider">ETU-2026-ENI-0482</span>
+</div>
+<!-- Numéro CIN -->
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between py-1 bg-surface-container-lowest px-2.5 rounded">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold">Numéro CIN</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface sm:text-right">201 011 054 892 délivré le 12/06/2022 à Fianarantsoa</span>
+</div>
+<!-- Statut d'inscription -->
+<div class="flex items-center gap-space-xs pt-1.5 text-secondary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+<span>Est régulièrement inscrit(e) pour l'année universitaire 2025-2026</span>
+</div>
+<!-- Academic Details (Domaine, Mention, Niveau, Régime) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-body-sm text-body-sm">
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase">Domaine</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">Sciences et Technologies</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase">Mention</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">Informatique</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase">Niveau &amp; Parcours</span>
+<span class="font-label-md text-label-md font-bold text-primary">Licence 1 (L1) — Informatique Générale</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase">Régime d'études</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Formation Initiale Présentielle</span>
+</div>
+</div>
+</div>
+<!-- Legal Declaration -->
+<div class="py-space-md flex flex-col gap-1 text-on-surface">
+<p class="font-body-md text-body-md italic leading-relaxed">
+          « En foi de quoi, le présent certificat lui est délivré pour servir et valoir ce que de droit. »
+        </p>
+<p class="font-label-md text-label-md font-medium text-right pt-2 text-on-surface-variant">
+          Fait à Fianarantsoa, le 15 Octobre 2025.
+        </p>
+</div>
+<!-- Signatures, Circular Stamp & Verification Block -->
+<footer class="mt-space-md pt-space-sm grid grid-cols-1 sm:grid-cols-2 gap-space-lg items-end">
+<!-- Left: Official Stamp Simulation & Signature Block -->
+<div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+<span class="font-label-sm text-label-sm uppercase font-bold text-on-surface tracking-wider">
+            Pour le Directeur et par délégation,
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+            Le Chef de Service de la Scolarité
+          </span>
+<!-- Authentic Circular Cachet Graphic (Pure Inline SVG) -->
+<div class="relative w-28 h-28 my-2 flex items-center justify-center">
+<svg class="w-full h-full text-primary" fill="none" viewbox="0 0 120 120">
+<!-- Outer Ring -->
+<circle cx="60" cy="60" opacity="0.85" r="56" stroke="currentColor" stroke-dasharray="4 2" stroke-width="2"></circle>
+<circle cx="60" cy="60" opacity="0.85" r="49" stroke="currentColor" stroke-width="1.5"></circle>
+<!-- Circular Path for Text -->
+<path d="M 60,60 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="transparent" id="circleTextPath"></path>
+<text fill="currentColor" font-size="7" font-weight="bold" letter-spacing="1">
+<textpath href="#circleTextPath" startoffset="5%">
+                  * ÉCOLE NATIONALE D'INFORMATIQUE * FIANARANTSOA
+                </textpath>
+</text>
+<!-- Center Emblem & Stars -->
+<circle cx="60" cy="60" opacity="0.6" r="26" stroke="currentColor" stroke-width="1"></circle>
+<text fill="currentColor" font-size="7" font-weight="bold" text-anchor="middle" x="60" y="55">SERVICE</text>
+<text fill="currentColor" font-size="7" font-weight="bold" text-anchor="middle" x="60" y="65">SCOLARITÉ</text>
+<text fill="currentColor" font-size="6" text-anchor="middle" x="60" y="74">★ UF ★</text>
+</svg>
+<!-- Handwritten Institutional Signature Signature SVG Overlay -->
+<svg class="absolute w-24 h-12 text-primary -rotate-6 pointer-events-none" fill="none" viewbox="0 0 100 40">
+<path d="M10 28 C 25 15, 30 35, 45 12 C 55 -2, 60 38, 75 18 C 85 8, 92 24, 98 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="font-label-md text-label-md font-bold text-on-surface">
+            Dr. ANDRIAMANALINA Hery
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+            Réf. signature : SIGN-ENI-2025-A
+          </span>
+</div>
+<!-- Right: Cryptographic QR Code & Verification Tag -->
+<div class="flex flex-col items-center sm:items-end text-center sm:text-right bg-surface-container-low p-space-sm rounded-xl">
+<div class="flex items-center gap-space-sm w-full justify-center sm:justify-end mb-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-on-surface uppercase">Sceau Numérique</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">2D-Doc Sécurisé</span>
+</div>
+<!-- Scalable Crisp Vector QR Representation -->
+<div class="w-16 h-16 bg-surface-container-lowest p-1 rounded-lg flex items-center justify-center shadow-sm">
+<svg class="w-full h-full text-on-surface" shape-rendering="crispEdges" viewbox="0 0 29 29">
+<!-- Outer Corners -->
+<rect fill="currentColor" height="7" width="7" x="0" y="0"></rect>
+<rect fill="#ffffff" height="5" width="5" x="1" y="1"></rect>
+<rect fill="currentColor" height="3" width="3" x="2" y="2"></rect>
+<rect fill="currentColor" height="7" width="7" x="22" y="0"></rect>
+<rect fill="#ffffff" height="5" width="5" x="23" y="1"></rect>
+<rect fill="currentColor" height="3" width="3" x="24" y="2"></rect>
+<rect fill="currentColor" height="7" width="7" x="0" y="22"></rect>
+<rect fill="#ffffff" height="5" width="5" x="1" y="23"></rect>
+<rect fill="currentColor" height="3" width="3" x="2" y="24"></rect>
+<!-- Mock Internal Matrix Data -->
+<rect fill="currentColor" height="2" width="2" x="9" y="1"></rect>
+<rect fill="currentColor" height="1" width="3" x="13" y="2"></rect>
+<rect fill="currentColor" height="3" width="2" x="18" y="1"></rect>
+<rect fill="currentColor" height="2" width="4" x="9" y="5"></rect>
+<rect fill="currentColor" height="2" width="3" x="2" y="9"></rect>
+<rect fill="currentColor" height="4" width="2" x="7" y="10"></rect>
+<rect fill="currentColor" height="3" width="3" x="11" y="11"></rect>
+<rect fill="currentColor" height="2" width="4" x="16" y="9"></rect>
+<rect fill="currentColor" height="2" width="3" x="22" y="10"></rect>
+<rect fill="currentColor" height="3" width="3" x="10" y="16"></rect>
+<rect fill="currentColor" height="4" width="2" x="15" y="15"></rect>
+<rect fill="currentColor" height="2" width="4" x="19" y="17"></rect>
+<rect fill="currentColor" height="3" width="2" x="25" y="15"></rect>
+<rect fill="currentColor" height="2" width="3" x="9" y="23"></rect>
+<rect fill="currentColor" height="3" width="2" x="14" y="22"></rect>
+<rect fill="currentColor" height="3" width="3" x="18" y="24"></rect>
+<rect fill="currentColor" height="2" width="4" x="23" y="23"></rect>
+</svg>
+</div>
+</div>
+<!-- Mandatory Exact Verification Notice -->
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm font-bold text-primary">
+              Vérifiez ce document sur unimada.mg/verifier
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">
+              ID : ID-VERIF-ENI-78942-2026
+            </span>
+</div>
+</div>
+</footer>
+<!-- Watermark Security Footer Bar -->
+<div class="mt-space-lg pt-space-sm flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm opacity-80">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+          Intégrité garantie par signature asymétrique UniMada
+        </span>
+<span>Page 1 / 1</span>
+</div>
+</article>
+</div>
+<!-- Helpful Academic Notice Box -->
+<aside class="px-margin pb-space-lg">
+<div class="bg-surface-container-high p-space-md rounded-xl flex items-start gap-space-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-[22px] flex-shrink-0 mt-0.5">info</span>
+<div class="flex flex-col gap-1 min-w-0">
+<h2 class="font-label-lg text-label-lg font-bold text-primary">Validité administrative de l'attestation</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Ce certificat numérique est immédiatement recevable auprès des caisses de sécurité sociale (CNaPS), des agences consulaires et pour les demandes de bourses nationales de l'enseignement supérieur malgache.
+        </p>
+</div>
+</div>
+</aside>
+</div>
+<script>
+  (function() {
+    const btnDownload = document.getElementById('btnDownloadPdf');
+    const feedbackBox = document.getElementById('downloadFeedback');
+
+    if (btnDownload && feedbackBox) {
+      btnDownload.addEventListener('click', function() {
+        feedbackBox.classList.remove('hidden');
+        feedbackBox.classList.add('flex');
+        
+        // Micro-vibration tactile support if device supports
+        if (navigator.vibrate) {
+          navigator.vibrate(25);
+        }
+
+        // Auto-dismiss notification after 4 seconds
+        setTimeout(() => {
+          feedbackBox.classList.add('hidden');
+          feedbackBox.classList.remove('flex');
+        }, 4000);
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center flex-1 h-11 py-1 text-on-surface-variant hover:text-on-surface transition-colors min-w-[44px]" data-path="accueil" href="#"><span class="material-symbols-outlined text-[22px]">account_balance</span><span class="font-label-sm text-label-sm mt-0.5">Accueil</span></a><a class="flex flex-col items-center justify-center flex-1 h-11 py-1 text-on-surface-variant hover:text-on-surface transition-colors min-w-[44px]" data-path="candidature" href="#"><span class="material-symbols-outlined text-[22px]">edit_document</span><span class="font-label-sm text-label-sm mt-0.5">Candidature</span></a><a class="flex flex-col items-center justify-center flex-1 h-11 py-1 text-on-surface-variant hover:text-on-surface transition-colors min-w-[44px]" data-path="mon-espace" href="#"><span class="material-symbols-outlined text-[22px]">school</span><span class="font-label-sm text-label-sm mt-0.5">Mon espace</span></a><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-11 py-1 transition-colors min-w-[44px] text-primary font-semibold" data-path="aide-et-documents" href="#"><span class="material-symbols-outlined text-[22px]">folder_open</span><span class="font-label-sm text-label-sm mt-0.5">Aide &amp; Docs</span></a></div></nav></body></html>

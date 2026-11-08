@@ -11,7 +11,7 @@ services:
       POSTGRES_PASSWORD: pgadmin        # dev uniquement
       POSTGRES_DB: postgres
     ports:
-      - "5433:5432"                     # machine:conteneur — 5432 est déjà pris par l'hôtel
+      - "5434:5432"                     # machine:conteneur — 5432 est déjà pris par l'hôtel
     volumes:
       - pg_data:/var/lib/postgresql/data
       - ./docker/postgres:/docker-entrypoint-initdb.d   # exécuté au 1er démarrage seulement
