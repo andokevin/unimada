@@ -1,0 +1,25 @@
+# PostgreSQL propre à UniMada (indépendant du projet hôtel, qui utilise déjà le port 5432).
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      # Compte d'ADMINISTRATION du conteneur (superutilisateur) : sert seulement à l'initialisation.
+      # L'application, elle, se connecte avec le rôle « unimada » NON superutilisateur créé par init.sql,
+      # sinon la Row-Level Security (multitenant) serait ignorée.
+      POSTGRES_USER: pgadmin
+      POSTGRES_PASSWORD: pgadmin        # dev uniquement
+      POSTGRES_DB: postgres
+    ports:
+      - "5433:5432"                     # machine:conteneur — 5432 est déjà pris par l'hôtel
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./docker/postgres:/docker-entrypoint-initdb.d   # exécuté au 1er démarrage seulement
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pgadmin"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pg_data:
