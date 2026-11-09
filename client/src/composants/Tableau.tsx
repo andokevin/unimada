@@ -27,12 +27,14 @@ export function Tableau<T>({ colonnes, lignes, cleLigne, vide = "Aucun élément
   if (lignes.length === 0) return <EtatVide titre={vide} />;
   return (
     <>
-      <div className="hidden md:block overflow-x-auto">
-        <table className="w-full text-body-md">
+      {/* Ordinateur : tableau dense, en-tête collant (la zone défile, les titres restent visibles) */}
+      <div className="hidden md:block overflow-auto max-h-[calc(100vh-15rem)]">
+        <table className="w-full text-body-md border-separate border-spacing-0">
           <thead>
-            <tr className="border-b border-bordure bg-surface-low">
+            <tr>
               {colonnes.map((c) => (
-                <th key={c.cle} scope="col" className={`px-4 py-3 text-label-sm text-on-surface-variant uppercase ${ALIGN[c.alignement ?? "gauche"]}`}>
+                <th key={c.cle} scope="col"
+                  className={`sticky top-0 z-10 bg-surface-low border-b border-bordure px-4 py-2.5 text-label-sm text-on-surface-variant uppercase whitespace-nowrap ${ALIGN[c.alignement ?? "gauche"]}`}>
                   {c.titre}
                 </th>
               ))}
@@ -43,10 +45,12 @@ export function Tableau<T>({ colonnes, lignes, cleLigne, vide = "Aucun élément
               <tr
                 key={cleLigne(l)}
                 onClick={onClicLigne ? () => onClicLigne(l) : undefined}
-                className={`border-b border-bordure last:border-0 ${onClicLigne ? "cursor-pointer hover:bg-surface-low" : ""} ${classeLigne?.(l) ?? ""}`}
+                onKeyDown={onClicLigne ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClicLigne(l); } } : undefined}
+                tabIndex={onClicLigne ? 0 : undefined}
+                className={`group ${onClicLigne ? "cursor-pointer hover:bg-surface-low focus-visible:bg-surface-low" : "hover:bg-surface/60"} ${classeLigne?.(l) ?? ""}`}
               >
                 {colonnes.map((c) => (
-                  <td key={c.cle} className={`px-4 py-3 align-middle ${ALIGN[c.alignement ?? "gauche"]}`}>{c.rendu(l)}</td>
+                  <td key={c.cle} className={`px-4 py-2.5 align-middle border-b border-bordure group-last:border-0 ${ALIGN[c.alignement ?? "gauche"]}`}>{c.rendu(l)}</td>
                 ))}
               </tr>
             ))}

@@ -39,7 +39,7 @@ export const Select = forwardRef<HTMLSelectElement, PropsSelect>(function Select
             <option key={o.valeur} value={o.valeur}>{o.libelle}</option>
           ))}
         </select>
-        <Icone nom="chevronBas" taille={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+        <Icone nom="chevronBas" taille={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" />
       </div>
     </EnveloppeChamp>
   );

@@ -41,8 +41,8 @@ export default function PageListeConcours() {
           colonnes={[
             { cle: "titre", titre: "Concours", rendu: (c) => (
               <Link to={`/admin/concours/${c.id}`} className="block min-w-0">
-                <span className="font-semibold text-primary hover:underline">{c.titre}</span>
-                <span className="block text-body-sm text-slate-500">{libelleNiveau(c.niveau)} · {c.parcours} · {c.anneeUniversitaire}</span>
+                <span className="font-semibold text-secondary hover:underline">{c.titre}</span>
+                <span className="block text-body-sm text-on-surface-variant">{libelleNiveau(c.niveau)} · {c.parcours} · {c.anneeUniversitaire}</span>
               </Link>
             ) },
             { cle: "statut", titre: "Statut", rendu: (c) => <BadgeStatut statut={c.statut} /> },

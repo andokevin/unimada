@@ -24,7 +24,7 @@ export default function PageQuestions() {
       <div className="flex flex-wrap gap-1 bg-surface-container rounded-lg p-1 mb-4 w-fit" role="tablist">
         {FILTRES.map(([v, l]) => (
           <button key={v} role="tab" aria-selected={statut === v} onClick={() => setStatut(v)}
-            className={`px-4 min-h-[40px] rounded-md text-label-lg ${statut === v ? "bg-white text-primary shadow-carte" : "text-slate-600"}`}>{l}</button>
+            className={`px-4 min-h-[40px] rounded-md text-label-lg ${statut === v ? "bg-surface-lowest text-secondary shadow-carte" : "text-on-surface-variant"}`}>{l}</button>
         ))}
       </div>
       {isPending ? <Chargement /> : error ? <ErreurChargement erreur={error} reessayer={refetch} /> : data.length === 0 ? (
@@ -62,7 +62,7 @@ function CarteQuestion({ q }: { q: QuestionVisiteur }) {
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <p className="text-label-lg">{q.sujet}</p>
-            <p className="text-body-sm text-slate-500 break-all">{q.nom} · <a href={`mailto:${q.email}`} className="text-primary">{q.email}</a> · {formaterDateHeure(q.poseeLe)}</p>
+            <p className="text-body-sm text-on-surface-variant break-all">{q.nom} · <a href={`mailto:${q.email}`} className="text-secondary">{q.email}</a> · {formaterDateHeure(q.poseeLe)}</p>
           </div>
           <BadgeStatut statut={q.statut} />
         </div>

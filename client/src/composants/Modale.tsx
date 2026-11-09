@@ -24,9 +24,9 @@ export function Modale({ titre, onFermer, children, pied, large }: PropsModale) 
   }, [onFermer]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center sm:p-4" onClick={onFermer}>
+    <div className="fixed inset-0 z-50 bg-primary/50 flex items-end sm:items-center justify-center sm:p-4" onClick={onFermer}>
       <div role="dialog" aria-modal="true" aria-label={titre} onClick={(e) => e.stopPropagation()}
-        className={`w-full ${large ? "sm:max-w-3xl" : "sm:max-w-lg"} bg-white rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col`}>
+        className={`w-full ${large ? "sm:max-w-3xl" : "sm:max-w-lg"} bg-surface-lowest rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col`}>
         <header className="flex items-center justify-between gap-2 px-4 py-3 border-b border-bordure">
           <h2 className="text-headline-sm truncate">{titre}</h2>
           <button onClick={onFermer} className="w-11 h-11 -mr-2 flex items-center justify-center rounded-full hover:bg-surface-low" aria-label="Fermer">

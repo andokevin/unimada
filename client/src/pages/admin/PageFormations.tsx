@@ -40,17 +40,17 @@ export default function PageFormations() {
               <Bouton taille="sm" variante="secondaire" onClick={() => setMention(m)}>Modifier</Bouton>
               <Bouton taille="sm" icone="plus" onClick={() => setParcours({ mention: m })}>Parcours</Bouton>
             </>}>
-              {m.description && <p className="text-body-md text-slate-600 whitespace-pre-line mb-3">{m.description}</p>}
-              {m.parcours.length === 0 ? <p className="text-body-sm text-slate-500">Aucun parcours dans cette mention.</p> : (
+              {m.description && <p className="text-body-md text-on-surface-variant whitespace-pre-line mb-3">{m.description}</p>}
+              {m.parcours.length === 0 ? <p className="text-body-sm text-on-surface-variant">Aucun parcours dans cette mention.</p> : (
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {m.parcours.map((p) => (
                     <li key={p.id} className="border border-bordure rounded-lg overflow-hidden flex flex-col">
                       {p.imageUrl
                         ? <img src={p.imageUrl} alt={p.nom} loading="lazy" width={600} height={300} className="w-full aspect-[2/1] object-cover" />
-                        : <div className="w-full aspect-[4/1] bg-surface-low flex items-center justify-center text-body-sm text-slate-500">Pas de photo</div>}
+                        : <div className="w-full aspect-[4/1] bg-surface-low flex items-center justify-center text-body-sm text-on-surface-variant">Pas de photo</div>}
                       <div className="p-3 flex flex-col gap-1 flex-1">
-                        <p className="text-label-lg">{p.nom} <span className="text-slate-500 font-normal">· {p.code}</span></p>
-                        <p className="text-body-sm text-slate-600 line-clamp-2">{p.description || "Pas encore de présentation."}</p>
+                        <p className="text-label-lg">{p.nom} <span className="text-on-surface-variant font-normal">· {p.code}</span></p>
+                        <p className="text-body-sm text-on-surface-variant line-clamp-2">{p.description || "Pas encore de présentation."}</p>
                         <div className="flex gap-2 mt-auto pt-2">
                           <Bouton taille="sm" variante="secondaire" onClick={() => setParcours({ mention: m, parcours: p })}>Modifier</Bouton>
                           <Bouton taille="sm" variante="danger" onClick={() => setASupprimer(p)}>Supprimer</Bouton>

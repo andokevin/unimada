@@ -37,7 +37,7 @@ export default function PageListeEtudiants() {
         </div>
         {isPending ? <Chargement /> : error ? <div className="p-4"><ErreurChargement erreur={error} reessayer={refetch} /></div> : (
           <>
-            <p className="px-4 pt-3 text-body-sm text-slate-600">{data.length} étudiant(s){isFetching ? " · mise à jour…" : ""}</p>
+            <p className="px-4 pt-3 text-body-sm text-on-surface-variant">{data.length} étudiant(s){isFetching ? " · mise à jour…" : ""}</p>
             <Tableau
               lignes={data}
               cleLigne={(l) => l.id}

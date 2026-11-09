@@ -15,7 +15,7 @@ interface Props {
 /** Carte : fond blanc, filet 1px, rayon 16px, micro-ombre (DESIGN.md, niveau 1). */
 export function Carte({ titre, icone, actions, children, className = "", sansPadding }: Props) {
   return (
-    <section className={`bg-surface-lowest border border-bordure rounded-xl shadow-carte ${className}`}>
+    <section className={`bg-surface-lowest border border-bordure rounded-xl shadow-carte overflow-hidden ${className}`}>
       {(titre || actions) && (
         <header className="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
           {titre && (

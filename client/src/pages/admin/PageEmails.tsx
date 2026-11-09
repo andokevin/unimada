@@ -68,7 +68,7 @@ export default function PageEmails() {
           <div className="flex flex-col gap-4">
             {retour && <Alerte type={retour.type}>{retour.texte}</Alerte>}
             <section className="flex flex-col gap-3">
-              <p className="text-label-md uppercase tracking-wider text-slate-500">1. Destinataires</p>
+              <p className="text-label-md uppercase tracking-wider text-on-surface-variant">1. Destinataires</p>
               <Select label="Cible" options={CIBLES} value={cible.cible} onChange={maj("cible")} />
               {cible.cible === "ETUDIANTS" ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -79,7 +79,7 @@ export default function PageEmails() {
                 <Select label="Concours" required placeholder="Choisir un concours" options={concours.options} value={cible.concoursId} onChange={maj("concoursId")}
                   aide={concours.partiel ? "Seuls les concours ouverts sont proposés pour votre rôle." : undefined} />
               )}
-              <div className={`rounded-lg px-4 py-3 text-label-lg ${nombre ? "bg-primary-clair text-primary" : "bg-surface-low text-slate-600"}`} aria-live="polite">
+              <div className={`rounded-lg px-4 py-3 text-label-lg ${nombre ? "bg-surface-low text-secondary" : "bg-surface-low text-on-surface-variant"}`} aria-live="polite">
                 {!cibleComplete ? "Choisissez un concours pour compter les destinataires."
                   : comptage ? "Calcul du nombre de destinataires…"
                   : nombre === 0 ? "Aucun destinataire pour cette cible : envoi impossible."
@@ -87,7 +87,7 @@ export default function PageEmails() {
               </div>
             </section>
             <section className="flex flex-col gap-3">
-              <p className="text-label-md uppercase tracking-wider text-slate-500">2. Message</p>
+              <p className="text-label-md uppercase tracking-wider text-on-surface-variant">2. Message</p>
               <Champ label="Objet" required maxLength={200} value={objet} onChange={(e) => setObjet(e.target.value)} />
               <ZoneTexte label="Message" required rows={7} value={message} onChange={(e) => setMessage(e.target.value)} aide="« Bonjour <prénom>, » est ajouté automatiquement en début de message." />
             </section>
@@ -105,9 +105,9 @@ export default function PageEmails() {
               vide="Aucun email groupé envoyé"
               colonnes={[
                 { cle: "date", titre: "Date", rendu: (c) => <span className="text-body-sm tnum">{formaterDateHeure(c.envoyeeLe)}</span> },
-                { cle: "objet", titre: "Objet", rendu: (c) => <span><span className="font-semibold">{c.objet}</span><span className="block text-body-sm text-slate-500">{LIBELLE_CIBLE[c.cible]}</span></span> },
+                { cle: "objet", titre: "Objet", rendu: (c) => <span><span className="font-semibold">{c.objet}</span><span className="block text-body-sm text-on-surface-variant">{LIBELLE_CIBLE[c.cible]}</span></span> },
                 { cle: "compteurs", titre: "Envoyés / échecs", alignement: "droite", rendu: (c) => (
-                  <span className="tnum"><span className="text-succes">{c.nbEnvoyes}</span> / <span className={c.nbEchecs ? "text-danger font-semibold" : ""}>{c.nbEchecs}</span> <span className="text-slate-500">sur {c.nbDestinataires}</span></span>
+                  <span className="tnum"><span className="text-succes">{c.nbEnvoyes}</span> / <span className={c.nbEchecs ? "text-danger font-semibold" : ""}>{c.nbEchecs}</span> <span className="text-on-surface-variant">sur {c.nbDestinataires}</span></span>
                 ) },
                 { cle: "statut", titre: "Statut", rendu: (c) => <BadgeStatut statut={c.statut} /> },
               ]}

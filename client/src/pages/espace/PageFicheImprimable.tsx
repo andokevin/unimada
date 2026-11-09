@@ -23,7 +23,7 @@ export default function PageFicheImprimable() {
             <ChampOfficiel libelle="Prénoms" valeur={e.prenom} />
             <ChampOfficiel libelle="Né(e) le" valeur={`${formaterDate(e.dateNaissance)} à ${f.lieuNaissance}`} large />
           </div>
-          <div className="w-[30mm] h-[40mm] border-2 border-dashed border-slate-400 rounded flex items-center justify-center text-center text-label-sm text-slate-500 shrink-0">
+          <div className="w-[30mm] h-[40mm] border-2 border-dashed border-outline rounded flex items-center justify-center text-center text-label-sm text-on-surface-variant shrink-0">
             Photo d'identité
           </div>
         </div>
@@ -48,14 +48,14 @@ export default function PageFicheImprimable() {
           <div>
             <p className="text-label-md">Fait à ………………………, le ………………</p>
             <p className="text-label-md mt-2">Signature de l'étudiant(e) :</p>
-            <div className="h-24 border border-slate-400 rounded mt-1" />
+            <div className="h-24 border border-outline rounded mt-1" />
           </div>
           <div>
             <p className="text-label-md">Visa du service de la scolarité :</p>
-            <div className="h-[7.25rem] border border-slate-400 rounded mt-1" />
+            <div className="h-[7.25rem] border border-outline rounded mt-1" />
           </div>
         </div>
-        <p className="text-label-sm text-slate-500 mt-6 text-center tnum">Fiche n° {f.id.slice(0, 8).toUpperCase()} · éditée le {formaterDate(f.creeLe)}</p>
+        <p className="text-label-sm text-on-surface-variant mt-6 text-center tnum">Fiche n° {f.id.slice(0, 8).toUpperCase()} · éditée le {formaterDate(f.creeLe)}</p>
       </FeuilleA4>
     </>
   );

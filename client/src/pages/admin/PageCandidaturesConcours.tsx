@@ -56,7 +56,7 @@ export default function PageCandidaturesConcours() {
       <div className="flex gap-1 bg-surface-container rounded-lg p-1 mb-4 max-w-md" role="tablist">
         {(["dossiers", "notes"] as const).map((o) => (
           <button key={o} role="tab" aria-selected={onglet === o} onClick={() => setOnglet(o)}
-            className={`flex-1 min-h-[40px] rounded-md text-label-lg ${onglet === o ? "bg-white text-primary shadow-carte" : "text-slate-600"}`}>
+            className={`flex-1 min-h-[40px] rounded-md text-label-lg ${onglet === o ? "bg-surface-lowest text-secondary shadow-carte" : "text-on-surface-variant"}`}>
             {o === "dossiers" ? "Dossiers et pièces" : "Notes et classement"}
           </button>
         ))}
@@ -80,7 +80,7 @@ export default function PageCandidaturesConcours() {
                 { cle: "statut", titre: "Statut", rendu: (l) => <BadgeStatut statut={l.statut} /> },
                 { cle: "note", titre: "Note", alignement: "droite", masquerMobile: true, rendu: (l) => <span className="tnum">{l.note ? Number(l.note).toLocaleString("fr-FR") : "—"}</span> },
                 { cle: "rang", titre: "Rang", alignement: "droite", masquerMobile: true, rendu: (l) => <span className="tnum">{l.rang ?? "—"}</span> },
-                { cle: "action", titre: "", alignement: "droite", rendu: () => <span className="text-label-md text-primary">Pièces →</span> },
+                { cle: "action", titre: "", alignement: "droite", rendu: () => <span className="text-label-md text-secondary">Pièces →</span> },
               ]}
             />
           )}

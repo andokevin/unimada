@@ -59,12 +59,12 @@ export default function PagePublications() {
                   <div className="flex flex-wrap items-center gap-2">
                     <BadgeStatut statut={p.statut} />
                     {p.epinglee && <span className="inline-flex items-center gap-1 text-label-md text-alerte"><Icone nom="epingle" taille={14} />Épinglée</span>}
-                    <span className="text-label-md text-primary">{libelleTypePublication(p.type)}</span>
-                    <span className="text-label-md text-slate-500">· {libelleAudience(p)}</span>
-                    <span className="text-label-md text-slate-500">· {formaterDate(p.publieeLe ?? p.creeLe)}</span>
+                    <span className="text-label-md text-secondary">{libelleTypePublication(p.type)}</span>
+                    <span className="text-label-md text-on-surface-variant">· {libelleAudience(p)}</span>
+                    <span className="text-label-md text-on-surface-variant">· {formaterDate(p.publieeLe ?? p.creeLe)}</span>
                   </div>
                   <h2 className="text-headline-sm">{p.titre}</h2>
-                  <p className="text-body-md text-slate-600 line-clamp-2 whitespace-pre-line">{p.contenu}</p>
+                  <p className="text-body-md text-on-surface-variant line-clamp-2 whitespace-pre-line">{p.contenu}</p>
                   <div className="flex flex-wrap gap-2 pt-1">
                     {p.statut === "BROUILLON" ? (
                       <>
@@ -82,7 +82,7 @@ export default function PagePublications() {
                     {!auto && <Bouton taille="sm" variante="secondaire" icone="televerser" disabled={charge} onClick={() => setPhotoDe(p)}>Photo</Bouton>}
                     {!auto && <Bouton taille="sm" variante="danger" disabled={charge} onClick={() => setASupprimer(p)}>Supprimer</Bouton>}
                   </div>
-                  {auto && <p className="text-body-sm text-slate-500">Page de résultats générée automatiquement à la publication des résultats du concours.</p>}
+                  {auto && <p className="text-body-sm text-on-surface-variant">Page de résultats générée automatiquement à la publication des résultats du concours.</p>}
                 </div>
               </Carte>
             );

@@ -59,7 +59,7 @@ export function SaisieNotes({ concoursId, modifiable }: { concoursId: string; mo
         {sansNote > 0 && <Alerte type="attention">{sansNote} candidat(s) sans note : la publication des résultats sera refusée tant qu'ils n'ont pas de note.</Alerte>}
         <table className="w-full text-body-md">
           <thead>
-            <tr className="border-b border-bordure text-label-md text-slate-600 uppercase">
+            <tr className="border-b border-bordure text-label-md text-on-surface-variant uppercase">
               <th className="text-left py-2 pr-2">Rang</th>
               <th className="text-left py-2 pr-2">Candidat</th>
               <th className="text-left py-2 pr-2 hidden sm:table-cell">Statut</th>
@@ -72,7 +72,7 @@ export function SaisieNotes({ concoursId, modifiable }: { concoursId: string; mo
                 <td className="py-2 pr-2 tnum">{c.rang ?? "—"}</td>
                 <td className="py-2 pr-2">
                   <span className="font-semibold block">{c.nom} {c.prenom}</span>
-                  <span className="text-body-sm text-slate-500 tnum">{c.numeroDossier}</span>
+                  <span className="text-body-sm text-on-surface-variant tnum">{c.numeroDossier}</span>
                   <span className="sm:hidden block mt-1"><BadgeStatut statut={c.statut} /></span>
                 </td>
                 <td className="py-2 pr-2 hidden sm:table-cell"><BadgeStatut statut={c.statut} /></td>
@@ -82,7 +82,7 @@ export function SaisieNotes({ concoursId, modifiable }: { concoursId: string; mo
                     disabled={!modifiable}
                     value={notes[c.id] ?? ""}
                     onChange={(e) => setNotes((n) => ({ ...n, [c.id]: e.target.value }))}
-                    className={`w-24 min-h-[44px] px-3 rounded-lg border text-right tnum text-body-lg ${invalide(notes[c.id] ?? "") ? "border-danger bg-danger-fond" : "border-bordure"} focus:outline-none focus:border-primary disabled:bg-surface-low`}
+                    className={`w-24 min-h-[44px] px-3 rounded-lg border text-right tnum text-body-lg ${invalide(notes[c.id] ?? "") ? "border-danger bg-danger-fond" : "border-bordure"} focus:outline-none focus:border-secondary disabled:bg-surface-low`}
                   />
                 </td>
               </tr>

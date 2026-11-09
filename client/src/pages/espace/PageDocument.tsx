@@ -78,11 +78,11 @@ function Verification({ code }: { code: string }) {
   const url = `${window.location.origin}/verifier/${code}`;
   return (
     <div className="saut-eviter flex items-center gap-4 bg-surface-low border border-bordure rounded-lg p-4 mt-4">
-      <QRCodeSVG value={url} size={104} level="M" marginSize={1} className="shrink-0 bg-white" />
+      <QRCodeSVG value={url} size={104} level="M" marginSize={1} className="shrink-0 bg-surface-lowest" />
       <div className="min-w-0">
         <p className="text-label-lg">Document vérifiable</p>
-        <p className="text-body-sm text-slate-600">Scannez le QR code ou saisissez le code sur</p>
-        <p className="text-body-sm text-primary break-all">{window.location.origin}/verifier</p>
+        <p className="text-body-sm text-on-surface-variant">Scannez le QR code ou saisissez le code sur</p>
+        <p className="text-body-sm text-secondary break-all">{window.location.origin}/verifier</p>
         <p className="text-label-lg tnum tracking-widest mt-1">Code : {code}</p>
       </div>
     </div>

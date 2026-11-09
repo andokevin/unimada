@@ -37,38 +37,47 @@ export default function PageFichePersonne() {
   return (
     <div className="fiche-personne">
       <div className="no-print flex flex-wrap items-center justify-between gap-2 mb-4">
-        <Link to={retour} className="inline-flex items-center gap-1 min-h-[44px] text-label-lg text-primary"><Icone nom="flecheGauche" taille={16} /> Retour à la liste</Link>
+        <Link to={retour} className="inline-flex items-center gap-1 min-h-[44px] text-label-lg text-secondary"><Icone nom="flecheGauche" taille={16} /> Retour à la liste</Link>
         <Bouton icone="imprimer" onClick={() => window.print()}>Imprimer la fiche</Bouton>
       </div>
 
-      <header className="mb-4">
-        <p className="hidden print:block text-label-md uppercase tracking-wider text-slate-600">{universite?.nom} — service de la scolarité</p>
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-headline-lg">{p.nom} {p.prenom}</h1>
-          <BadgeStatut statut={p.role} libelle={p.role === "ETUDIANT" ? "Étudiant" : "Candidat"} ton={p.role === "ETUDIANT" ? "succes" : "info"} />
-        </div>
-        <p className="text-body-sm text-slate-600">Fiche éditée le {formaterDateHeure(new Date().toISOString())} · consultation enregistrée au journal des accès</p>
-      </header>
+      <p className="hidden print:block text-label-md uppercase tracking-wider text-on-surface-variant mb-2">{universite?.nom} — service de la scolarité</p>
 
-      <nav className="no-print sticky top-16 lg:top-0 z-10 bg-slate-50 py-2 mb-4 flex gap-1 overflow-x-auto" aria-label="Sections de la fiche">
-        {SECTIONS.map(([ancre, libelle]) => (
-          <a key={ancre} href={`#${ancre}`} className="px-3 min-h-[40px] inline-flex items-center rounded-md text-label-md bg-white border border-bordure whitespace-nowrap hover:border-primary">{libelle}</a>
-        ))}
-      </nav>
-      {erreurPiece && <Alerte type="erreur" className="mb-4">{erreurPiece}</Alerte>}
+      {/* Ordinateur : identité à gauche (collante), sections à droite */}
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(300px,360px)_minmax(0,1fr)] gap-6 items-start print:block">
+        <aside className="xl:sticky xl:top-24 flex flex-col gap-4 print:mb-4" aria-label="Identité">
+          <section id="identite" className="scroll-mt-24 bg-surface-lowest border border-bordure rounded-xl shadow-carte overflow-hidden print:shadow-none print:border-0">
+            <div className="bg-primary-container text-white p-5 flex items-center gap-4 print:bg-surface-lowest print:text-on-surface print:p-0 print:mb-3">
+              <span className="w-14 h-14 rounded-full bg-secondary text-white font-titre text-headline-md flex items-center justify-center shrink-0 print:hidden">
+                {(p.prenom[0] ?? "") + (p.nom[0] ?? "")}
+              </span>
+              <div className="min-w-0">
+                <h1 className="text-headline-md text-white print:text-on-surface">{p.nom} {p.prenom}</h1>
+                <span className={`mt-1 inline-flex px-2.5 py-0.5 rounded-full text-label-sm ${p.role === "ETUDIANT" ? "bg-succes-fond text-succes" : "bg-surface-container text-on-primary-fixed"}`}>
+                  {p.role === "ETUDIANT" ? "Étudiant" : "Candidat"}
+                </span>
+              </div>
+            </div>
+            <dl className="p-5 flex flex-col gap-3 print:p-0 print:grid print:grid-cols-3">
+              <Info libelle="Date de naissance" valeur={formaterDate(p.dateNaissance)} />
+              <Info libelle="Email" valeur={p.email} />
+              <Info libelle="Téléphone" valeur={p.telephone} />
+              <Info libelle="Compte créé le" valeur={formaterDate(p.creeLe)} />
+              <Info libelle="Compte" valeur={p.actif ? "Actif" : "Désactivé"} />
+            </dl>
+            <p className="px-5 pb-5 text-body-sm text-on-surface-variant print:px-0">
+              Fiche éditée le {formaterDateHeure(new Date().toISOString())} · consultation enregistrée au journal des accès.
+            </p>
+          </section>
+          <nav className="no-print bg-surface-lowest border border-bordure rounded-xl shadow-carte p-2 flex xl:flex-col gap-1 overflow-x-auto" aria-label="Sections de la fiche">
+            {SECTIONS.filter(([a]) => a !== "identite").map(([ancre, libelle]) => (
+              <a key={ancre} href={`#${ancre}`} className="px-3 min-h-[44px] inline-flex items-center rounded-lg text-label-md text-primary-container whitespace-nowrap hover:bg-surface-low">{libelle}</a>
+            ))}
+          </nav>
+        </aside>
 
-      <div className="flex flex-col gap-4">
-        <Section id="identite" icone="personne" titre="Identité">
-          <Grille>
-            <Info libelle="Nom" valeur={p.nom} />
-            <Info libelle="Prénoms" valeur={p.prenom} />
-            <Info libelle="Date de naissance" valeur={formaterDate(p.dateNaissance)} />
-            <Info libelle="Email" valeur={p.email} />
-            <Info libelle="Téléphone" valeur={p.telephone} />
-            <Info libelle="Compte créé le" valeur={formaterDate(p.creeLe)} />
-            <Info libelle="Compte" valeur={p.actif ? "Actif" : "Désactivé"} />
-          </Grille>
-        </Section>
+      <div className="flex flex-col gap-4 min-w-0">
+        {erreurPiece && <Alerte type="erreur">{erreurPiece}</Alerte>}
 
         <Section id="candidatures" icone="concours" titre={`Candidatures (${f.candidatures.length})`}>
           {f.candidatures.length === 0 ? <Vide /> : f.candidatures.map((c) => (
@@ -76,7 +85,7 @@ export default function PageFichePersonne() {
               <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
                 <div>
                   <p className="text-label-lg">{c.concours}</p>
-                  <p className="text-body-sm text-slate-500 tnum">Dossier {c.numeroDossier} · déposé le {formaterDate(c.deposeLe)} · bac {c.serieBac} {c.anneeBac}</p>
+                  <p className="text-body-sm text-on-surface-variant tnum">Dossier {c.numeroDossier} · déposé le {formaterDate(c.deposeLe)} · bac {c.serieBac} {c.anneeBac}</p>
                 </div>
                 <BadgeStatut statut={c.statut} />
               </div>
@@ -118,7 +127,7 @@ export default function PageFichePersonne() {
           {f.paiements.length === 0 ? <Vide /> : (
             <div className="overflow-x-auto">
               <table className="w-full text-body-sm">
-                <thead><tr className="border-b border-bordure text-left text-label-md text-slate-600">
+                <thead><tr className="border-b border-bordure text-left text-label-md text-on-surface-variant">
                   <th className="py-2 pr-2">Date</th><th className="py-2 pr-2">Objet</th><th className="py-2 pr-2 text-right">Montant</th>
                   <th className="py-2 pr-2">Opérateur</th><th className="py-2 pr-2">Statut</th><th className="py-2">Réf. Papi</th>
                 </tr></thead>
@@ -146,14 +155,15 @@ export default function PageFichePersonne() {
                 <li key={d.id} className="py-2 flex flex-wrap items-center justify-between gap-2">
                   <span>
                     <span className="text-label-lg block">{d.type === "RECU" ? "Reçu de paiement" : "Certificat de scolarité"}</span>
-                    <span className="text-body-sm text-slate-500 tnum">{d.numero} · émis le {formaterDate(d.emisLe)}</span>
+                    <span className="text-body-sm text-on-surface-variant tnum">{d.numero} · émis le {formaterDate(d.emisLe)}</span>
                   </span>
-                  <a href={`/verifier/${d.codeVerification}`} target="_blank" rel="noopener noreferrer" className="text-label-md text-primary tnum tracking-widest">Code {d.codeVerification}</a>
+                  <a href={`/verifier/${d.codeVerification}`} target="_blank" rel="noopener noreferrer" className="text-label-md text-secondary tnum tracking-widest">Code {d.codeVerification}</a>
                 </li>
               ))}
             </ul>
           )}
         </Section>
+      </div>
       </div>
     </div>
   );
@@ -161,8 +171,8 @@ export default function PageFichePersonne() {
 
 function Section({ id, icone, titre, children }: { id: string; icone: NomIcone; titre: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-32 bg-white border border-bordure rounded-lg shadow-carte p-4 print:shadow-none print:border-0 print:p-0">
-      <h2 className="flex items-center gap-2 text-headline-sm mb-3 print:border-b print:border-slate-400 print:pb-1"><Icone nom={icone} className="text-primary" />{titre}</h2>
+    <section id={id} className="scroll-mt-24 bg-surface-lowest border border-bordure rounded-xl shadow-carte p-4 lg:p-5 print:shadow-none print:border-0 print:p-0">
+      <h2 className="flex items-center gap-2 text-headline-sm text-primary-container mb-3 print:border-b print:border-outline print:pb-1"><Icone nom={icone} className="text-secondary" />{titre}</h2>
       {children}
     </section>
   );
@@ -175,32 +185,32 @@ function Grille({ children }: { children: ReactNode }) {
 function Info({ libelle, valeur }: { libelle: string; valeur: ReactNode }) {
   return (
     <div>
-      <dt className="text-label-sm uppercase tracking-wider text-slate-500">{libelle}</dt>
+      <dt className="text-label-sm uppercase tracking-wider text-on-surface-variant">{libelle}</dt>
       <dd className="text-body-md break-words">{valeur || "—"}</dd>
     </div>
   );
 }
 
 function Vide({ texte = "Aucun élément." }: { texte?: string }) {
-  return <p className="text-body-sm text-slate-500">{texte}</p>;
+  return <p className="text-body-sm text-on-surface-variant">{texte}</p>;
 }
 
 function ListePieces({ pieces, voir }: { pieces: PieceFiche[]; voir: (p: PieceFiche) => void }) {
-  if (pieces.length === 0) return <p className="text-body-sm text-slate-500 mt-2">Aucune pièce déposée.</p>;
+  if (pieces.length === 0) return <p className="text-body-sm text-on-surface-variant mt-2">Aucune pièce déposée.</p>;
   return (
     <div className="mt-3">
-      <p className="text-label-md text-slate-600 mb-1">Pièces justificatives</p>
+      <p className="text-label-md text-on-surface-variant mb-1">Pièces justificatives</p>
       <ul className="flex flex-col gap-1">
         {pieces.map((pi) => (
           <li key={pi.id} className="flex flex-wrap items-center justify-between gap-2 py-1 border-b border-bordure last:border-0">
             <span className="min-w-0">
               <span className="text-body-md">{LIBELLES_PIECES[pi.type]}</span>
-              <span className="block text-body-sm text-slate-500">{pi.nomFichier} · {formaterTaille(pi.taille)} · {formaterDate(pi.deposeLe)}</span>
+              <span className="block text-body-sm text-on-surface-variant">{pi.nomFichier} · {formaterTaille(pi.taille)} · {formaterDate(pi.deposeLe)}</span>
               {pi.statut === "REFUSEE" && pi.motifRefus && <span className="block text-body-sm text-danger">Motif du refus : {pi.motifRefus}</span>}
             </span>
             <span className="flex items-center gap-2">
               <BadgeStatut statut={pi.statut} />
-              <button type="button" onClick={() => voir(pi)} className="no-print text-label-md text-primary min-h-[36px] px-2">Aperçu</button>
+              <button type="button" onClick={() => voir(pi)} className="no-print text-label-md text-secondary min-h-[36px] px-2">Aperçu</button>
             </span>
           </li>
         ))}

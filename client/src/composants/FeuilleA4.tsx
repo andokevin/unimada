@@ -12,19 +12,19 @@ export function BarreImpression({ retour = "/espace", libelle = "Imprimer" }: { 
   );
 }
 
-/** Page officielle au format A4 : en-tête République de Madagascar + université. */
+/** Document au format A4 délivré par l'université via UniMada (en-tête neutre : établissement + service). */
 export function FeuilleA4({ universite, sigle, children }: { universite: string; sigle: string; children: ReactNode }) {
   return (
-    <article className="feuille-a4 bg-white border border-bordure rounded-lg shadow-carte p-5 sm:p-8 text-slate-900">
-      <div className="flex h-1.5 rounded overflow-hidden mb-4" aria-hidden="true">
-        <span className="flex-1 bg-[#B91C1C]" /><span className="flex-1 bg-white border-y border-bordure" /><span className="flex-1 bg-[#15803D]" />
-      </div>
-      <header className="text-center flex flex-col gap-0.5 mb-5">
-        <p className="text-label-md uppercase tracking-wider">Repoblikan'i Madagasikara</p>
-        <p className="text-label-sm italic text-slate-600">Fitiavana — Tanindrazana — Fandrosoana</p>
-        <p className="text-label-md uppercase text-primary mt-2">Ministère de l'Enseignement supérieur et de la Recherche scientifique</p>
-        <p className="text-label-lg uppercase">{universite} ({sigle})</p>
-        <p className="text-body-sm text-slate-600">Service de la scolarité</p>
+    <article className="feuille-a4 bg-surface-lowest border border-bordure rounded-xl shadow-carte p-5 sm:p-8 text-on-surface">
+      <header className="flex items-center justify-between gap-4 pb-4 mb-5 border-b-2 border-primary-container">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="w-12 h-12 rounded-lg bg-primary-container text-white font-titre font-extrabold flex items-center justify-center shrink-0">{sigle.slice(0, 4)}</span>
+          <div className="min-w-0">
+            <p className="text-label-lg uppercase text-primary-container">{universite}</p>
+            <p className="text-body-sm text-on-surface-variant">Service de la scolarité</p>
+          </div>
+        </div>
+        <p className="text-body-sm text-on-surface-variant text-right shrink-0">Délivré via UniMada<br />vérifiable en ligne</p>
       </header>
       {children}
     </article>
@@ -33,8 +33,8 @@ export function FeuilleA4({ universite, sigle, children }: { universite: string;
 
 export function TitreDocument({ titre, sousTitre }: { titre: string; sousTitre?: string }) {
   return (
-    <div className="text-center bg-primary-clair border border-primary-fixe rounded-lg py-3 px-2 mb-5">
-      <h1 className="text-headline-md text-primary uppercase tracking-wide">{titre}</h1>
+    <div className="text-center bg-surface-low border border-primary-fixe rounded-lg py-3 px-2 mb-5">
+      <h1 className="text-headline-md text-primary-container uppercase tracking-wide">{titre}</h1>
       {sousTitre && <p className="text-label-md uppercase tracking-wider text-succes mt-0.5">{sousTitre}</p>}
     </div>
   );
@@ -44,7 +44,7 @@ export function TitreDocument({ titre, sousTitre }: { titre: string; sousTitre?:
 export function ChampOfficiel({ libelle, valeur, large }: { libelle: string; valeur: ReactNode; large?: boolean }) {
   return (
     <div className={`border border-bordure rounded px-3 py-2 ${large ? "sm:col-span-2" : ""}`}>
-      <p className="text-label-sm uppercase tracking-wider text-slate-500">{libelle}</p>
+      <p className="text-label-sm uppercase tracking-wider text-on-surface-variant">{libelle}</p>
       <p className="text-body-lg font-semibold tnum break-words">{valeur || "—"}</p>
     </div>
   );

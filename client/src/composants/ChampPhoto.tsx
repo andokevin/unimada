@@ -66,21 +66,21 @@ export function ChampPhoto({ imageActuelle, envoyer, retirer, onFichier, progres
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-label-md text-slate-600">{label} <span className="font-normal text-slate-500">(JPEG, PNG ou WebP, 3 Mo max.)</span></span>
+      <span className="text-label-md text-on-surface-variant">{label} <span className="font-normal text-on-surface-variant">(JPEG, PNG ou WebP, 3 Mo max.)</span></span>
       {src ? (
         <img src={src} alt="Aperçu de la photo" width={600} height={300} className="w-full max-w-md aspect-[2/1] object-cover rounded-lg border border-bordure bg-surface-low" />
       ) : (
         <button type="button" onClick={() => entree.current?.click()}
-          className="w-full max-w-md aspect-[2/1] rounded-lg border-2 border-dashed border-outline-variant bg-surface-low flex flex-col items-center justify-center gap-1 text-primary hover:bg-surface-container">
+          className="w-full max-w-md aspect-[2/1] rounded-lg border-2 border-dashed border-outline-variant bg-surface-low flex flex-col items-center justify-center gap-1 text-secondary hover:bg-surface-container">
           <Icone nom="televerser" taille={24} />
           <span className="text-label-lg">Ajouter une photo</span>
-          <span className="text-body-sm text-slate-500">Redimensionnée automatiquement pour la 3G</span>
+          <span className="text-body-sm text-on-surface-variant">Redimensionnée automatiquement pour la 3G</span>
         </button>
       )}
       {p !== null && (
         <div className="flex items-center gap-2 max-w-md" aria-live="polite">
           <div className="flex-1 h-2 bg-surface-highest rounded-full overflow-hidden" role="progressbar" aria-valuenow={p} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full bg-primary transition-all" style={{ width: `${p}%` }} />
+            <div className="h-full bg-primary-container transition-all" style={{ width: `${p}%` }} />
           </div>
           <span className="text-label-md tnum w-10 text-right">{p}%</span>
         </div>

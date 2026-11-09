@@ -21,7 +21,7 @@ export default function PagePublication() {
     <article className="flex flex-col gap-3">
       <LienRetour vers={`/u/${slug}`}>Retour à la vitrine</LienRetour>
       <div className="flex flex-wrap items-center gap-2">
-        <span className={`px-2 py-0.5 rounded text-label-sm font-bold ${resultats ? "bg-succes-fond text-succes" : "bg-surface-container text-primary"}`}>
+        <span className={`px-2 py-0.5 rounded text-label-sm font-bold ${resultats ? "bg-succes-fond text-succes" : "bg-surface-container text-secondary"}`}>
           {libelleTypePublication(p.type)}
         </span>
         {p.epinglee && <span className="inline-flex items-center gap-1 text-label-sm text-alerte"><Icone nom="epingle" taille={12} /> Épinglée</span>}

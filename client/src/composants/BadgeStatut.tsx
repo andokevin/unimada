@@ -5,8 +5,8 @@ const TONS: Record<Ton, string> = {
   succes: "bg-succes-fond text-succes border-succes-bord",
   alerte: "bg-alerte-fond text-alerte border-alerte-bord",
   danger: "bg-danger-fond text-danger border-danger-bord",
-  neutre: "bg-slate-100 text-slate-600 border-slate-200",
-  info: "bg-primary-clair text-primary border-primary-fixe",
+  neutre: "bg-surface-container text-on-surface-variant border-bordure",
+  info: "bg-surface-low text-secondary border-primary-fixe",
 };
 
 const STATUTS: Record<string, [string, Ton]> = {
@@ -74,7 +74,7 @@ export function BadgeOperateur({ methode }: { methode: string | null | undefined
     MVOLA: ["MVola", "bg-mvola text-black"],
     ORANGE_MONEY: ["Orange Money", "bg-orange text-white"],
     AIRTEL_MONEY: ["Airtel Money", "bg-airtel text-white"],
-    CARTE: ["Carte", "bg-slate-700 text-white"],
+    CARTE: ["Carte", "bg-surface-inverse text-white"],
   };
   if (!methode || !styles[methode]) return null;
   const [lib, cls] = styles[methode];

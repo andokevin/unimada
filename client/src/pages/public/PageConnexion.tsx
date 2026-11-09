@@ -35,8 +35,8 @@ export default function PageConnexion() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      <header className="h-16 px-4 flex items-center bg-white border-b border-bordure">
+    <div className="min-h-screen bg-surface flex flex-col">
+      <header className="h-16 px-4 flex items-center bg-surface-lowest border-b border-bordure">
         <Logo sousTitre="Connexion" />
       </header>
       <main className="flex-1 flex items-start sm:items-center justify-center px-4 py-8">
@@ -51,7 +51,7 @@ export default function PageConnexion() {
             </p>
           </div>
 
-          <form onSubmit={soumettre} className="bg-white border border-bordure rounded-lg shadow-carte p-4 flex flex-col gap-4">
+          <form onSubmit={soumettre} className="bg-surface-lowest border border-bordure rounded-lg shadow-carte p-4 flex flex-col gap-4">
             {erreur && <Alerte type="erreur">{erreur}</Alerte>}
             <Champ
               label="Adresse email"
@@ -76,11 +76,11 @@ export default function PageConnexion() {
             </Bouton>
           </form>
 
-          <p className="text-body-sm text-slate-600 text-center">
+          <p className="text-body-sm text-on-surface-variant text-center">
             Pas encore de compte ? Votre compte candidat est créé quand vous vous inscrivez à un concours depuis la page de
             votre université.
           </p>
-          <Link to="/" className="self-center inline-flex items-center gap-1 min-h-[44px] text-label-lg text-primary">
+          <Link to="/" className="self-center inline-flex items-center gap-1 min-h-[44px] text-label-lg text-secondary">
             <Icone nom="flecheGauche" taille={16} /> Retour à l'accueil
           </Link>
         </div>

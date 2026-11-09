@@ -65,7 +65,7 @@ export default function PageVerifier() {
         <ErreurChargement erreur={error} reessayer={refetch} />
       )}
       {code && !isFetching && data && (
-        <section className="bg-white rounded-xl border-2 border-succes shadow-carte overflow-hidden">
+        <section className="bg-surface-lowest rounded-xl border-2 border-succes shadow-carte overflow-hidden">
           <div className="bg-succes-fond text-succes px-4 py-3 flex items-center gap-2">
             <Icone nom="succes" taille={24} />
             <p className="text-headline-sm">Document authentique</p>

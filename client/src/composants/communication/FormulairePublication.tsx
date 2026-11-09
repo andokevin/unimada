@@ -99,12 +99,12 @@ export function FormulairePublication({ onFermer, onCree }: { onFermer: () => vo
         <ChampPhoto label="Photo (facultatif)" onFichier={setPhoto} progression={progression} />
         {!photo && (
           <details className="text-body-sm">
-            <summary className="cursor-pointer text-primary min-h-[44px] inline-flex items-center">Ou utiliser l'adresse d'une image externe</summary>
+            <summary className="cursor-pointer text-secondary min-h-[44px] inline-flex items-center">Ou utiliser l'adresse d'une image externe</summary>
             <Champ label="Adresse de l'image" type="url" value={d.imageUrl} onChange={maj("imageUrl")} placeholder="https://…" aide="Préférez une image légère : la vitrine est consultée en 3G." />
           </details>
         )}
         <label className="flex items-center gap-3 min-h-[44px]">
-          <input type="checkbox" checked={epinglee} onChange={(e) => setEpinglee(e.target.checked)} className="w-5 h-5 accent-primary" />
+          <input type="checkbox" checked={epinglee} onChange={(e) => setEpinglee(e.target.checked)} className="w-5 h-5 accent-secondary" />
           <span className="text-body-md">Épingler en tête (si publiée maintenant)</span>
         </label>
       </form>

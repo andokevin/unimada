@@ -62,7 +62,7 @@ export function PanneauCandidat({ c, modifiable, onFermer }: { c: CandidatureGes
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="text-headline-sm">{c.nom} {c.prenom}</p>
-            <p className="text-body-sm text-slate-600">{c.email} · {c.telephone ?? "—"}</p>
+            <p className="text-body-sm text-on-surface-variant">{c.email} · {c.telephone ?? "—"}</p>
           </div>
           <BadgeStatut statut={c.statut} />
         </div>
@@ -90,7 +90,7 @@ export function PanneauCandidat({ c, modifiable, onFermer }: { c: CandidatureGes
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="text-label-lg">{LIBELLES_PIECES[t]}</p>
-                        <p className="text-body-sm text-slate-500 truncate">{p.nomFichier} · {formaterTaille(p.taille)}</p>
+                        <p className="text-body-sm text-on-surface-variant truncate">{p.nomFichier} · {formaterTaille(p.taille)}</p>
                       </div>
                       <BadgeStatut statut={p.statut} />
                     </div>
@@ -112,13 +112,13 @@ export function PanneauCandidat({ c, modifiable, onFermer }: { c: CandidatureGes
             <div className="flex items-center justify-between gap-2 px-3 py-2 bg-surface-low">
               <span className="text-label-md truncate">{apercu.piece.nomFichier}</span>
               <div className="flex gap-1">
-                <a href={apercu.url} target="_blank" rel="noopener noreferrer" className="text-label-md text-primary px-2 min-h-[36px] inline-flex items-center">Ouvrir</a>
+                <a href={apercu.url} target="_blank" rel="noopener noreferrer" className="text-label-md text-secondary px-2 min-h-[36px] inline-flex items-center">Ouvrir</a>
                 <button onClick={() => setApercu(null)} className="w-9 h-9 flex items-center justify-center" aria-label="Fermer l'aperçu"><Icone nom="fermer" taille={18} /></button>
               </div>
             </div>
             {apercu.piece.typeMime === "application/pdf"
-              ? <iframe src={apercu.url} title={apercu.piece.nomFichier} className="w-full h-[60vh] bg-slate-100" />
-              : <img src={apercu.url} alt={apercu.piece.nomFichier} className="w-full max-h-[60vh] object-contain bg-slate-100" />}
+              ? <iframe src={apercu.url} title={apercu.piece.nomFichier} className="w-full h-[60vh] bg-surface-container" />
+              : <img src={apercu.url} alt={apercu.piece.nomFichier} className="w-full max-h-[60vh] object-contain bg-surface-container" />}
           </section>
         )}
       </div>

@@ -30,11 +30,11 @@ export default function PagePaiements() {
     <>
       <EnTetePage titre="Paiements" sousTitre="Encaissements Mobile Money confirmés par Papi" />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-        <div className="bg-primary text-white rounded-lg p-4">
+        <div className="bg-primary-container text-white rounded-lg p-4">
           <p className="text-label-md text-white/80">Total encaissé (filtres en cours)</p>
           <p className="text-headline-lg tnum">{data ? formaterAr(data.totalEncaisse) : "…"}</p>
         </div>
-        <div className={`rounded-lg p-4 border ${anomalies ? "bg-danger-fond border-danger-bord text-danger" : "bg-white border-bordure text-slate-600"}`}>
+        <div className={`rounded-lg p-4 border ${anomalies ? "bg-danger-fond border-danger-bord text-danger" : "bg-surface-lowest border-bordure text-on-surface-variant"}`}>
           <p className="text-label-md">Paiements en anomalie</p>
           <p className="text-headline-lg tnum">{anomalies}</p>
         </div>
@@ -48,7 +48,7 @@ export default function PagePaiements() {
         </div>
         {isPending ? <Chargement /> : error ? <div className="p-4"><ErreurChargement erreur={error} reessayer={refetch} /></div> : (
           <>
-            <p className="px-4 pt-3 text-body-sm text-slate-600">{data.lignes.length} paiement(s){isFetching ? " · mise à jour…" : ""}</p>
+            <p className="px-4 pt-3 text-body-sm text-on-surface-variant">{data.lignes.length} paiement(s){isFetching ? " · mise à jour…" : ""}</p>
             <Tableau
               lignes={data.lignes}
               cleLigne={(l) => l.id}
@@ -56,7 +56,7 @@ export default function PagePaiements() {
               classeLigne={(l) => (l.statut === "ANOMALIE" ? "bg-danger-fond" : "")}
               colonnes={[
                 { cle: "date", titre: "Date", rendu: (l) => <span className="text-body-sm tnum">{formaterDateHeure(l.creeLe)}</span> },
-                { cle: "payeur", titre: "Payeur", rendu: (l) => <span><span className="font-semibold">{l.nom} {l.prenom}</span><span className="block text-body-sm text-slate-500">{l.email}</span></span> },
+                { cle: "payeur", titre: "Payeur", rendu: (l) => <span><span className="font-semibold">{l.nom} {l.prenom}</span><span className="block text-body-sm text-on-surface-variant">{l.email}</span></span> },
                 { cle: "objet", titre: "Objet", masquerMobile: true, rendu: (l) => (l.objet === "FRAIS_CONCOURS" ? "Concours" : "Inscription") },
                 { cle: "montant", titre: "Montant", alignement: "droite", rendu: (l) => (
                   <span className="tnum font-semibold">
