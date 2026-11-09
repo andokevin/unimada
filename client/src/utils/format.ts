@@ -3,7 +3,9 @@
 /** 30000 → « 30 000 Ar » (espace insécable fine, chiffres tabulaires côté CSS). */
 export function formaterAr(montant: number | null | undefined): string {
   if (montant === null || montant === undefined) return "—";
-  return `${montant.toLocaleString("fr-FR")} Ar`;
+  // L'espace fine insécable (U+202F) du format français est absente du sous-ensemble latin de Plus Jakarta Sans :
+  // on utilise l'espace insécable classique (U+00A0), présente dans toutes les polices.
+  return `${montant.toLocaleString("fr-FR").replace(/ /g, " ")} Ar`;
 }
 
 /** « 2026-12-03 » → « 3 décembre 2026 », sans décalage de fuseau. Accepte aussi un horodatage ISO. */

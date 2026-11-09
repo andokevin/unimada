@@ -15,6 +15,65 @@ export type UnivRef = { id: string; nom: string; sigle: string; slug: string };
 
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
 
+// ---------- Annuaire des universités (page d'accueil) ----------
+export type FiltresAnnuaire = { q?: string; type?: "PUBLIQUE" | "PRIVEE"; statut?: "ouverts"; page: number };
+export const PAR_PAGE = 6;
+
+// Recherche insensible à la casse et aux accents (« genie » trouve « Génie civil »)
+const normaliser = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/**
+ * Universités ACTIVES avec leurs concours ouverts (nombre, frais le plus bas, prochaine clôture) et leurs mentions.
+ * Lecture seule en contexte système. Le nombre d'universités clientes reste faible (quelques dizaines) :
+ * les agrégats sont calculés en SQL, le filtrage texte et la pagination en mémoire.
+ */
+export async function annuaire(f: FiltresAnnuaire) {
+  const jour = aujourdhui();
+  const univs = await db.select({
+    id: universites.id, slug: universites.slug, sigle: universites.sigle, nom: universites.nom, type: universites.type,
+    adresse: universites.adresse, logoUrl: universites.logoUrl, presentation: universites.presentation,
+  }).from(universites).where(eq(universites.statut, "ACTIVE")).orderBy(asc(universites.nom));
+  const ouverts = await db.select({
+    universiteId: concours.universiteId,
+    nombre: sql<number>`count(*)::int`,
+    fraisMin: sql<number>`min(${concours.fraisConcours})::int`,
+    prochaineCloture: sql<string>`min(${concours.dateCloture})::text`,
+  }).from(concours)
+    .where(and(eq(concours.statut, "OUVERT"), sql`${concours.dateCloture} >= ${jour}`))
+    .groupBy(concours.universiteId);
+  const ments = await db.select({ universiteId: mentions.universiteId, nom: mentions.nom }).from(mentions).orderBy(asc(mentions.nom));
+
+  const fiches = univs.map(({ id, ...u }) => {
+    const o = ouverts.find((x) => x.universiteId === id);
+    return {
+      ...u,
+      concoursOuverts: o?.nombre ?? 0, fraisMin: o?.fraisMin ?? null, prochaineCloture: o?.prochaineCloture ?? null,
+      mentions: ments.filter((m) => m.universiteId === id).map((m) => m.nom),
+    };
+  });
+
+  const q = f.q ? normaliser(f.q.trim()) : "";
+  const filtrees = fiches.filter((u) =>
+    (!f.type || u.type === f.type)
+    && (f.statut !== "ouverts" || u.concoursOuverts > 0)
+    && (!q || [u.nom, u.sigle, ...u.mentions].some((t) => normaliser(t).includes(q))));
+  const pages = Math.max(1, Math.ceil(filtrees.length / PAR_PAGE));
+  const page = Math.min(Math.max(1, f.page), pages);
+
+  return {
+    universites: filtrees.slice((page - 1) * PAR_PAGE, page * PAR_PAGE),
+    total: filtrees.length, page, pages, parPage: PAR_PAGE,
+    // Indicateurs et filtres calculés sur toutes les universités actives (pas seulement la page affichée)
+    indicateurs: {
+      universites: fiches.length,
+      publiques: fiches.filter((u) => u.type === "PUBLIQUE").length,
+      privees: fiches.filter((u) => u.type === "PRIVEE").length,
+      concoursOuverts: fiches.reduce((n, u) => n + u.concoursOuverts, 0),
+    },
+    mentions: [...new Set(ments.map((m) => m.nom))].sort((a, b) => a.localeCompare(b, "fr")),
+  };
+}
+
 // ---------- UC06 ----------
 export async function vitrine(ref: UnivRef) {
   const u = (await db.query.universites.findFirst({ where: eq(universites.id, ref.id) }))!;

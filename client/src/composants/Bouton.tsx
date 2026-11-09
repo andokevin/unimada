@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Link, type LinkProps } from "react-router-dom";
 import { Icone, type NomIcone } from "./Icone";
 
-export type Variante = "primaire" | "secondaire" | "succes" | "danger" | "fantome";
+export type Variante = "primaire" | "institutionnel" | "secondaire" | "succes" | "danger" | "fantome" | "clair";
 
 interface OptionsStyle {
   variante?: Variante;
@@ -10,12 +10,16 @@ interface OptionsStyle {
   pleineLargeur?: boolean;
 }
 
+// DESIGN.md : principal = bleu royal (secondary) ; institutionnel = bleu nuit (primary-container) ;
+// contour = bordure grise et texte bleu nuit ; clair = sur fond sombre (bandeaux).
 const VARIANTES: Record<Variante, string> = {
-  primaire: "bg-primary text-white hover:bg-primary-fonce shadow-carte",
-  secondaire: "bg-white text-slate-900 border border-bordure hover:bg-surface-low",
-  succes: "bg-succes text-white hover:bg-succes-vif shadow-carte",
+  primaire: "bg-secondary text-white hover:bg-secondary-fonce shadow-carte",
+  institutionnel: "bg-primary-container text-white hover:bg-primary shadow-carte",
+  secondaire: "bg-surface-lowest text-primary-container border-[1.5px] border-outline-variant hover:bg-surface-low",
+  succes: "bg-succes text-white hover:bg-tertiary-container shadow-carte",
   danger: "bg-danger-fond text-danger border border-danger hover:bg-danger-bord",
-  fantome: "text-primary hover:bg-primary-clair",
+  fantome: "text-secondary hover:bg-surface-low",
+  clair: "bg-surface-lowest text-primary-container hover:bg-surface-low",
 };
 
 const TAILLES = { sm: "min-h-[36px] px-3 text-label-md", md: "min-h-[44px] px-4 text-label-lg", lg: "min-h-[48px] px-5 text-label-lg" };
@@ -23,8 +27,8 @@ const TAILLES = { sm: "min-h-[36px] px-3 text-label-md", md: "min-h-[44px] px-4 
 /** Classes d'un bouton du design system (cibles tactiles ≥ 44px, rayon 8px). */
 export function classesBouton({ variante = "primaire", taille = "md", pleineLargeur }: OptionsStyle = {}) {
   return [
-    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors select-none",
-    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+    "inline-flex items-center justify-center gap-2 rounded-lg font-titre font-semibold transition-colors select-none",
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary",
     "disabled:opacity-50 disabled:cursor-not-allowed",
     VARIANTES[variante],
     TAILLES[taille],

@@ -1,11 +1,45 @@
 import { useQuery } from "@tanstack/react-query";
-import { api } from "./client";
+import { api, qs } from "./client";
 import type {
   ConcoursPublic, DocumentVerifie, DossierCandidature, ParcoursPublic, Publication, ReponseCandidature, Vitrine,
 } from "./types";
 
 // Requêtes de la vitrine publique (UC06, UC13). Les données changent peu : cache de 5 minutes.
 const CINQ_MINUTES = 5 * 60_000;
+
+export interface UniversiteAnnuaire {
+  slug: string;
+  sigle: string;
+  nom: string;
+  type: "PUBLIQUE" | "PRIVEE";
+  adresse: string | null;
+  logoUrl: string | null;
+  presentation: string;
+  concoursOuverts: number;
+  fraisMin: number | null;
+  prochaineCloture: string | null;
+  mentions: string[];
+}
+
+export interface Annuaire {
+  universites: UniversiteAnnuaire[];
+  total: number;
+  page: number;
+  pages: number;
+  parPage: number;
+  indicateurs: { universites: number; publiques: number; privees: number; concoursOuverts: number };
+  mentions: string[];
+}
+
+export type FiltresAnnuaire = { q?: string; type?: string; statut?: string; page?: string };
+
+export const useAnnuaire = (f: FiltresAnnuaire) =>
+  useQuery({
+    queryKey: ["annuaire", f],
+    queryFn: () => api.get<Annuaire>(`/public/universites${qs(f)}`),
+    placeholderData: (precedent) => precedent, // garde la page affichée pendant le chargement de la suivante
+    staleTime: 60_000,
+  });
 
 export const useVitrine = (slug: string | undefined) =>
   useQuery({

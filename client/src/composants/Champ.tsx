@@ -3,8 +3,8 @@ import { Icone } from "./Icone";
 
 // Style commun des champs : hauteur 44px, texte 16px (évite le zoom auto sur Android/iOS), focus 2px primaire.
 export const classesChamp =
-  "w-full min-h-[44px] px-4 rounded-lg bg-white text-slate-900 text-body-lg border border-bordure placeholder:text-slate-400 " +
-  "focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:bg-surface-low disabled:text-slate-500";
+  "w-full min-h-[48px] px-4 rounded-lg bg-surface-lowest text-on-surface text-body-lg border border-outline-variant placeholder:text-outline " +
+  "focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary disabled:bg-surface-low disabled:text-outline";
 
 interface PropsEnveloppe {
   id: string;
@@ -21,7 +21,7 @@ export function EnveloppeChamp({ id, label, requis, aide, erreur, children, clas
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       {label && (
-        <label htmlFor={id} className="text-label-md text-slate-600">
+        <label htmlFor={id} className="text-label-md text-on-surface-variant">
           {label} {requis && <span className="text-danger">*</span>}
         </label>
       )}

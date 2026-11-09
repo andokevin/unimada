@@ -1,3 +1,11 @@
+/* Polices auto-hébergées (pas de Google Fonts bloquant) : sous-ensemble latin, font-display: swap */
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-700.css";
+@import "@fontsource/plus-jakarta-sans/latin-800.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,7 +13,13 @@
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-surface text-on-surface font-sans text-body-md antialiased; }
-  /* Chiffres tabulaires pour les montants, notes et identifiants (design system) */
+  /* Titres et libellés en Plus Jakarta Sans, texte courant en Inter (DESIGN.md) */
+  h1, h2, h3, h4,
+  .text-display, .text-display-mobile, .text-headline-lg, .text-headline-lg-mobile, .text-headline-md, .text-headline-sm,
+  .text-label-lg, .text-label-md, .text-label-sm { font-family: theme("fontFamily.titre"); }
+  /* Focus visible au clavier sur tous les éléments interactifs */
+  :focus-visible { outline: 2px solid theme("colors.secondary.DEFAULT"); outline-offset: 2px; }
+  /* Chiffres tabulaires pour les montants, notes et identifiants */
   .tnum { font-variant-numeric: tabular-nums; }
 }
 

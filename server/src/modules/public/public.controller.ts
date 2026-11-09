@@ -12,6 +12,15 @@ const univ = (req: Request) => req.universite!; // fixée par tenantDuSlug
 // UC13 — un document se vérifie par son code secret, sans connaître l'université : contexte système
 publicRouter.get("/verifier/:code", tenantSysteme, asyncH(async (req, res) => res.json(await s.verifierDocument(req.params.code))));
 
+// Annuaire des universités actives (page d'accueil) : contexte système, lecture seule.
+const annuaireSchema = z.object({
+  q: z.string().max(100).optional(),
+  type: z.enum(["PUBLIQUE", "PRIVEE"]).optional(),
+  statut: z.enum(["ouverts"]).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+});
+publicRouter.get("/universites", tenantSysteme, asyncH(async (req, res) => res.json(await s.annuaire(annuaireSchema.parse(req.query)))));
+
 // Photos publiques (publications, parcours). Ne sert QUE {UPLOAD_DIR}/<universiteId>/public/<uuid>.webp :
 // noms validés par regex (aucune traversée de répertoire), les pièces justificatives (dossier privé) sont inaccessibles.
 publicRouter.get("/images/:universiteId/:fichier", (req, res) => {

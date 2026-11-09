@@ -23,6 +23,9 @@ payer() { # $1 jeton, $2 corps JSON de la cible, $3 SUCCESS|FAILED|MAUVAIS_MONTA
   j "$API/paiements/$id" -H "Authorization: Bearer $1" | jq -r .statut
 }
 
+A=$(curl -s "$API/public/universites")
+ok "Annuaire : $(echo "$A" | jq -r '"\(.total) universités, \(.indicateurs.concoursOuverts) concours ouverts"') ; recherche « informatique » → $(curl -s "$API/public/universites?q=informatique" | jq -r '[.universites[].sigle]|join(",")') ; type invalide → $(curl -s "$API/public/universites?type=X" | jq -r .code)"
+
 V=$(curl -s $API/public/u/eni); CONCOURS=$(echo "$V" | jq -r '.concours[0].id')
 ok "UC06 vitrine : $(echo "$V" | jq -r .universite.nom) — $(echo "$V" | jq '.concours|length') concours ouverts"
 

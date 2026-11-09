@@ -9,6 +9,7 @@ Rôles : `SUPER_ADMIN`, `ADMIN_UNIV`, `SCOLARITE`, `COMMUNICATION`, `CANDIDAT`, 
 ## Public (sans connexion)
 | Méthode | Route | Rôle |
 |---|---|---|
+| GET | `/public/universites?q&type&statut&page` | Annuaire (page d'accueil) des universités ACTIVES, 6 par page. `q` : nom, sigle ou mention (sans tenir compte des accents) ; `type` : `PUBLIQUE \| PRIVEE` ; `statut=ouverts` : seulement celles qui ont un concours ouvert. → `{ universites[{ slug, sigle, nom, type, adresse, logoUrl, presentation, concoursOuverts, fraisMin, prochaineCloture, mentions[] }], total, page, pages, parPage, indicateurs{ universites, publiques, privees, concoursOuverts }, mentions[] }` |
 | GET | `/public/u/:slug` | Vitrine : `{ universite (avec historique, anneeFondation, adresse, siteWeb), formations[] (mention, mentionDescription, parcours, description), concours[], publications[], faq[] }` |
 | GET | `/public/u/:slug/concours/:id` | Détail d'un concours, avec `inscriptionsOuvertes: boolean` |
 | GET | `/public/u/:slug/parcours/:id` | Page parcours : `description, debouches, conditionsAdmission, mention, mentionDescription, concours[]` |

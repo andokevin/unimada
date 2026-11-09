@@ -3,7 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import type { Role } from "./api/types";
 import { Chargement } from "./composants/Chargement";
 import { MiseEnPageBackOffice } from "./composants/MiseEnPageBackOffice";
-import { MiseEnPagePublique } from "./composants/MiseEnPagePublique";
+import { Etroit, MiseEnPagePublique } from "./composants/MiseEnPagePublique";
 import { RouteProtegee } from "./composants/RouteProtegee";
 
 // Chaque page est chargée à la demande : le premier écran reste léger en 3G.
@@ -70,25 +70,25 @@ export default function App() {
         <Route path="/connexion" element={<PageConnexion />} />
         <Route element={<MiseEnPagePublique />}>
           <Route path="/" element={<PageAccueil />} />
-          <Route path="/verifier/:code?" element={<PageVerifier />} />
-          <Route path="/paiement/retour" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]}><PageRetourPaiement /></RouteProtegee>} />
+          <Route path="/verifier/:code?" element={<Etroit><PageVerifier /></Etroit>} />
+          <Route path="/paiement/retour" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]}><Etroit><PageRetourPaiement /></Etroit></RouteProtegee>} />
         </Route>
         <Route path="/u/:slug" element={<MiseEnPagePublique />}>
-          <Route index element={<PageVitrine />} />
-          <Route path="parcours/:id" element={<PageParcours />} />
-          <Route path="publications/:id" element={<PagePublication />} />
-          <Route path="concours/:id" element={<PageConcours />} />
+          <Route index element={<Etroit><PageVitrine /></Etroit>} />
+          <Route path="parcours/:id" element={<Etroit><PageParcours /></Etroit>} />
+          <Route path="publications/:id" element={<Etroit><PagePublication /></Etroit>} />
+          <Route path="concours/:id" element={<Etroit><PageConcours /></Etroit>} />
           <Route path="*" element={<PageIntrouvable />} />
         </Route>
 
         {/* Espace candidat / étudiant */}
         <Route path="/espace" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]} />}>
           <Route element={<MiseEnPagePublique />}>
-            <Route index element={<PageEspace />} />
-            <Route path="candidatures/:cid/inscription" element={<PageFormulaireInscription />} />
-            <Route path="inscriptions/:id" element={<PageInscription />} />
-            <Route path="inscriptions/:id/fiche" element={<PageFicheImprimable />} />
-            <Route path="documents/:id" element={<PageDocument />} />
+            <Route index element={<Etroit><PageEspace /></Etroit>} />
+            <Route path="candidatures/:cid/inscription" element={<Etroit><PageFormulaireInscription /></Etroit>} />
+            <Route path="inscriptions/:id" element={<Etroit><PageInscription /></Etroit>} />
+            <Route path="inscriptions/:id/fiche" element={<Etroit><PageFicheImprimable /></Etroit>} />
+            <Route path="documents/:id" element={<Etroit><PageDocument /></Etroit>} />
             <Route path="*" element={<PageIntrouvable />} />
           </Route>
         </Route>
