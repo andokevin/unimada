@@ -9,7 +9,13 @@
   .tnum { font-variant-numeric: tabular-nums; }
 }
 
+/* Impression des documents officiels sur A4 : seule la feuille est imprimée, sans fond ni bordure d'écran. */
+@page { size: A4; margin: 12mm; }
 @media print {
   .no-print { display: none !important; }
-  body { background: #fff; }
+  html, body { background: #fff !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .feuille-a4 { border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+  .feuille-a4 * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .saut-eviter { break-inside: avoid; }
 }

@@ -15,6 +15,11 @@ const PagePublication = lazy(() => import("./pages/public/PagePublication"));
 const PageVerifier = lazy(() => import("./pages/public/PageVerifier"));
 const PageConcours = lazy(() => import("./pages/public/PageConcours"));
 const PageRetourPaiement = lazy(() => import("./pages/public/PageRetourPaiement"));
+const PageEspace = lazy(() => import("./pages/espace/PageEspace"));
+const PageFormulaireInscription = lazy(() => import("./pages/espace/PageFormulaireInscription"));
+const PageInscription = lazy(() => import("./pages/espace/PageInscription"));
+const PageFicheImprimable = lazy(() => import("./pages/espace/PageFicheImprimable"));
+const PageDocument = lazy(() => import("./pages/espace/PageDocument"));
 const PageAVenir = lazy(() => import("./pages/PageAVenir"));
 const PageIntrouvable = lazy(() => import("./pages/PageIntrouvable"));
 
@@ -56,8 +61,15 @@ export default function App() {
         </Route>
 
         {/* Espace candidat / étudiant */}
-        <Route path="/espace/*" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]} />}>
-          <Route path="*" element={<PageAVenir />} />
+        <Route path="/espace" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]} />}>
+          <Route element={<MiseEnPagePublique />}>
+            <Route index element={<PageEspace />} />
+            <Route path="candidatures/:cid/inscription" element={<PageFormulaireInscription />} />
+            <Route path="inscriptions/:id" element={<PageInscription />} />
+            <Route path="inscriptions/:id/fiche" element={<PageFicheImprimable />} />
+            <Route path="documents/:id" element={<PageDocument />} />
+            <Route path="*" element={<PageIntrouvable />} />
+          </Route>
         </Route>
 
         {/* Back-office */}
