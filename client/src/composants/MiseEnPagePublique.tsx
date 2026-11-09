@@ -9,9 +9,11 @@ import { Logo } from "./Logo";
 
 /** Gabarit des pages publiques : en-tête fixe, contenu centré (768px max), barre de navigation basse sur mobile. */
 export function MiseEnPagePublique() {
-  const { slug } = useParams();
+  const params = useParams();
+  const { utilisateur, universite } = useAuth();
+  // Dans l'espace candidat, l'« accueil » est la vitrine de son université.
+  const slug = params.slug ?? (utilisateur && ["CANDIDAT", "ETUDIANT"].includes(utilisateur.role) ? universite?.slug : undefined);
   const { data } = useVitrine(slug);
-  const { utilisateur } = useAuth();
   const espace = utilisateur ? accueilDuRole(utilisateur.role) : "/connexion";
   const accueil = slug ? `/u/${slug}` : "/";
 

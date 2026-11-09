@@ -207,6 +207,106 @@ export interface EtatPaiement {
   inscriptionId: string | null;
 }
 
+// ---------- Espace candidat / étudiant ----------
+export interface CandidatureEspace {
+  id: string;
+  numeroDossier: string;
+  statut: StatutCandidature;
+  rang: number | null;
+  motifRejet: string | null;
+  deposeLe: string;
+  concoursId: string;
+  concours: string;
+  statutConcours: StatutConcours;
+  fraisConcours: number;
+  fraisInscription: number;
+  dateEpreuve: string;
+}
+
+export interface Inscription {
+  id: string;
+  universiteId: string;
+  candidatureId: string;
+  etudiantId: string;
+  parcoursId: string;
+  niveau: Niveau;
+  anneeUniversitaire: string;
+  matricule: string | null;
+  sexe: "M" | "F";
+  lieuNaissance: string;
+  nationalite: string;
+  nomPere: string | null;
+  nomMere: string | null;
+  etablissementOrigine: string;
+  adresse: string;
+  contactUrgence: string;
+  statut: "EN_ATTENTE_PAIEMENT" | "VALIDEE" | "ANNULEE";
+  creeLe: string;
+  valideeLe: string | null;
+}
+
+export interface InscriptionEspace extends Inscription {
+  parcours: string;
+}
+
+export interface PaiementEspace {
+  id: string;
+  objet: "FRAIS_CONCOURS" | "FRAIS_INSCRIPTION";
+  montant: number;
+  statut: StatutPaiement;
+  methode: string | null;
+  creeLe: string;
+  confirmeLe: string | null;
+}
+
+export interface DocumentEspace {
+  id: string;
+  type: "RECU" | "CERTIFICAT_SCOLARITE";
+  numero: string;
+  codeVerification: string;
+  paiementId: string | null;
+  inscriptionId: string | null;
+  emisLe: string;
+}
+
+export interface Dossier {
+  utilisateur: Utilisateur;
+  universite: { nom: string; sigle: string; slug: string } | null;
+  candidatures: CandidatureEspace[];
+  inscriptions: InscriptionEspace[];
+  paiements: PaiementEspace[];
+  documents: DocumentEspace[];
+  pieces: PieceJustificative[];
+  publications: Publication[];
+}
+
+export interface DocumentDetail extends DocumentEspace {
+  titulaire: { nom: string; prenom: string; dateNaissance: string | null };
+  universite: string;
+  sigle: string;
+  paiement: { montant: number; objet: PaiementEspace["objet"]; methode: string | null; confirmeLe: string | null; reference: string | null } | null;
+  inscription: { matricule: string | null; niveau: Niveau; anneeUniversitaire: string; parcours: string } | null;
+}
+
+export interface FicheInscriptionDonnees extends Inscription {
+  parcours: string;
+  universite: string;
+  sigle: string;
+  etudiant: Utilisateur;
+}
+
+export interface SaisieFicheInscription {
+  candidatureId: string;
+  sexe: "M" | "F";
+  lieuNaissance: string;
+  nationalite: string;
+  nomPere?: string;
+  nomMere?: string;
+  etablissementOrigine: string;
+  adresse: string;
+  contactUrgence: string;
+}
+
 export interface DocumentVerifie {
   type: "RECU" | "CERTIFICAT_SCOLARITE";
   numero: string;
