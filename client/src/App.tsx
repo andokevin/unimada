@@ -14,6 +14,7 @@ const PageParcours = lazy(() => import("./pages/public/PageParcours"));
 const PagePublication = lazy(() => import("./pages/public/PagePublication"));
 const PageVerifier = lazy(() => import("./pages/public/PageVerifier"));
 const PageConcours = lazy(() => import("./pages/public/PageConcours"));
+const PageRetourPaiement = lazy(() => import("./pages/public/PageRetourPaiement"));
 const PageAVenir = lazy(() => import("./pages/PageAVenir"));
 const PageIntrouvable = lazy(() => import("./pages/PageIntrouvable"));
 
@@ -44,7 +45,7 @@ export default function App() {
         <Route element={<MiseEnPagePublique />}>
           <Route path="/" element={<PageAccueil />} />
           <Route path="/verifier/:code?" element={<PageVerifier />} />
-          <Route path="/paiement/retour" element={<PageAVenir />} />
+          <Route path="/paiement/retour" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]}><PageRetourPaiement /></RouteProtegee>} />
         </Route>
         <Route path="/u/:slug" element={<MiseEnPagePublique />}>
           <Route index element={<PageVitrine />} />
