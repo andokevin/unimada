@@ -77,7 +77,7 @@ export default function App() {
           <Route index element={<PageVitrine />} />
           <Route path="parcours/:id" element={<PageParcours />} />
           <Route path="publications/:id" element={<Etroit><PagePublication /></Etroit>} />
-          <Route path="concours/:id" element={<Etroit><PageConcours /></Etroit>} />
+          <Route path="concours/:id" element={<PageConcours />} />
           <Route path="*" element={<PageIntrouvable />} />
         </Route>
 

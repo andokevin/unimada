@@ -79,14 +79,14 @@ function LignePiece({ type, piece, cible, modifiable }: { type: TypePiece; piece
   const bordure = !piece ? "border-danger-bord" : piece.statut === "REFUSEE" ? "border-danger" : piece.statut === "VALIDEE" ? "border-succes-bord" : "border-bordure";
 
   return (
-    <li className={`bg-white rounded-lg border ${bordure} p-3 flex flex-col gap-2`}>
+    <li className={`bg-surface-lowest rounded-lg border ${bordure} p-3 flex flex-col gap-2`}>
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2 min-w-0">
-          <Icone nom="document" className="text-primary mt-0.5" />
+          <Icone nom="document" className="text-secondary mt-0.5" />
           <div className="min-w-0">
             <p className="text-label-lg text-on-surface">{LIBELLES_PIECES[type]} <span className="text-danger">*</span></p>
             {piece && (
-              <button type="button" onClick={voir} className="text-body-sm text-primary underline truncate max-w-full text-left">
+              <button type="button" onClick={voir} className="text-body-sm text-secondary underline truncate max-w-full text-left">
                 {piece.nomFichier} · {formaterTaille(piece.taille)}
               </button>
             )}
@@ -105,7 +105,7 @@ function LignePiece({ type, piece, cible, modifiable }: { type: TypePiece; piece
       {envoi && (
         <div className="flex items-center gap-2" aria-live="polite">
           <div className="flex-1 h-2 bg-surface-highest rounded-full overflow-hidden" role="progressbar" aria-valuenow={progression} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full bg-primary transition-all" style={{ width: `${progression}%` }} />
+            <div className="h-full bg-secondary transition-all" style={{ width: `${progression}%` }} />
           </div>
           <span className="text-label-md tnum w-10 text-right">{progression}%</span>
         </div>

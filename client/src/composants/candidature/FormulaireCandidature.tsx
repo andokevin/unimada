@@ -113,11 +113,11 @@ export function FormulaireCandidature({ slug, concoursId, frais, onDepose }: Pro
         <form onSubmit={soumettre} className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <TitreEtape icone="diplome" titre="2. Baccalauréat & compte" />
-            <button type="button" onClick={() => allerEtape(1)} className="text-label-md text-primary min-h-[44px] px-1">Modifier l'étape 1</button>
+            <button type="button" onClick={() => allerEtape(1)} className="text-label-md text-secondary min-h-[44px] px-1">Modifier l'étape 1</button>
           </div>
           {erreur && (
             <Alerte type="erreur" action={erreur.compteExistant && (
-              <Link to="/connexion" state={{ depuis: `/u/${slug}/concours/${concoursId}` }} className="text-label-lg text-primary underline">Se connecter</Link>
+              <Link to="/connexion" state={{ depuis: `/u/${slug}/concours/${concoursId}` }} className="text-label-lg text-secondary underline">Se connecter</Link>
             )}>
               {erreur.message}
             </Alerte>
@@ -127,7 +127,7 @@ export function FormulaireCandidature({ slug, concoursId, frais, onDepose }: Pro
             <Select label="Année d'obtention" required options={ANNEES} value={d.anneeBac} onChange={maj("anneeBac")} />
           </div>
           <div className="bg-surface-container rounded-xl p-4 flex flex-col gap-3">
-            <p className="flex items-center gap-2 text-label-lg"><Icone nom="cadenas" className="text-primary" /> Identifiants de « Mon espace »</p>
+            <p className="flex items-center gap-2 text-label-lg"><Icone nom="cadenas" className="text-secondary" /> Identifiants de « Mon espace »</p>
             <p className="text-body-sm text-on-surface-variant">
               Ce mot de passe vous permettra de suivre votre dossier, de payer et de consulter vos résultats.
               Si vous avez déjà un compte, saisissez son mot de passe.
@@ -135,8 +135,8 @@ export function FormulaireCandidature({ slug, concoursId, frais, onDepose }: Pro
             <Champ label="Mot de passe" type="password" required minLength={8} autoComplete="new-password" value={mdp.motDePasse} onChange={(e) => setMdp((v) => ({ ...v, motDePasse: e.target.value }))} aide="8 caractères minimum" />
             <Champ label="Confirmer le mot de passe" type="password" required minLength={8} autoComplete="new-password" value={mdp.confirmation} onChange={(e) => setMdp((v) => ({ ...v, confirmation: e.target.value }))} />
           </div>
-          <label className="flex items-start gap-3 bg-white border border-bordure rounded-lg p-3 cursor-pointer">
-            <input type="checkbox" required checked={honneur} onChange={(e) => setHonneur(e.target.checked)} className="mt-0.5 w-5 h-5 accent-primary shrink-0" />
+          <label className="flex items-start gap-3 bg-surface-lowest border border-bordure rounded-lg p-3 cursor-pointer">
+            <input type="checkbox" required checked={honneur} onChange={(e) => setHonneur(e.target.checked)} className="mt-0.5 w-5 h-5 accent-secondary shrink-0" />
             <span className="text-body-sm">Je certifie sur l'honneur l'exactitude des informations fournies. Toute fausse déclaration annule la candidature.</span>
           </label>
           <Bouton type="submit" taille="lg" pleineLargeur icone="coche" chargement={envoi}>Valider ma candidature</Bouton>
@@ -152,7 +152,7 @@ export function FormulaireCandidature({ slug, concoursId, frais, onDepose }: Pro
 function TitreEtape({ icone, titre }: { icone: "personne" | "diplome"; titre: string }) {
   return (
     <h2 className="flex items-center gap-2 text-headline-sm text-on-surface">
-      <Icone nom={icone} className="text-primary" /> {titre}
+      <Icone nom={icone} className="text-secondary" /> {titre}
     </h2>
   );
 }
@@ -168,12 +168,12 @@ export function Etapes({ etape, onClic }: { etape: number; onClic?: (n: 1 | 2) =
           const fait = it.n < etape;
           return (
             <button key={it.n} type="button" onClick={() => onClic?.(it.n)}
-              className={`flex items-center gap-2 p-2 rounded-lg text-left min-h-[44px] ${actif ? "bg-white text-primary shadow-carte" : fait ? "text-succes" : "text-on-surface-variant"}`}>
-              <span className={`w-7 h-7 rounded-full flex items-center justify-center text-label-md shrink-0 ${actif ? "bg-primary text-white" : fait ? "bg-succes text-white" : "bg-surface-highest"}`}>
+              className={`flex items-center gap-2 p-2 rounded-lg text-left min-h-[44px] ${actif ? "bg-surface-lowest text-secondary shadow-carte" : fait ? "text-succes" : "text-on-surface-variant"}`}>
+              <span className={`w-7 h-7 rounded-full flex items-center justify-center text-label-md shrink-0 ${actif ? "bg-secondary text-white" : fait ? "bg-succes text-white" : "bg-surface-highest"}`}>
                 {fait ? <Icone nom="coche" taille={16} /> : it.n}
               </span>
               <span className="min-w-0">
-                <span className="block text-label-sm uppercase tracking-wider text-outline">Étape {it.n}</span>
+                <span className="block text-label-sm uppercase tracking-wider text-outline">Partie {it.n}</span>
                 <span className="block text-label-md truncate">{it.titre}</span>
               </span>
             </button>
@@ -181,7 +181,7 @@ export function Etapes({ etape, onClic }: { etape: number; onClic?: (n: 1 | 2) =
         })}
       </div>
       <div className="w-full bg-surface-highest h-1.5 rounded-full mt-2 overflow-hidden">
-        <div className="bg-primary h-full transition-all" style={{ width: etape >= 2 ? "100%" : "50%" }} />
+        <div className="bg-secondary h-full transition-all" style={{ width: etape >= 2 ? "100%" : "50%" }} />
       </div>
     </div>
   );

@@ -29,7 +29,7 @@ export function EnveloppeChamp({ id, label, requis, aide, erreur, children, clas
       {erreur ? (
         <span id={`${id}-erreur`} className="text-body-sm text-danger">{erreur}</span>
       ) : aide ? (
-        <span className="text-body-sm text-slate-500">{aide}</span>
+        <span className="text-body-sm text-on-surface-variant">{aide}</span>
       ) : null}
     </div>
   );
@@ -67,7 +67,7 @@ export const Champ = forwardRef<HTMLInputElement, PropsChamp>(function Champ(
           <button
             type="button"
             onClick={() => setVisible((v) => !v)}
-            className="absolute right-1 w-11 h-11 flex items-center justify-center text-slate-500 hover:text-slate-900"
+            className="absolute right-1 w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface"
             aria-label={visible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
           >
             <Icone nom={visible ? "oeilBarre" : "oeil"} taille={18} />
