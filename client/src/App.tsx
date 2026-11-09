@@ -25,20 +25,34 @@ const PageIntrouvable = lazy(() => import("./pages/PageIntrouvable"));
 
 const PERSONNEL: Role[] = ["SUPER_ADMIN", "ADMIN_UNIV", "SCOLARITE", "COMMUNICATION"];
 
+const PageTableauDeBord = lazy(() => import("./pages/admin/PageTableauDeBord"));
+const PageListeConcours = lazy(() => import("./pages/admin/PageListeConcours"));
+const PageFormulaireConcours = lazy(() => import("./pages/admin/PageFormulaireConcours"));
+const PageCandidaturesConcours = lazy(() => import("./pages/admin/PageCandidaturesConcours"));
+const PageListeCandidats = lazy(() => import("./pages/admin/PageListeCandidats"));
+const PageListeEtudiants = lazy(() => import("./pages/admin/PageListeEtudiants"));
+const PagePaiements = lazy(() => import("./pages/admin/PagePaiements"));
+
+const SCOLARITE: Role[] = ["SCOLARITE"];
+const COMMUNICATION: Role[] = ["COMMUNICATION"];
+
 /** Routes du back-office et rôles autorisés (ADMIN_UNIV hérite de SCOLARITE et COMMUNICATION). */
-const ROUTES_ADMIN: { chemin: string | null; roles: Role[] }[] = [
-  { chemin: null, roles: ["SCOLARITE"] }, // tableau de bord
-  { chemin: "concours/*", roles: ["SCOLARITE"] },
-  { chemin: "candidats", roles: ["SCOLARITE"] },
-  { chemin: "etudiants", roles: ["SCOLARITE"] },
-  { chemin: "paiements", roles: ["SCOLARITE"] },
-  { chemin: "publications", roles: ["COMMUNICATION"] },
-  { chemin: "faq", roles: ["COMMUNICATION"] },
-  { chemin: "questions", roles: ["COMMUNICATION"] },
-  { chemin: "emails", roles: ["COMMUNICATION", "SCOLARITE"] },
-  { chemin: "parametres", roles: ["ADMIN_UNIV"] },
-  { chemin: "personnel", roles: ["ADMIN_UNIV"] },
-  { chemin: "universites", roles: ["SUPER_ADMIN"] },
+const ROUTES_ADMIN: { chemin: string | null; roles: Role[]; page: JSX.Element }[] = [
+  { chemin: null, roles: SCOLARITE, page: <PageTableauDeBord /> },
+  { chemin: "concours", roles: SCOLARITE, page: <PageListeConcours /> },
+  { chemin: "concours/nouveau", roles: SCOLARITE, page: <PageFormulaireConcours /> },
+  { chemin: "concours/:id/modifier", roles: SCOLARITE, page: <PageFormulaireConcours /> },
+  { chemin: "concours/:id", roles: SCOLARITE, page: <PageCandidaturesConcours /> },
+  { chemin: "candidats", roles: SCOLARITE, page: <PageListeCandidats /> },
+  { chemin: "etudiants", roles: SCOLARITE, page: <PageListeEtudiants /> },
+  { chemin: "paiements", roles: SCOLARITE, page: <PagePaiements /> },
+  { chemin: "publications", roles: COMMUNICATION, page: <PageAVenir /> },
+  { chemin: "faq", roles: COMMUNICATION, page: <PageAVenir /> },
+  { chemin: "questions", roles: COMMUNICATION, page: <PageAVenir /> },
+  { chemin: "emails", roles: ["COMMUNICATION", "SCOLARITE"], page: <PageAVenir /> },
+  { chemin: "parametres", roles: ["ADMIN_UNIV"], page: <PageAVenir /> },
+  { chemin: "personnel", roles: ["ADMIN_UNIV"], page: <PageAVenir /> },
+  { chemin: "universites", roles: ["SUPER_ADMIN"], page: <PageAVenir /> },
 ];
 
 export default function App() {
@@ -75,9 +89,9 @@ export default function App() {
         {/* Back-office */}
         <Route path="/admin" element={<RouteProtegee roles={PERSONNEL} />}>
           <Route element={<MiseEnPageBackOffice />}>
-            {ROUTES_ADMIN.map(({ chemin, roles }) => (
+            {ROUTES_ADMIN.map(({ chemin, roles, page }) => (
               <Route key={chemin ?? "index"} element={<RouteProtegee roles={roles} />}>
-                {chemin === null ? <Route index element={<PageAVenir />} /> : <Route path={chemin} element={<PageAVenir />} />}
+                {chemin === null ? <Route index element={page} /> : <Route path={chemin} element={page} />}
               </Route>
             ))}
             <Route path="*" element={<PageIntrouvable />} />
