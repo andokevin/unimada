@@ -1,5 +1,5 @@
 // UC21 Déposer des pièces justificatives (candidature et inscription) + contrôle par la scolarité (UC10)
-import { mkdir, rename, unlink } from "node:fs/promises";
+import { copyFile, mkdir, rename, unlink } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { and, asc, eq } from "drizzle-orm";
@@ -17,6 +17,18 @@ export const TYPES_MIME = ["application/pdf", "image/jpeg", "image/png"];
 export const TAILLE_MAX = 5 * 1024 * 1024;
 
 type Fichier = { path: string; originalname: string; mimetype: string; size: number };
+
+// rename() échoue (EXDEV) quand le dossier temporaire et uploads/ sont sur des disques différents (ex. WSL) :
+// on copie alors le fichier puis on supprime l'original.
+async function deplacer(source: string, destination: string) {
+  try {
+    await rename(source, destination);
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== "EXDEV") throw e;
+    await copyFile(source, destination);
+    await unlink(source);
+  }
+}
 
 // Le dossier (candidature OU inscription) doit appartenir à l'utilisateur et être encore modifiable
 async function dossierModifiable(session: Session, cible: { candidatureId?: string; inscriptionId?: string }, type: TypePiece) {
@@ -45,7 +57,7 @@ export async function deposer(session: Session, cible: { candidatureId?: string;
     const dossier = path.resolve(env.UPLOAD_DIR, universiteId);
     await mkdir(dossier, { recursive: true });
     const destination = path.join(dossier, `${randomUUID()}${path.extname(f.originalname).toLowerCase()}`);
-    await rename(f.path, destination);
+    await deplacer(f.path, destination);
     // Une pièce du même type remplace l'ancienne (on garde un seul exemplaire par type et par dossier)
     const filtre = d.candidatureId ? eq(piecesJustificatives.candidatureId, d.candidatureId) : eq(piecesJustificatives.inscriptionId, d.inscriptionId!);
     const anciennes = await db.delete(piecesJustificatives).where(and(filtre, eq(piecesJustificatives.type, type))).returning();
