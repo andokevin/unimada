@@ -3,6 +3,7 @@ import { z } from "zod";
 import { authentifier, autoriser, sessionDe, universiteDe } from "../../middlewares/auth.js";
 import { tenantDuJeton } from "../../middlewares/tenant.js";
 import { asyncH } from "../../middlewares/erreurs.js";
+import { fichierRecu, recevoirImage } from "../../lib/images.js";
 import * as s from "./communication.service.js";
 
 export const communicationRouter = Router();
@@ -27,6 +28,11 @@ communicationRouter.delete("/publications/:id", COM, asyncH(async (req, res) => 
   await s.supprimerPublication(universiteDe(req), req.params.id);
   res.status(204).end();
 }));
+// Photo de la publication (multipart, champ « image » : JPEG, PNG ou WebP ≤ 3 Mo → WebP 1200 px)
+communicationRouter.post("/publications/:id/image", COM, recevoirImage, asyncH(async (req, res) =>
+  res.json(await s.definirImagePublication(universiteDe(req), req.params.id, fichierRecu(req)))));
+communicationRouter.delete("/publications/:id/image", COM, asyncH(async (req, res) =>
+  res.json(await s.retirerImagePublication(universiteDe(req), req.params.id))));
 
 // UC18 — FAQ
 const faqSchema = z.object({ question: z.string().min(5).max(255), reponse: z.string().min(2), ordre: z.coerce.number().int().optional(), publiee: z.boolean().optional() });

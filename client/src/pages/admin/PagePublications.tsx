@@ -10,7 +10,9 @@ import { Carte } from "../../composants/Carte";
 import { Chargement, ErreurChargement, EtatVide } from "../../composants/Chargement";
 import { Icone } from "../../composants/Icone";
 import { EnTetePage } from "../../composants/MiseEnPageBackOffice";
-import { Confirmation } from "../../composants/Modale";
+import { Confirmation, Modale } from "../../composants/Modale";
+import { ChampPhoto } from "../../composants/ChampPhoto";
+import { envoyerImagePublication, retirerImagePublication } from "../../api/images";
 import { FormulairePublication } from "../../composants/communication/FormulairePublication";
 import { formaterDate, libelleNiveau, libelleTypePublication } from "../../utils/format";
 
@@ -26,6 +28,7 @@ export default function PagePublications() {
   const client = useQueryClient();
   const [nouvelle, setNouvelle] = useState(false);
   const [aSupprimer, setASupprimer] = useState<Publication | null>(null);
+  const [photoDe, setPhotoDe] = useState<Publication | null>(null);
   const [enCours, setEnCours] = useState<string | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const rafraichir = () => client.invalidateQueries({ queryKey: ["com", "publications"] });
@@ -52,6 +55,7 @@ export default function PagePublications() {
             return (
               <Carte key={p.id}>
                 <div className="flex flex-col gap-2">
+                  {p.imageUrl && <img src={p.imageUrl} alt={p.titre} loading="lazy" width={600} height={300} className="w-full max-w-sm aspect-[2/1] object-cover rounded-lg border border-bordure" />}
                   <div className="flex flex-wrap items-center gap-2">
                     <BadgeStatut statut={p.statut} />
                     {p.epinglee && <span className="inline-flex items-center gap-1 text-label-md text-alerte"><Icone nom="epingle" taille={14} />Épinglée</span>}
@@ -75,6 +79,7 @@ export default function PagePublications() {
                         <Bouton taille="sm" variante="secondaire" disabled={charge} onClick={() => agir(p, () => depublierPublication(p.id))}>Dépublier</Bouton>
                       </>
                     )}
+                    {!auto && <Bouton taille="sm" variante="secondaire" icone="televerser" disabled={charge} onClick={() => setPhotoDe(p)}>Photo</Bouton>}
                     {!auto && <Bouton taille="sm" variante="danger" disabled={charge} onClick={() => setASupprimer(p)}>Supprimer</Bouton>}
                   </div>
                   {auto && <p className="text-body-sm text-slate-500">Page de résultats générée automatiquement à la publication des résultats du concours.</p>}
@@ -85,6 +90,23 @@ export default function PagePublications() {
         </div>
       )}
       {nouvelle && <FormulairePublication onFermer={() => setNouvelle(false)} onCree={rafraichir} />}
+      {photoDe && (
+        <Modale titre={`Photo — ${photoDe.titre}`} onFermer={() => setPhotoDe(null)} pied={<Bouton onClick={() => setPhotoDe(null)}>Terminé</Bouton>}>
+          <ChampPhoto
+            imageActuelle={photoDe.imageUrl}
+            envoyer={async (f, onProgress) => {
+              const r = await envoyerImagePublication(photoDe.id, f, onProgress);
+              setPhotoDe({ ...photoDe, imageUrl: r.imageUrl });
+              await rafraichir();
+            }}
+            retirer={async () => {
+              await retirerImagePublication(photoDe.id);
+              setPhotoDe({ ...photoDe, imageUrl: null });
+              await rafraichir();
+            }}
+          />
+        </Modale>
+      )}
       {aSupprimer && (
         <Confirmation titre="Supprimer la publication" libelle="Supprimer" variante="danger"
           message={<>« {aSupprimer.titre} » sera définitivement supprimée.</>}

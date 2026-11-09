@@ -4,12 +4,29 @@ import { z } from "zod";
 import { asyncH } from "../../middlewares/erreurs.js";
 import { tenantDuSlug, tenantSysteme } from "../../middlewares/tenant.js";
 import * as s from "./public.service.js";
+import { cheminImagePublique } from "../../lib/images.js";
 
 export const publicRouter = Router();
 const univ = (req: Request) => req.universite!; // fixée par tenantDuSlug
 
 // UC13 — un document se vérifie par son code secret, sans connaître l'université : contexte système
 publicRouter.get("/verifier/:code", tenantSysteme, asyncH(async (req, res) => res.json(await s.verifierDocument(req.params.code))));
+
+// Photos publiques (publications, parcours). Ne sert QUE {UPLOAD_DIR}/<universiteId>/public/<uuid>.webp :
+// noms validés par regex (aucune traversée de répertoire), les pièces justificatives (dossier privé) sont inaccessibles.
+publicRouter.get("/images/:universiteId/:fichier", (req, res) => {
+  const chemin = cheminImagePublique(req.params.universiteId, req.params.fichier);
+  const introuvable = () => res.status(404).json({ code: "INTROUVABLE", message: "Image introuvable" });
+  if (!chemin) return introuvable();
+  res.sendFile(chemin, {
+    dotfiles: "deny",
+    headers: {
+      "Content-Type": "image/webp",
+      "Cache-Control": "public, max-age=31536000, immutable", // le nom (uuid) change à chaque nouvelle image
+      "Cross-Origin-Resource-Policy": "cross-origin", // affichable même si le front est sur un autre domaine
+    },
+  }, (err) => { if (err && !res.headersSent) introuvable(); });
+});
 
 // Toutes les routes de la vitrine : le tenant est l'université du slug (multitenant)
 publicRouter.use("/u/:slug", tenantDuSlug);

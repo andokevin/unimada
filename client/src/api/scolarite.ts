@@ -79,8 +79,27 @@ export interface LigneEtudiant {
   parcours: string; niveau: Niveau; anneeUniversitaire: string; valideeLe: string;
 }
 
+export interface ParcoursStructure {
+  id: string;
+  mentionId: string;
+  code: string;
+  nom: string;
+  description: string;
+  debouches: string;
+  conditionsAdmission: string;
+  imageUrl: string | null;
+}
+
+export interface MentionStructure {
+  id: string;
+  code: string;
+  nom: string;
+  description: string;
+  parcours: ParcoursStructure[];
+}
+
 export interface Structure {
-  mentions: { id: string; code: string; nom: string; description: string; parcours: { id: string; code: string; nom: string; description: string; debouches: string; conditionsAdmission: string; mentionId: string }[] }[];
+  mentions: MentionStructure[];
 }
 
 export type Filtres = Record<string, string | undefined>;

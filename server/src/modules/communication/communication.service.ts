@@ -1,10 +1,12 @@
 // UC16 Publications · UC17 Emails groupés · UC18 FAQ · UC20 Réponses aux visiteurs
+import { unlink } from "node:fs/promises";
 import { and, asc, desc, eq } from "drizzle-orm";
 import {
   campagnesEmail, candidatures, concours, db, faqs, inscriptions, publications, questionsVisiteurs, universites, utilisateurs,
 } from "../../db/index.js";
 import { envoyerEmail, envoyerSansAttendre, gabarit } from "../../lib/brevo.js";
 import { Introuvable, RegleMetier } from "../../lib/erreurs.js";
+import { enregistrerImagePublique, supprimerImagePublique } from "../../lib/images.js";
 import { parcoursDeLUniversite } from "../administration/administration.service.js";
 
 type Niveau = "L1" | "L2" | "L3" | "M1" | "M2";
@@ -48,7 +50,38 @@ export async function changerPublication(universiteId: string, id: string, actio
 }
 
 export async function supprimerPublication(universiteId: string, id: string) {
-  await db.delete(publications).where(and(eq(publications.id, id), eq(publications.universiteId, universiteId)));
+  const [p] = await db.delete(publications).where(and(eq(publications.id, id), eq(publications.universiteId, universiteId))).returning();
+  await supprimerImagePublique(p?.imageUrl); // le fichier de la photo part avec la publication
+}
+
+// Photo d'une publication : téléversée, convertie en WebP ; remplace (et supprime) l'éventuelle photo précédente.
+async function publicationDe(universiteId: string, id: string) {
+  const p = await db.query.publications.findFirst({ where: and(eq(publications.id, id), eq(publications.universiteId, universiteId)) });
+  if (!p) throw Introuvable("Publication introuvable");
+  return p;
+}
+
+export async function definirImagePublication(universiteId: string, id: string, f: { path: string; mimetype: string; size: number }) {
+  let p;
+  try {
+    p = await publicationDe(universiteId, id);
+  } catch (err) {
+    await unlink(f.path).catch(() => undefined); // le fichier temporaire ne doit jamais rester
+    throw err;
+  }
+  const url = await enregistrerImagePublique(universiteId, f);
+  const [m] = await db.update(publications).set({ imageUrl: url })
+    .where(and(eq(publications.id, p.id), eq(publications.universiteId, universiteId))).returning();
+  await supprimerImagePublique(p.imageUrl);
+  return m;
+}
+
+export async function retirerImagePublication(universiteId: string, id: string) {
+  const p = await publicationDe(universiteId, id);
+  const [m] = await db.update(publications).set({ imageUrl: null })
+    .where(and(eq(publications.id, p.id), eq(publications.universiteId, universiteId))).returning();
+  await supprimerImagePublique(p.imageUrl);
+  return m;
 }
 
 // ---------- UC18 ----------

@@ -60,6 +60,7 @@ export interface FormationVitrine {
   description?: string;
   mention: string;
   mentionDescription?: string;
+  imageUrl?: string | null;
 }
 
 /** Concours tel que listé (vitrine ou page parcours). */
@@ -127,6 +128,7 @@ export interface ParcoursPublic {
   description: string;
   debouches: string;
   conditionsAdmission: string;
+  imageUrl?: string | null;
   mention: string;
   mentionDescription: string;
   concours: ConcoursResume[];

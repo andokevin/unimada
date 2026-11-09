@@ -1,7 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { messageErreur } from "../../api/client";
 import { creerPublication, publierPublication, useConcoursCiblables, type SaisiePublication } from "../../api/communication";
+import { envoyerImagePublication } from "../../api/images";
 import { useStructure } from "../../api/scolarite";
+import { ChampPhoto } from "../ChampPhoto";
 import type { Audience, Niveau } from "../../api/types";
 import { libelleNiveau } from "../../utils/format";
 import { Alerte } from "../Alerte";
@@ -28,6 +30,9 @@ export function useOptionsParcours() {
 export function FormulairePublication({ onFermer, onCree }: { onFermer: () => void; onCree: () => void }) {
   const [d, setD] = useState({ titre: "", contenu: "", imageUrl: "", type: "ACTUALITE", audience: "PUBLIC", parcoursId: "", niveau: "", concoursId: "" });
   const [epinglee, setEpinglee] = useState(false);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const creee = useRef<string | null>(null);
+  const [progression, setProgression] = useState<number | null>(null);
   const [envoi, setEnvoi] = useState<"brouillon" | "publier" | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const parcours = useOptionsParcours();
@@ -47,13 +52,21 @@ export function FormulairePublication({ onFermer, onCree }: { onFermer: () => vo
       concoursId: d.audience === "CANDIDATS" ? d.concoursId : undefined,
     };
     try {
-      const p = await creerPublication(saisie);
-      if (publier) await publierPublication(p.id, epinglee);
+      // Si la photo a échoué au premier essai, la publication existe déjà : on ne la recrée pas.
+      const id = creee.current ?? (await creerPublication(saisie)).id;
+      creee.current = id;
+      if (photo) {
+        setProgression(0);
+        await envoyerImagePublication(id, photo, setProgression);
+      }
+      if (publier) await publierPublication(id, epinglee);
       onCree();
       onFermer();
     } catch (err) {
-      setErreur(messageErreur(err));
+      setErreur(messageErreur(err) + (creee.current ? " La publication est enregistrée en brouillon : réessayez pour la photo." : ""));
+      if (creee.current) onCree();
       setEnvoi(null);
+      setProgression(null);
     }
   }
 
@@ -83,7 +96,13 @@ export function FormulairePublication({ onFermer, onCree }: { onFermer: () => vo
               aide={concours.partiel ? "Seuls les concours ouverts sont proposés pour votre rôle." : undefined} />
           </div>
         )}
-        <Champ label="Adresse d'une image (facultatif)" type="url" value={d.imageUrl} onChange={maj("imageUrl")} placeholder="https://…" aide="Préférez une image légère (moins de 200 Ko) : la vitrine est consultée en 3G." />
+        <ChampPhoto label="Photo (facultatif)" onFichier={setPhoto} progression={progression} />
+        {!photo && (
+          <details className="text-body-sm">
+            <summary className="cursor-pointer text-primary min-h-[44px] inline-flex items-center">Ou utiliser l'adresse d'une image externe</summary>
+            <Champ label="Adresse de l'image" type="url" value={d.imageUrl} onChange={maj("imageUrl")} placeholder="https://…" aide="Préférez une image légère : la vitrine est consultée en 3G." />
+          </details>
+        )}
         <label className="flex items-center gap-3 min-h-[44px]">
           <input type="checkbox" checked={epinglee} onChange={(e) => setEpinglee(e.target.checked)} className="w-5 h-5 accent-primary" />
           <span className="text-body-md">Épingler en tête (si publiée maintenant)</span>

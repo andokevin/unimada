@@ -36,6 +36,7 @@ const PagePublications = lazy(() => import("./pages/admin/PagePublications"));
 const PageFaq = lazy(() => import("./pages/admin/PageFaq"));
 const PageQuestions = lazy(() => import("./pages/admin/PageQuestions"));
 const PageEmails = lazy(() => import("./pages/admin/PageEmails"));
+const PageFormations = lazy(() => import("./pages/admin/PageFormations"));
 
 const SCOLARITE: Role[] = ["SCOLARITE"];
 const COMMUNICATION: Role[] = ["COMMUNICATION"];
@@ -54,6 +55,7 @@ const ROUTES_ADMIN: { chemin: string | null; roles: Role[]; page: JSX.Element }[
   { chemin: "faq", roles: COMMUNICATION, page: <PageFaq /> },
   { chemin: "questions", roles: COMMUNICATION, page: <PageQuestions /> },
   { chemin: "emails", roles: ["COMMUNICATION", "SCOLARITE"], page: <PageEmails /> },
+  { chemin: "formations", roles: ["ADMIN_UNIV"], page: <PageFormations /> },
   { chemin: "parametres", roles: ["ADMIN_UNIV"], page: <PageAVenir /> },
   { chemin: "personnel", roles: ["ADMIN_UNIV"], page: <PageAVenir /> },
   { chemin: "universites", roles: ["SUPER_ADMIN"], page: <PageAVenir /> },

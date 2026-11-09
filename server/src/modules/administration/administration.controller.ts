@@ -3,6 +3,7 @@ import { z } from "zod";
 import { authentifier, autoriser, universiteDe } from "../../middlewares/auth.js";
 import { tenantDuJeton } from "../../middlewares/tenant.js";
 import { asyncH } from "../../middlewares/erreurs.js";
+import { fichierRecu, recevoirImage } from "../../lib/images.js";
 import * as s from "./administration.service.js";
 
 export const adminRouter = Router();
@@ -56,6 +57,11 @@ adminRouter.delete("/parcours/:id", autoriser("ADMIN_UNIV"), asyncH(async (req, 
   await s.supprimerParcours(universiteDe(req), req.params.id);
   res.status(204).end();
 }));
+// Photo du parcours (multipart, champ « image » : JPEG, PNG ou WebP ≤ 3 Mo → WebP 1200 px)
+adminRouter.post("/parcours/:id/image", autoriser("ADMIN_UNIV"), recevoirImage, asyncH(async (req, res) =>
+  res.json(await s.definirImageParcours(universiteDe(req), req.params.id, fichierRecu(req)))));
+adminRouter.delete("/parcours/:id/image", autoriser("ADMIN_UNIV"), asyncH(async (req, res) =>
+  res.json(await s.retirerImageParcours(universiteDe(req), req.params.id))));
 
 // ---------- UC04 : personnel ----------
 adminRouter.get("/personnel", autoriser("ADMIN_UNIV"), asyncH(async (req, res) => res.json(await s.listerPersonnel(universiteDe(req)))));

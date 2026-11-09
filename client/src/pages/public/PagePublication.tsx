@@ -28,7 +28,7 @@ export default function PagePublication() {
         <span className="text-label-sm text-on-surface-variant">Publiée le {formaterDate(p.publieeLe ?? p.creeLe)}</span>
       </div>
       <h1 className="text-headline-lg text-on-surface">{p.titre}</h1>
-      {p.imageUrl && <img src={p.imageUrl} alt="" loading="lazy" className="w-full max-h-72 object-cover rounded-lg border border-bordure" />}
+      {p.imageUrl && <img src={p.imageUrl} alt={p.titre} loading="lazy" width={1200} height={600} className="w-full aspect-[2/1] object-cover rounded-lg border border-bordure bg-surface-low" />}
       <Bloc>
         <TexteMultiligne texte={p.contenu} className={`text-body-lg text-on-surface ${resultats ? "tnum" : ""}`} />
       </Bloc>

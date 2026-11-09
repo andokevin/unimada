@@ -163,15 +163,20 @@ function Formations({ slug, formations }: { slug: string; formations: FormationV
             <ul className="flex flex-col gap-2">
               {parcours.map((p) => (
                 <li key={p.id}>
-                  <Link to={`/u/${slug}/parcours/${p.id}`} className="flex items-start gap-3 p-3 rounded-lg bg-surface-low hover:bg-surface-container min-h-[44px]">
-                    <span className="w-10 h-10 rounded-full bg-white border border-bordure text-primary text-label-sm font-bold flex items-center justify-center shrink-0">
-                      {p.code.slice(0, 4)}
+                  <Link to={`/u/${slug}/parcours/${p.id}`} className="block rounded-lg bg-surface-low hover:bg-surface-container overflow-hidden">
+                    {p.imageUrl && (
+                      <img src={p.imageUrl} alt={p.parcours} loading="lazy" width={1200} height={600} className="w-full aspect-[2/1] object-cover bg-surface-container" />
+                    )}
+                    <span className="flex items-start gap-3 p-3 min-h-[44px]">
+                      <span className="w-10 h-10 rounded-full bg-white border border-bordure text-primary text-label-sm font-bold flex items-center justify-center shrink-0">
+                        {p.code.slice(0, 4)}
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-label-lg text-on-surface">{p.parcours}</span>
+                        {p.description && <span className="block text-body-sm text-on-surface-variant line-clamp-2">{p.description}</span>}
+                      </span>
+                      <Icone nom="flecheDroite" taille={18} className="text-slate-400 self-center" />
                     </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="block text-label-lg text-on-surface">{p.parcours}</span>
-                      {p.description && <span className="block text-body-sm text-on-surface-variant line-clamp-2">{p.description}</span>}
-                    </span>
-                    <Icone nom="flecheDroite" taille={18} className="text-slate-400 self-center" />
                   </Link>
                 </li>
               ))}
@@ -186,6 +191,10 @@ function Formations({ slug, formations }: { slug: string; formations: FormationV
 function CartePublication({ slug, p, miseEnAvant }: { slug: string; p: Publication; miseEnAvant?: boolean }) {
   return (
     <Bloc>
+      {p.imageUrl && (
+        <img src={p.imageUrl} alt={p.titre} loading="lazy" width={1200} height={600}
+          className="-mx-4 -mt-4 mb-3 w-[calc(100%+2rem)] max-w-none aspect-[2/1] object-cover rounded-t-xl bg-surface-low" />
+      )}
       <div className="flex flex-wrap items-center gap-2 mb-1">
         {miseEnAvant ? (
           <span className="bg-alerte-fond text-alerte px-2 py-0.5 rounded text-label-sm font-bold uppercase tracking-wider inline-flex items-center gap-1">

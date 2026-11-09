@@ -26,6 +26,7 @@ const MENU: EntreeMenu[] = [
   { vers: "/admin/questions", libelle: "Questions des visiteurs", icone: "question", roles: ["COMMUNICATION"], groupe: "Communication" },
   { vers: "/admin/emails", libelle: "Emails groupés", icone: "email", roles: ["COMMUNICATION", "SCOLARITE"], groupe: "Communication" },
   { vers: "/admin/parametres", libelle: "Paramètres université", icone: "parametres", roles: ["ADMIN_UNIV"], groupe: "Administration" },
+  { vers: "/admin/formations", libelle: "Mentions et parcours", icone: "diplome", roles: ["ADMIN_UNIV"], groupe: "Administration" },
   { vers: "/admin/personnel", libelle: "Personnel", icone: "personnes", roles: ["ADMIN_UNIV"], groupe: "Administration" },
   { vers: "/admin/universites", libelle: "Universités", icone: "batiment", roles: ["SUPER_ADMIN"], groupe: "Administration" },
 ];

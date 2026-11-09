@@ -19,7 +19,7 @@ const aujourdhui = () => new Date().toISOString().slice(0, 10);
 export async function vitrine(ref: UnivRef) {
   const u = (await db.query.universites.findFirst({ where: eq(universites.id, ref.id) }))!;
   const ms = await db.select({ mention: mentions.nom, mentionDescription: mentions.description, code: parcours.code,
-    parcours: parcours.nom, id: parcours.id, description: parcours.description })
+    parcours: parcours.nom, id: parcours.id, description: parcours.description, imageUrl: parcours.imageUrl })
     .from(parcours).innerJoin(mentions, eq(parcours.mentionId, mentions.id))
     .where(eq(mentions.universiteId, u.id)).orderBy(asc(mentions.nom), asc(parcours.nom));
   const ouverts = await db.select({

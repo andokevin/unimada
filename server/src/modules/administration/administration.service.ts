@@ -2,7 +2,9 @@
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { db, mentions, parcours, universites, utilisateurs, concours } from "../../db/index.js";
 import { envoyerSansAttendre, gabarit } from "../../lib/brevo.js";
+import { unlink } from "node:fs/promises";
 import { Conflit, estDoublon, Introuvable, RegleMetier } from "../../lib/erreurs.js";
+import { enregistrerImagePublique, supprimerImagePublique } from "../../lib/images.js";
 import { secretAleatoire } from "../../lib/securite.js";
 import { hacher, profilPublic } from "../auth/auth.service.js";
 import { env } from "../../config/env.js";
@@ -115,11 +117,38 @@ export async function supprimerParcours(universiteId: string, id: string) {
   const [utilise] = await db.select({ n: sql<number>`count(*)::int` }).from(concours).where(eq(concours.parcoursId, p.id));
   if (utilise.n > 0) throw RegleMetier("Ce parcours est utilisé par un concours : suppression impossible");
   await db.delete(parcours).where(eq(parcours.id, p.id));
+  await supprimerImagePublique(p.imageUrl);
+}
+
+// Photo d'un parcours (vitrine) : WebP redimensionné ; l'ancienne photo est supprimée.
+// La mise à jour filtre AUSSI par université (niveau 1) : le parcours doit appartenir à une mention de l'université.
+const duParcoursDeLUniversite = (universiteId: string, id: string) => and(eq(parcours.id, id),
+  inArray(parcours.mentionId, db.select({ id: mentions.id }).from(mentions).where(eq(mentions.universiteId, universiteId))));
+
+export async function definirImageParcours(universiteId: string, id: string, f: { path: string; mimetype: string; size: number }) {
+  let p;
+  try {
+    p = await parcoursDeLUniversite(universiteId, id);
+  } catch (err) {
+    await unlink(f.path).catch(() => undefined); // le fichier temporaire ne doit jamais rester
+    throw err;
+  }
+  const url = await enregistrerImagePublique(universiteId, f);
+  const [m] = await db.update(parcours).set({ imageUrl: url }).where(duParcoursDeLUniversite(universiteId, p.id)).returning();
+  await supprimerImagePublique(p.imageUrl);
+  return m;
+}
+
+export async function retirerImageParcours(universiteId: string, id: string) {
+  const p = await parcoursDeLUniversite(universiteId, id);
+  const [m] = await db.update(parcours).set({ imageUrl: null }).where(duParcoursDeLUniversite(universiteId, p.id)).returning();
+  await supprimerImagePublique(p.imageUrl);
+  return m;
 }
 
 // Vérifie qu'un parcours appartient bien à l'université (isolation RG01)
 export async function parcoursDeLUniversite(universiteId: string, parcoursId: string) {
-  const [p] = await db.select({ id: parcours.id, code: parcours.code, nom: parcours.nom })
+  const [p] = await db.select({ id: parcours.id, code: parcours.code, nom: parcours.nom, imageUrl: parcours.imageUrl })
     .from(parcours).innerJoin(mentions, eq(parcours.mentionId, mentions.id))
     .where(and(eq(parcours.id, parcoursId), eq(mentions.universiteId, universiteId)));
   if (!p) throw Introuvable("Parcours introuvable");

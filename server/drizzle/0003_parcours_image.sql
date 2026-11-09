@@ -1,0 +1,1 @@
+ALTER TABLE "parcours" ADD COLUMN "parcours_image_url" text;

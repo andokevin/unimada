@@ -25,6 +25,9 @@ export default function PageParcours() {
         <h1 className="text-headline-lg text-on-surface">{p.nom}</h1>
         <span className="inline-block mt-1 bg-surface-container text-primary text-label-sm font-bold px-2 py-0.5 rounded">Code {p.code}</span>
       </div>
+      {p.imageUrl && (
+        <img src={p.imageUrl} alt={p.nom} loading="lazy" width={1200} height={600} className="w-full aspect-[2/1] object-cover rounded-xl border border-bordure bg-surface-low" />
+      )}
 
       {p.description.trim() && (
         <Bloc>

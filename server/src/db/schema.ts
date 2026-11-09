@@ -80,6 +80,7 @@ export const parcours = pgTable("parcours", {
   description: text("parcours_description").notNull().default(""),
   debouches: text("parcours_debouches").notNull().default(""),
   conditionsAdmission: text("parcours_conditions_admission").notNull().default(""),
+  imageUrl: text("parcours_image_url"), // photo téléversée (WebP), servie par /api/public/images
 }, (t) => [uniqueIndex("parcours_mention_code").on(t.mentionId, t.code)]);
 
 export const concours = pgTable("concours", {
