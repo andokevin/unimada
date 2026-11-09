@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./client";
-import type { ConcoursPublic, DocumentVerifie, ParcoursPublic, Publication, Vitrine } from "./types";
+import type {
+  ConcoursPublic, DocumentVerifie, DossierCandidature, ParcoursPublic, Publication, ReponseCandidature, Vitrine,
+} from "./types";
 
 // Requêtes de la vitrine publique (UC06, UC13). Les données changent peu : cache de 5 minutes.
 const CINQ_MINUTES = 5 * 60_000;
@@ -37,5 +39,8 @@ export const useVerification = (code: string | undefined) =>
     enabled: !!code,
   });
 
-export const poserQuestion = (slug: string, d: { nom: string; email: string; sujet: string; message: string }) =>
+export const deposerCandidature = (slug: string, concoursId: string, d: DossierCandidature) =>
+  api.post<ReponseCandidature>(`/public/u/${slug}/concours/${concoursId}/candidatures`, d);
+
+export const poserQuestion =(slug: string, d: { nom: string; email: string; sujet: string; message: string }) =>
   api.post<{ id: string }>(`/public/u/${slug}/questions`, d);

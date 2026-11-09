@@ -132,6 +132,81 @@ export interface ParcoursPublic {
   concours: ConcoursResume[];
 }
 
+// ---------- Candidature, pièces, paiement ----------
+export type StatutCandidature = "EN_ATTENTE_PAIEMENT" | "PAYEE" | "VALIDEE" | "REJETEE" | "ADMIS" | "LISTE_ATTENTE" | "NON_ADMIS";
+
+export interface Candidature {
+  id: string;
+  concoursId: string;
+  candidatId: string;
+  numeroDossier: string;
+  serieBac: string;
+  anneeBac: number;
+  note: string | null;
+  rang: number | null;
+  motifRejet: string | null;
+  statut: StatutCandidature;
+  deposeLe: string;
+}
+
+export interface DossierCandidature {
+  nom: string;
+  prenom: string;
+  dateNaissance: string;
+  email: string;
+  telephone: string;
+  motDePasse: string;
+  serieBac: string;
+  anneeBac: number;
+}
+
+export interface ReponseCandidature {
+  candidature: Candidature;
+  jeton: string;
+  utilisateur: Utilisateur;
+}
+
+export type TypePiece = "ACTE_NAISSANCE" | "CIN" | "RELEVE_NOTES_BAC" | "DIPLOME_BAC" | "PHOTO_IDENTITE" | "FICHE_INSCRIPTION_SIGNEE";
+export type StatutPiece = "DEPOSEE" | "VALIDEE" | "REFUSEE";
+
+export interface PieceJustificative {
+  id: string;
+  universiteId: string;
+  proprietaireId: string;
+  candidatureId: string | null;
+  inscriptionId: string | null;
+  type: TypePiece;
+  nomFichier: string;
+  typeMime: string;
+  taille: number;
+  statut: StatutPiece;
+  motifRefus: string | null;
+  deposeLe: string;
+}
+
+/** Le dossier auquel se rattache un paiement ou une pièce : candidature OU inscription. */
+export type CibleDossier = { candidatureId: string } | { inscriptionId: string };
+
+export type StatutPaiement = "EN_ATTENTE" | "REUSSI" | "ECHOUE" | "ANOMALIE" | "REMBOURSE";
+
+export interface DemandePaiement {
+  paiementId: string;
+  url: string;
+  montant: number;
+}
+
+export interface EtatPaiement {
+  id: string;
+  statut: StatutPaiement;
+  objet: "FRAIS_CONCOURS" | "FRAIS_INSCRIPTION";
+  montant: number;
+  methode: string | null;
+  erreur: string | null;
+  recuId: string | null;
+  candidatureId: string | null;
+  inscriptionId: string | null;
+}
+
 export interface DocumentVerifie {
   type: "RECU" | "CERTIFICAT_SCOLARITE";
   numero: string;
