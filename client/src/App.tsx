@@ -4,6 +4,7 @@ import type { Role } from "./api/types";
 import { Chargement } from "./composants/Chargement";
 import { MiseEnPageBackOffice } from "./composants/MiseEnPageBackOffice";
 import { Etroit, MiseEnPagePublique } from "./composants/MiseEnPagePublique";
+import { MiseEnPageEspace } from "./composants/espace/MiseEnPageEspace";
 import { RouteProtegee } from "./composants/RouteProtegee";
 
 // Chaque page est chargée à la demande : le premier écran reste léger en 3G.
@@ -20,6 +21,13 @@ const PageFormulaireInscription = lazy(() => import("./pages/espace/PageFormulai
 const PageInscription = lazy(() => import("./pages/espace/PageInscription"));
 const PageFicheImprimable = lazy(() => import("./pages/espace/PageFicheImprimable"));
 const PageDocument = lazy(() => import("./pages/espace/PageDocument"));
+const PageMesPieces = lazy(() => import("./pages/espace/PageMesPieces"));
+const PageMesPaiements = lazy(() => import("./pages/espace/PageMesPaiements"));
+const PageMesDocuments = lazy(() => import("./pages/espace/PageMesDocuments"));
+const PageAnnonces = lazy(() => import("./pages/espace/PageAnnonces"));
+
+/** Largeur de lecture pour les formulaires et les documents A4 de l'espace. */
+const Lecture = ({ children }: { children: JSX.Element }) => <div className="max-w-[860px]">{children}</div>;
 const PageAVenir = lazy(() => import("./pages/PageAVenir"));
 const PageIntrouvable = lazy(() => import("./pages/PageIntrouvable"));
 
@@ -84,12 +92,19 @@ export default function App() {
         {/* Espace candidat / étudiant */}
         <Route path="/espace" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]} />}>
           <Route element={<MiseEnPagePublique />}>
-            <Route index element={<Etroit><PageEspace /></Etroit>} />
-            <Route path="candidatures/:cid/inscription" element={<Etroit><PageFormulaireInscription /></Etroit>} />
-            <Route path="inscriptions/:id" element={<Etroit><PageInscription /></Etroit>} />
-            <Route path="inscriptions/:id/fiche" element={<Etroit><PageFicheImprimable /></Etroit>} />
-            <Route path="documents/:id" element={<Etroit><PageDocument /></Etroit>} />
-            <Route path="*" element={<PageIntrouvable />} />
+            <Route element={<MiseEnPageEspace />}>
+              <Route index element={<PageEspace />} />
+              <Route path="pieces" element={<PageMesPieces />} />
+              <Route path="paiements" element={<PageMesPaiements />} />
+              <Route path="documents" element={<PageMesDocuments />} />
+              <Route path="annonces" element={<PageAnnonces />} />
+              {/* Formulaires et documents A4 : largeur de lecture conservée */}
+              <Route path="candidatures/:cid/inscription" element={<Lecture><PageFormulaireInscription /></Lecture>} />
+              <Route path="inscriptions/:id" element={<Lecture><PageInscription /></Lecture>} />
+              <Route path="inscriptions/:id/fiche" element={<Lecture><PageFicheImprimable /></Lecture>} />
+              <Route path="documents/:id" element={<Lecture><PageDocument /></Lecture>} />
+              <Route path="*" element={<PageIntrouvable />} />
+            </Route>
           </Route>
         </Route>
 

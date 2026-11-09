@@ -102,8 +102,8 @@ export function MiseEnPagePublique() {
 
       <PiedDePage espace={espace} />
 
-      {/* Barre de navigation basse (téléphone), reprise des maquettes mobiles */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-lowest border-t border-bordure no-print" aria-label="Raccourcis">
+      {/* Barre de navigation basse (téléphone), reprise des maquettes mobiles ; l'espace a ses propres onglets */}
+      <nav className={`${pathname.startsWith("/espace") ? "hidden" : "lg:hidden"} fixed bottom-0 inset-x-0 z-30 bg-surface-lowest border-t border-bordure no-print`} aria-label="Raccourcis">
         <div className="flex items-stretch justify-around h-16" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
           {[
             { vers: slug ? `/u/${slug}` : "/", libelle: "Accueil", icone: "batiment" as NomIcone, fin: true },

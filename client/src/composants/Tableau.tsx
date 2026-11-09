@@ -32,7 +32,7 @@ export function Tableau<T>({ colonnes, lignes, cleLigne, vide = "Aucun élément
           <thead>
             <tr className="border-b border-bordure bg-surface-low">
               {colonnes.map((c) => (
-                <th key={c.cle} scope="col" className={`px-4 py-3 text-label-md text-slate-600 uppercase tracking-wide ${ALIGN[c.alignement ?? "gauche"]}`}>
+                <th key={c.cle} scope="col" className={`px-4 py-3 text-label-sm text-on-surface-variant uppercase ${ALIGN[c.alignement ?? "gauche"]}`}>
                   {c.titre}
                 </th>
               ))}
@@ -62,7 +62,7 @@ export function Tableau<T>({ colonnes, lignes, cleLigne, vide = "Aucun élément
           >
             {colonnes.filter((c) => !c.masquerMobile).map((c) => (
               <div key={c.cle} className="flex items-start justify-between gap-3">
-                <span className="text-label-md text-slate-500 shrink-0">{c.titre}</span>
+                <span className="text-label-md text-on-surface-variant shrink-0">{c.titre}</span>
                 <span className="text-body-md text-right min-w-0 break-words">{c.rendu(l)}</span>
               </div>
             ))}
