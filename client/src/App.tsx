@@ -37,6 +37,7 @@ const PageFaq = lazy(() => import("./pages/admin/PageFaq"));
 const PageQuestions = lazy(() => import("./pages/admin/PageQuestions"));
 const PageEmails = lazy(() => import("./pages/admin/PageEmails"));
 const PageFormations = lazy(() => import("./pages/admin/PageFormations"));
+const PageFichePersonne = lazy(() => import("./pages/admin/PageFichePersonne"));
 
 const SCOLARITE: Role[] = ["SCOLARITE"];
 const COMMUNICATION: Role[] = ["COMMUNICATION"];
@@ -100,6 +101,14 @@ export default function App() {
                 {chemin === null ? <Route index element={page} /> : <Route path={chemin} element={page} />}
               </Route>
             ))}
+            <Route path="*" element={<PageIntrouvable />} />
+          </Route>
+        </Route>
+
+        {/* Scolarité : fiche complète d'une personne (UC22), dans la mise en page du back-office */}
+        <Route path="/scolarite" element={<RouteProtegee roles={SCOLARITE} />}>
+          <Route element={<MiseEnPageBackOffice />}>
+            <Route path="personnes/:id" element={<PageFichePersonne />} />
             <Route path="*" element={<PageIntrouvable />} />
           </Route>
         </Route>

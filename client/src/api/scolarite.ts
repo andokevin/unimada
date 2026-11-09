@@ -70,12 +70,12 @@ export interface LignePaiement {
 }
 
 export interface LigneCandidat {
-  id: string; numeroDossier: string; nom: string; prenom: string; email: string; telephone: string | null;
+  id: string; utilisateurId: string; numeroDossier: string; nom: string; prenom: string; email: string; telephone: string | null;
   serieBac: string; anneeBac: number; concours: string; statut: StatutCandidature; note: string | null; rang: number | null;
 }
 
 export interface LigneEtudiant {
-  id: string; matricule: string | null; nom: string; prenom: string; email: string; telephone: string | null;
+  id: string; utilisateurId: string; matricule: string | null; nom: string; prenom: string; email: string; telephone: string | null;
   parcours: string; niveau: Niveau; anneeUniversitaire: string; valideeLe: string;
 }
 

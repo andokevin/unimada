@@ -102,9 +102,9 @@ export function MiseEnPageBackOffice() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 lg:flex">
+    <div className="min-h-screen bg-slate-50 lg:flex print:block print:bg-white">
       {/* Barre latérale (bureau) */}
-      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 bg-white border-r border-bordure p-4 gap-6 sticky top-0 h-screen overflow-y-auto">
+      <aside className="no-print hidden lg:flex lg:flex-col w-64 shrink-0 bg-white border-r border-bordure p-4 gap-6 sticky top-0 h-screen overflow-y-auto">
         <Logo sousTitre={sousTitre} vers="/admin" />
         <Navigation role={utilisateur.role} />
         {profil}

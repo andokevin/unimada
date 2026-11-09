@@ -82,7 +82,7 @@ const recherche = (q?: string) => q
 
 export async function listeCandidats(universiteId: string, f: FiltresListe) {
   return db.select({
-    id: candidatures.id, numeroDossier: candidatures.numeroDossier, nom: utilisateurs.nom, prenom: utilisateurs.prenom,
+    id: candidatures.id, utilisateurId: utilisateurs.id, numeroDossier: candidatures.numeroDossier, nom: utilisateurs.nom, prenom: utilisateurs.prenom,
     email: utilisateurs.email, telephone: utilisateurs.telephone, serieBac: candidatures.serieBac, anneeBac: candidatures.anneeBac,
     concours: concours.titre, statut: candidatures.statut, note: candidatures.note, rang: candidatures.rang,
   }).from(candidatures)
@@ -98,7 +98,7 @@ export async function listeCandidats(universiteId: string, f: FiltresListe) {
 
 export async function listeEtudiants(universiteId: string, f: FiltresListe) {
   const lignes = await db.select({
-    id: inscriptions.id, matricule: inscriptions.matricule, nom: utilisateurs.nom, prenom: utilisateurs.prenom,
+    id: inscriptions.id, utilisateurId: utilisateurs.id, matricule: inscriptions.matricule, nom: utilisateurs.nom, prenom: utilisateurs.prenom,
     email: utilisateurs.email, telephone: utilisateurs.telephone, parcours: parcours.nom, niveau: inscriptions.niveau,
     anneeUniversitaire: inscriptions.anneeUniversitaire, valideeLe: inscriptions.valideeLe,
   }).from(inscriptions)

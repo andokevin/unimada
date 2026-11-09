@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useListeCandidats, useListeConcours } from "../../api/scolarite";
 import { BadgeStatut } from "../../composants/BadgeStatut";
 import { Carte } from "../../composants/Carte";
@@ -17,6 +17,8 @@ const STATUTS = [
 // UC15 — liste des candidats (filtres, recherche, export Excel / CSV)
 export default function PageListeCandidats() {
   const [params, setParams] = useSearchParams();
+  const naviguer = useNavigate();
+  const location = useLocation();
   const concoursId = params.get("concoursId") ?? "";
   const statut = params.get("statut") ?? "";
   const [saisie, q, setQ] = useRechercheDifferee();
@@ -45,6 +47,7 @@ export default function PageListeCandidats() {
             <Tableau
               lignes={data}
               cleLigne={(l) => l.id}
+              onClicLigne={(l) => naviguer(`/scolarite/personnes/${l.utilisateurId}`, { state: { depuis: location.pathname + location.search } })}
               vide="Aucun candidat ne correspond aux filtres"
               colonnes={[
                 { cle: "dossier", titre: "N° dossier", rendu: (l) => <span className="tnum text-body-sm">{l.numeroDossier}</span> },

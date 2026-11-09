@@ -4,6 +4,8 @@ import { authentifier, autoriser, sessionDe, universiteDe } from "../../middlewa
 import { tenantDuJeton } from "../../middlewares/tenant.js";
 import { asyncH } from "../../middlewares/erreurs.js";
 import * as s from "./gestion.service.js";
+import * as personnes from "./personnes.service.js";
+import { Introuvable } from "../../lib/erreurs.js";
 
 export const gestionRouter = Router();
 gestionRouter.use(authentifier, autoriser("SCOLARITE"), tenantDuJeton);
@@ -21,6 +23,13 @@ gestionRouter.get("/paiements", asyncH(async (req, res) => {
   res.json(await s.listerPaiements(universiteDe(req), f));
 }));
 gestionRouter.post("/paiements/:id/rembourse", asyncH(async (req, res) => res.json(await s.marquerRembourse(universiteDe(req), req.params.id))));
+
+// UC22 — fiche complète d'un candidat / étudiant (consultation journalisée)
+gestionRouter.get("/personnes/:utilisateurId", asyncH(async (req, res) => {
+  const id = z.string().uuid().safeParse(req.params.utilisateurId);
+  if (!id.success) throw Introuvable("Personne introuvable"); // même message qu'une personne inexistante
+  res.json(await personnes.fichePersonne(universiteDe(req), sessionDe(req).id, id.data));
+}));
 
 // UC15
 gestionRouter.get("/listes/candidats", asyncH(async (req, res) => res.json(await s.listeCandidats(universiteDe(req), filtres.parse(req.query)))));

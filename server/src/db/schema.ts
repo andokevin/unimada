@@ -260,3 +260,12 @@ export const piecesJustificatives = pgTable("piece_justificative", {
   motifRefus: text("piece_justificative_motif_refus"),
   deposeLe: creeLe("piece_justificative_depose_le"),
 }, (t) => [index("piece_dossier").on(t.candidatureId, t.inscriptionId)]);
+
+// UC22 — traçabilité des accès aux données personnelles : qui (utilisateur) a consulté la fiche de qui (personne), quand.
+export const journalConsultations = pgTable("journal_consultation", {
+  id: id("journal_consultation"),
+  universiteId: uuid("universite_id").notNull().references(() => universites.id),
+  utilisateurId: uuid("utilisateur_id").notNull().references(() => utilisateurs.id),
+  personneId: uuid("personne_id").notNull().references(() => utilisateurs.id),
+  creeLe: creeLe("journal_consultation_cree_le"),
+}, (t) => [index("journal_consultation_personne").on(t.universiteId, t.personneId)]);

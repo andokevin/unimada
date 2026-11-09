@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useListeEtudiants, useStructure } from "../../api/scolarite";
 import { Carte } from "../../composants/Carte";
 import { Champ } from "../../composants/Champ";
@@ -16,6 +17,7 @@ const ANNEES = [AN + 1, AN, AN - 1, AN - 2].map((a) => `${a - 1}-${a}`).map((a) 
 // UC15 — liste des étudiants inscrits (filtres, recherche, export Excel / CSV)
 export default function PageListeEtudiants() {
   const [f, setF] = useState({ parcoursId: "", niveau: "", annee: "" });
+  const naviguer = useNavigate();
   const [saisie, q, setQ] = useRechercheDifferee();
   const filtres = { parcoursId: f.parcoursId || undefined, niveau: f.niveau || undefined, annee: f.annee || undefined, q: q || undefined };
   const structure = useStructure();
@@ -39,6 +41,7 @@ export default function PageListeEtudiants() {
             <Tableau
               lignes={data}
               cleLigne={(l) => l.id}
+              onClicLigne={(l) => naviguer(`/scolarite/personnes/${l.utilisateurId}`, { state: { depuis: "/admin/etudiants" } })}
               vide="Aucun étudiant ne correspond aux filtres"
               colonnes={[
                 { cle: "matricule", titre: "Matricule", rendu: (l) => <span className="tnum font-semibold">{l.matricule}</span> },
