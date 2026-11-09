@@ -13,6 +13,7 @@ const PageVitrine = lazy(() => import("./pages/public/PageVitrine"));
 const PageParcours = lazy(() => import("./pages/public/PageParcours"));
 const PagePublication = lazy(() => import("./pages/public/PagePublication"));
 const PageVerifier = lazy(() => import("./pages/public/PageVerifier"));
+const PageConcours = lazy(() => import("./pages/public/PageConcours"));
 const PageAVenir = lazy(() => import("./pages/PageAVenir"));
 const PageIntrouvable = lazy(() => import("./pages/PageIntrouvable"));
 
@@ -49,7 +50,7 @@ export default function App() {
           <Route index element={<PageVitrine />} />
           <Route path="parcours/:id" element={<PageParcours />} />
           <Route path="publications/:id" element={<PagePublication />} />
-          <Route path="concours/:id" element={<PageAVenir />} />
+          <Route path="concours/:id" element={<PageConcours />} />
           <Route path="*" element={<PageIntrouvable />} />
         </Route>
 
