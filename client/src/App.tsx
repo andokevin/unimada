@@ -71,7 +71,7 @@ export default function App() {
         <Route element={<MiseEnPagePublique />}>
           <Route path="/" element={<PageAccueil />} />
           <Route path="/verifier/:code?" element={<Etroit><PageVerifier /></Etroit>} />
-          <Route path="/paiement/retour" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]}><Etroit><PageRetourPaiement /></Etroit></RouteProtegee>} />
+          <Route path="/paiement/retour" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]}><PageRetourPaiement /></RouteProtegee>} />
         </Route>
         <Route path="/u/:slug" element={<MiseEnPagePublique />}>
           <Route index element={<PageVitrine />} />
