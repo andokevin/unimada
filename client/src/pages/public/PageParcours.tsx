@@ -1,73 +1,79 @@
 import { useParams } from "react-router-dom";
 import { ErreurApi } from "../../api/client";
-import { useParcoursPublic } from "../../api/public";
+import { useParcoursPublic, useVitrine } from "../../api/public";
+import { LienBouton } from "../../composants/Bouton";
 import { Chargement, ErreurChargement } from "../../composants/Chargement";
-import { Bloc, CarteConcours, LienRetour, ModesPaiement, TexteMultiligne, TitreSection } from "../../composants/vitrine/Elements";
+import { Conteneur } from "../../composants/MiseEnPagePublique";
+import { CarteContact, EncartVerifier } from "../../composants/vitrine/Colonne";
+import { Bloc, CarteConcours, FilAriane, TexteMultiligne, TitreSection } from "../../composants/vitrine/Elements";
+import type { NomIcone } from "../../composants/Icone";
 import PageIntrouvable from "../PageIntrouvable";
 
 // UC06 — page d'un parcours : description, débouchés, conditions d'admission, concours ouverts
 export default function PageParcours() {
   const { slug = "", id = "" } = useParams();
   const { data, isPending, error, refetch } = useParcoursPublic(slug, id);
+  const { data: vitrine } = useVitrine(slug);
 
-  if (isPending) return <Chargement />;
+  if (isPending) return <Chargement pleinePage />;
   if (error instanceof ErreurApi && error.statut === 404) return <PageIntrouvable message="Ce parcours est introuvable." />;
-  if (error) return <ErreurChargement erreur={error} reessayer={refetch} />;
+  if (error) return <Conteneur className="py-6"><ErreurChargement erreur={error} reessayer={refetch} /></Conteneur>;
 
   const p = { ...data, description: data.description ?? "", debouches: data.debouches ?? "", conditionsAdmission: data.conditionsAdmission ?? "", concours: data.concours ?? [] };
-  const rien = !p.description.trim() && !p.debouches.trim() && !p.conditionsAdmission.trim();
+  const u = vitrine?.universite;
+  const sections: [string, string, NomIcone, string][] = [
+    ["Présentation", "Le parcours", "info", p.description],
+    ["Débouchés", "Après la formation", "diplome", p.debouches],
+    ["Conditions d'admission", "Admission", "succes", p.conditionsAdmission],
+    [`La mention ${p.mention}`, "Mention", "batiment", p.mentionDescription ?? ""],
+  ];
+  const remplies = sections.filter(([, , , t]) => t.trim());
 
   return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <LienRetour vers={`/u/${slug}#formations`}>Toutes les formations</LienRetour>
-        <p className="text-label-sm uppercase tracking-wider text-primary font-bold">Mention {p.mention}</p>
-        <h1 className="text-headline-lg text-on-surface">{p.nom}</h1>
-        <span className="inline-block mt-1 bg-surface-container text-primary text-label-sm font-bold px-2 py-0.5 rounded">Code {p.code}</span>
-      </div>
-      {p.imageUrl && (
-        <img src={p.imageUrl} alt={p.nom} loading="lazy" width={1200} height={600} className="w-full aspect-[2/1] object-cover rounded-xl border border-bordure bg-surface-low" />
-      )}
+    <Conteneur className="py-4 lg:py-6 flex flex-col gap-4 lg:gap-6">
+      <FilAriane etapes={[
+        { libelle: "Accueil", vers: "/" },
+        { libelle: u?.sigle ?? slug.toUpperCase(), vers: `/u/${slug}` },
+        { libelle: "Filières", vers: `/u/${slug}#filieres` },
+        { libelle: p.nom },
+      ]} />
 
-      {p.description.trim() && (
-        <Bloc>
-          <TitreSection icone="info" titre="Présentation" />
-          <TexteMultiligne texte={p.description} className="text-body-md text-on-surface-variant" />
-        </Bloc>
-      )}
-      {p.debouches.trim() && (
-        <Bloc>
-          <TitreSection icone="diplome" titre="Débouchés" />
-          <TexteMultiligne texte={p.debouches} className="text-body-md text-on-surface-variant" />
-        </Bloc>
-      )}
-      {p.conditionsAdmission.trim() && (
-        <Bloc>
-          <TitreSection icone="succes" titre="Conditions d'admission" />
-          <TexteMultiligne texte={p.conditionsAdmission} className="text-body-md text-on-surface-variant" />
-        </Bloc>
-      )}
-      {rien && (
-        <Bloc><p className="text-body-md text-on-surface-variant">La présentation détaillée de ce parcours sera bientôt disponible.</p></Bloc>
-      )}
-      {p.mentionDescription?.trim() && (
-        <Bloc>
-          <TitreSection icone="batiment" titre={`La mention ${p.mention}`} />
-          <TexteMultiligne texte={p.mentionDescription} className="text-body-md text-on-surface-variant" />
-        </Bloc>
-      )}
-
-      <section className="flex flex-col gap-2">
-        <TitreSection icone="concours" titre="Concours ouverts" />
-        {p.concours.length === 0 ? (
-          <Bloc><p className="text-body-md text-on-surface-variant">Aucun concours n'est ouvert pour ce parcours actuellement.</p></Bloc>
-        ) : (
-          <>
-            {p.concours.map((c) => <CarteConcours key={c.id} slug={slug} concours={c} />)}
-            <ModesPaiement />
-          </>
-        )}
+      <section className="bg-surface-lowest rounded-xl border border-bordure shadow-carte overflow-hidden">
+        {p.imageUrl && <img src={p.imageUrl} alt={p.nom} width={1200} height={600} className="w-full aspect-[3/1] lg:aspect-[4/1] object-cover bg-surface-container" />}
+        <div className="p-4 lg:p-6 flex flex-col gap-2">
+          <p className="text-label-sm uppercase text-secondary">Mention {p.mention}{u ? ` · ${u.nom}` : ""}</p>
+          <h1 className="text-headline-lg-mobile lg:text-headline-lg text-primary-container">{p.nom}</h1>
+          <div className="flex flex-wrap gap-1.5">
+            <span className="px-2.5 py-1 rounded-full bg-surface-container text-on-primary-fixed text-label-sm">Code {p.code}</span>
+            {p.concours.length > 0 && <span className="px-2.5 py-1 rounded-full bg-succes-fond text-succes text-label-sm">{p.concours.length} concours ouvert{p.concours.length > 1 ? "s" : ""}</span>}
+          </div>
+        </div>
       </section>
-    </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-8 flex flex-col gap-6 min-w-0">
+          {remplies.length === 0 && <Bloc><p className="text-body-md text-on-surface-variant">La présentation détaillée de ce parcours sera bientôt disponible.</p></Bloc>}
+          {remplies.map(([titre, surtitre, icone, texte]) => (
+            <Bloc key={titre}>
+              <TitreSection surtitre={surtitre} titre={titre} icone={icone} />
+              <TexteMultiligne texte={texte} className="text-body-lg text-on-surface-variant" />
+            </Bloc>
+          ))}
+        </div>
+        <aside className="lg:col-span-4 lg:sticky lg:top-[96px] flex flex-col gap-4" aria-label="Concours et informations pratiques">
+          <section aria-labelledby="concours-parcours" className="flex flex-col gap-3">
+            <h2 id="concours-parcours" className="text-headline-md text-primary-container">Concours ouverts</h2>
+            {p.concours.length === 0 ? (
+              <div className="bg-surface-lowest rounded-xl border border-bordure p-4 flex flex-col gap-3">
+                <p className="text-body-md text-on-surface-variant">Aucun concours n'est ouvert pour ce parcours actuellement.</p>
+                <LienBouton to={`/u/${slug}#concours`} variante="secondaire">Voir tous les concours</LienBouton>
+              </div>
+            ) : p.concours.map((c) => <CarteConcours key={c.id} slug={slug} concours={c} />)}
+          </section>
+          <EncartVerifier sigle={u?.sigle} />
+          {u && <CarteContact u={u} />}
+        </aside>
+      </div>
+    </Conteneur>
   );
 }

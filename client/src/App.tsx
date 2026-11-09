@@ -74,8 +74,8 @@ export default function App() {
           <Route path="/paiement/retour" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]}><Etroit><PageRetourPaiement /></Etroit></RouteProtegee>} />
         </Route>
         <Route path="/u/:slug" element={<MiseEnPagePublique />}>
-          <Route index element={<Etroit><PageVitrine /></Etroit>} />
-          <Route path="parcours/:id" element={<Etroit><PageParcours /></Etroit>} />
+          <Route index element={<PageVitrine />} />
+          <Route path="parcours/:id" element={<PageParcours />} />
           <Route path="publications/:id" element={<Etroit><PagePublication /></Etroit>} />
           <Route path="concours/:id" element={<Etroit><PageConcours /></Etroit>} />
           <Route path="*" element={<PageIntrouvable />} />
