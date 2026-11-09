@@ -89,7 +89,8 @@ export type Filtres = Record<string, string | undefined>;
 export const useTableauDeBord = () => useQuery({ queryKey: ["gestion", "tdb"], queryFn: () => api.get<TableauDeBord>("/gestion/tableau-de-bord") });
 export const useStructure = () => useQuery({ queryKey: ["admin", "structure"], queryFn: () => api.get<Structure>("/admin/structure"), staleTime: 5 * 60_000 });
 
-export const useListeConcours = () => useQuery({ queryKey: ["concours"], queryFn: () => api.get<ConcoursGestion[]>("/concours") });
+export const useListeConcours = (actif = true) =>
+  useQuery({ queryKey: ["concours"], queryFn: () => api.get<ConcoursGestion[]>("/concours"), enabled: actif });
 export const useCandidaturesConcours = (id: string, statut?: string) =>
   useQuery({ queryKey: ["concours", id, "candidatures", statut ?? ""], queryFn: () => api.get<CandidatureGestion[]>(`/concours/${id}/candidatures${qs({ statut })}`) });
 export const usePiecesCandidature = (cid: string | null) =>
