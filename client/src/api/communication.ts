@@ -1,9 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { api, qs } from "./client";
-import { useVitrine } from "./public";
 import { useListeConcours } from "./scolarite";
 import type { Audience, EntreeFaq, Niveau, Publication } from "./types";
-import { aUnRole, useAuth } from "../contexte/Auth";
 
 // ---------- Types (UC16 à UC20) ----------
 export interface SaisiePublication {
@@ -54,17 +52,11 @@ export const useQuestions = (statut?: string) =>
   useQuery({ queryKey: ["com", "questions", statut ?? ""], queryFn: () => api.get<QuestionVisiteur[]>(`/communication/questions${qs({ statut })}`) });
 export const useCampagnes = () => useQuery({ queryKey: ["com", "campagnes"], queryFn: () => api.get<Campagne[]>("/communication/campagnes") });
 
-/**
- * Concours que l'on peut cibler. GET /api/concours est réservé à la scolarité : pour le seul rôle COMMUNICATION,
- * on se replie sur les concours ouverts de la vitrine publique.
- */
+/** Concours que l'on peut cibler (GET /api/concours est ouvert à la scolarité et à la communication). Brouillons exclus. */
 export function useConcoursCiblables() {
-  const { utilisateur, universite } = useAuth();
-  const scolarite = aUnRole(utilisateur?.role, ["SCOLARITE"]);
-  const complet = useListeConcours(scolarite);
-  const vitrine = useVitrine(scolarite ? undefined : universite?.slug);
-  const liste = scolarite ? complet.data?.map((c) => ({ id: c.id, titre: c.titre })) : vitrine.data?.concours.map((c) => ({ id: c.id, titre: c.titre }));
-  return { options: (liste ?? []).map((c) => ({ valeur: c.id, libelle: c.titre })), partiel: !scolarite };
+  const { data } = useListeConcours();
+  const options = (data ?? []).filter((c) => c.statut !== "BROUILLON").map((c) => ({ valeur: c.id, libelle: c.titre }));
+  return { options, partiel: false };
 }
 
 // ---------- Actions ----------

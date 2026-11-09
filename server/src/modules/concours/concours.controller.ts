@@ -6,6 +6,10 @@ import { asyncH } from "../../middlewares/erreurs.js";
 import * as s from "./concours.service.js";
 
 export const concoursRouter = Router();
+// La liste des concours sert aussi à la communication (cibler les candidats / admis d'un concours, UC16 et UC17).
+// Déclarée AVANT le filtre SCOLARITE ci-dessous, qui protège toutes les autres routes.
+concoursRouter.get("/", authentifier, autoriser("SCOLARITE", "COMMUNICATION"), tenantDuJeton,
+  asyncH(async (req, res) => res.json(await s.lister(universiteDe(req)))));
 concoursRouter.use(authentifier, autoriser("SCOLARITE"), tenantDuJeton);
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "format AAAA-MM-JJ");
@@ -16,7 +20,6 @@ const concoursSchema = z.object({
   fraisConcours: z.coerce.number().int(), fraisInscription: z.coerce.number().int(),
 });
 
-concoursRouter.get("/", asyncH(async (req, res) => res.json(await s.lister(universiteDe(req)))));
 concoursRouter.get("/:id", asyncH(async (req, res) => res.json(await s.obtenir(universiteDe(req), req.params.id))));
 concoursRouter.post("/", asyncH(async (req, res) => res.status(201).json(await s.creer(universiteDe(req), concoursSchema.parse(req.body)))));
 concoursRouter.put("/:id", asyncH(async (req, res) => res.json(await s.modifier(universiteDe(req), req.params.id, concoursSchema.parse(req.body)))));
