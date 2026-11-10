@@ -12,11 +12,6 @@ export function Conteneur({ children, className = "" }: { children: ReactNode; c
   return <div className={`w-full max-w-page mx-auto px-4 sm:px-6 lg:px-10 ${className}`}>{children}</div>;
 }
 
-/** Écrans pas encore refondus : gardent provisoirement leur colonne de lecture. */
-export function Etroit({ children }: { children: ReactNode }) {
-  return <Conteneur className="py-4 lg:py-8"><div className="max-w-flux mx-auto">{children}</div></Conteneur>;
-}
-
 interface Lien { vers: string; libelle: string; icone: NomIcone }
 
 function useLiens() {

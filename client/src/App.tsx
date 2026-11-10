@@ -3,7 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import type { Role } from "./api/types";
 import { Chargement } from "./composants/Chargement";
 import { MiseEnPageBackOffice } from "./composants/MiseEnPageBackOffice";
-import { Etroit, MiseEnPagePublique } from "./composants/MiseEnPagePublique";
+import { MiseEnPagePublique } from "./composants/MiseEnPagePublique";
 import { MiseEnPageEspace } from "./composants/espace/MiseEnPageEspace";
 import { RouteProtegee } from "./composants/RouteProtegee";
 
@@ -78,13 +78,13 @@ export default function App() {
         <Route path="/connexion" element={<PageConnexion />} />
         <Route element={<MiseEnPagePublique />}>
           <Route path="/" element={<PageAccueil />} />
-          <Route path="/verifier/:code?" element={<Etroit><PageVerifier /></Etroit>} />
+          <Route path="/verifier/:code?" element={<PageVerifier />} />
           <Route path="/paiement/retour" element={<RouteProtegee roles={["CANDIDAT", "ETUDIANT"]}><PageRetourPaiement /></RouteProtegee>} />
         </Route>
         <Route path="/u/:slug" element={<MiseEnPagePublique />}>
           <Route index element={<PageVitrine />} />
           <Route path="parcours/:id" element={<PageParcours />} />
-          <Route path="publications/:id" element={<Etroit><PagePublication /></Etroit>} />
+          <Route path="publications/:id" element={<PagePublication />} />
           <Route path="concours/:id" element={<PageConcours />} />
           <Route path="*" element={<PageIntrouvable />} />
         </Route>
