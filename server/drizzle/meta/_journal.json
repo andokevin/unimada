@@ -43,6 +43,13 @@
       "when": 1794219702512,
       "tag": "0005_rls_journal_consultation",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796935350968,
+      "tag": "0006_membre",
+      "breakpoints": true
     }
   ]
 }
