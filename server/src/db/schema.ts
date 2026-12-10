@@ -50,9 +50,11 @@ export const universites = pgTable("universite", {
   creeLe: creeLe("universite_cree_le"),
 });
 
+
 export const utilisateurs = pgTable("utilisateur", {
   id: id("utilisateur"),
   universiteId: uuid("universite_id").references(() => universites.id), // null pour le SUPER_ADMIN
+  superAdmin : boolean ("utilisateur_super_admin").notNull().default(false),
   nom: text("utilisateur_nom").notNull(),
   prenom: text("utilisateur_prenom").notNull(),
   email: text("utilisateur_email").notNull().unique(),
@@ -63,6 +65,18 @@ export const utilisateurs = pgTable("utilisateur", {
   actif: boolean("utilisateur_actif").notNull().default(true),
   creeLe: creeLe("utilisateur_cree_le"),
 }, (t) => [index("utilisateur_univ_role").on(t.universiteId, t.role)]);
+
+export const membres = pgTable("membre",  {
+  id: id("membre"),
+  universiteId: uuid("universite_id").notNull().references(() => universites.id),
+  utilisateurId: uuid("utilisateur_id").notNull().references(() => utilisateurs.id),
+  role: role("membre_role").notNull(),
+  actif: boolean("membre_actif").notNull().default(true),
+  creeLe: creeLe("membre_cree_le"),
+},(t) => [
+  uniqueIndex("membre_utilisateur_universite").on(t.utilisateurId, t.universiteId), // un seul rôle par université + RLS (#2)
+  index("membre_univ_role").on(t.universiteId, t.role),
+]);
 
 export const mentions = pgTable("mention", {
   id: id("mention"),
