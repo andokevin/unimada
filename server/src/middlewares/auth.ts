@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { Interdit, NonAutorise } from "../lib/erreurs.js";
+import { AppError, Interdit, NonAutorise } from "../lib/erreurs.js";
 import { lireJeton, type Role, type Session } from "../lib/securite.js";
 
 declare global {
@@ -26,8 +26,10 @@ export function authentifier(req: Request, _res: Response, next: NextFunction) {
 
 // RBAC : n'autorise que les rôles listés. ADMIN_UNIV hérite de SCOLARITE et COMMUNICATION.
 export const autoriser = (...roles: Role[]) => (req: Request, _res: Response, next: NextFunction) => {
-  const r = req.session?.role;
-  if (!r) return next(NonAutorise());
+  if (!req.session) return next(NonAutorise());
+  const r = req.session.role;
+  // Jeton valide mais aucun espace choisi : 403 (pas 401), le front redirigera vers « Mes espaces »
+  if (!r) return next(new AppError(403, "ESPACE_REQUIS", "Choisissez d'abord un espace"));
   const ok = roles.includes(r) || (r === "ADMIN_UNIV" && roles.some((x) => x === "SCOLARITE" || x === "COMMUNICATION"));
   next(ok ? undefined : Interdit());
 };

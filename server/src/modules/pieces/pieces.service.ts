@@ -87,7 +87,7 @@ export async function mesPieces(session: Session) {
 // Téléchargement : le propriétaire, ou la scolarité de la même université (la RLS filtre déjà par université)
 export async function fichier(session: Session, id: string) {
   const p = await db.query.piecesJustificatives.findFirst({ where: eq(piecesJustificatives.id, id) });
-  const estPersonnel = ["SCOLARITE", "ADMIN_UNIV"].includes(session.role);
+  const estPersonnel = session.role === "SCOLARITE" || session.role === "ADMIN_UNIV";
   if (!p || (!estPersonnel && p.proprietaireId !== session.id) || p.universiteId !== session.universiteId) throw Introuvable("Pièce introuvable");
   return p;
 }

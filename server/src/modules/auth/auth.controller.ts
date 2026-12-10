@@ -3,7 +3,7 @@ import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import { asyncH } from "../../middlewares/erreurs.js";
 import { authentifier, sessionDe } from "../../middlewares/auth.js";
-import { tenantDuJeton, tenantSysteme } from "../../middlewares/tenant.js";
+import { tenantSysteme } from "../../middlewares/tenant.js";
 import * as service from "./auth.service.js";
 
 export const authRouter = Router();
@@ -22,6 +22,19 @@ authRouter.post("/connexion", limiteur, tenantSysteme, asyncH(async (req, res) =
   res.json(await service.connecter(email, motDePasse));
 }));
 
-authRouter.get("/moi", authentifier, tenantDuJeton, asyncH(async (req, res) => {
-  res.json(await service.moi(sessionDe(req).id));
+const espaceSchema = z.object({ universiteId: z.string().uuid() });
+
+// TODO(#2) : passer ces trois routes au contexte personnel (utilisateur connecté, sans université).
+// En attendant : contexte système + filtre strict sur l'id du jeton, comme /connexion.
+authRouter.get("/moi", authentifier, tenantSysteme, asyncH(async (req, res) => {
+  res.json(await service.moi(sessionDe(req)));
+}));
+
+authRouter.get("/espaces", authentifier, tenantSysteme, asyncH(async (req, res) => {
+  res.json(await service.listerEspaces(sessionDe(req).id));
+}));
+
+authRouter.post("/espace", authentifier, tenantSysteme, asyncH(async (req, res) => {
+  const { universiteId } = espaceSchema.parse(req.body);
+  res.json(await service.choisirEspace(sessionDe(req).id, universiteId));
 }));

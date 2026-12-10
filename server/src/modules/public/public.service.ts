@@ -161,7 +161,7 @@ export async function deposerCandidature(u: UnivRef, concoursId: string, d: Doss
         <p>Il sera étudié après le paiement des frais de concours (<b>${c.fraisConcours.toLocaleString("fr-FR")} Ar</b>).</p>
         <p><a href="${env.FRONT_URL}/espace">Mon espace</a></p>`, u.nom),
     });
-    return { candidature, ...ouvrirSession(candidat) };
+    return { candidature, ...ouvrirSession(candidat, { universiteId: c.universiteId, role: candidat.role }) }; // role : ancienne colonne, remplacée en #5
   } catch (err) {
     if (estDoublon(err)) throw Conflit("Cet email est déjà utilisé, ou vous avez déjà une candidature à ce concours : connectez-vous");
     throw err;

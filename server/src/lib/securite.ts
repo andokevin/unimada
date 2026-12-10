@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
 
 export type Role = "SUPER_ADMIN" | "ADMIN_UNIV" | "SCOLARITE" | "COMMUNICATION" | "CANDIDAT" | "ETUDIANT";
-export type Session = { id: string; role: Role; universiteId: string | null };
+export type Session = { id: string; role: Role | null; universiteId: string | null };
 
 export const signerJeton = (s: Session) => jwt.sign(s, env.JWT_SECRET, { expiresIn: "24h" });
 export const lireJeton = (jeton: string) => jwt.verify(jeton, env.JWT_SECRET) as Session;
