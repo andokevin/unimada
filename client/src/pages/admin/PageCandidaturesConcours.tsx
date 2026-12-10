@@ -61,7 +61,6 @@ export default function PageCandidaturesConcours() {
           </button>
         ))}
       </div>
-
       {onglet === "dossiers" ? (
         <Carte sansPadding>
           <div className="p-4 border-b border-bordure max-w-xs">
