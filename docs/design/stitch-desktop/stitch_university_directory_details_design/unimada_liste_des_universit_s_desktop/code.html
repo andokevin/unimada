@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#0051d5", "primary-fixed": "#d9e2ff", "on-error-container": "#93000a", "on-surface-variant": "#45464e", "surface-tint": "#4f5e83", "on-background": "#0b1c30", "surface-container-highest": "#d3e4fe", "inverse-surface": "#213145", "on-primary-fixed": "#081a3c", "tertiary-container": "#002718", "on-tertiary-container": "#159b6e", "surface-container": "#e5eeff", "surface-container-low": "#eff4ff", "tertiary-fixed-dim": "#68dba9", "on-surface": "#0b1c30", "on-secondary-fixed": "#00174b", "tertiary-fixed": "#85f8c4", "tertiary": "#000d06", "secondary-container": "#316bf3", "on-primary-fixed-variant": "#37466a", "on-error": "#ffffff", "error": "#ba1a1a", "secondary-fixed": "#dbe1ff", "background": "#f8f9ff", "surface-variant": "#d3e4fe", "on-tertiary-fixed-variant": "#005137", "primary-fixed-dim": "#b6c6f1", "on-secondary": "#ffffff", "inverse-on-surface": "#eaf1ff", "primary": "#000922", "surface-container-lowest": "#ffffff", "on-secondary-container": "#fefcff", "on-tertiary": "#ffffff", "on-primary-container": "#7988b0", "primary-container": "#0f2042", "inverse-primary": "#b6c6f1", "surface-container-high": "#dce9ff", "on-tertiary-fixed": "#002114", "error-container": "#ffdad6", "on-primary": "#ffffff", "outline": "#75777f", "surface-bright": "#f8f9ff", "surface-dim": "#cbdbf5", "surface": "#f8f9ff", "outline-variant": "#c5c6cf", "secondary-fixed-dim": "#b4c5ff", "on-secondary-fixed-variant": "#003ea8" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "0.75rem", "space-sm": "0.5rem", "space-xl": "1.5rem", "space-lg": "1rem", "gutter": "0.75rem", "margin-tablet": "1.5rem", "space-xs": "0.25rem", "margin": "1rem", "gutter-tablet": "1rem" }, "fontFamily": { "label-md": [ "Plus Jakarta Sans" ], "body-lg": [ "Inter" ], "body-sm": [ "Inter" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "body-md": [ "Inter" ], "headline-md": [ "Plus Jakarta Sans" ], "headline-lg": [ "Plus Jakarta Sans" ], "label-sm": [ "Plus Jakarta Sans" ], "headline-sm": [ "Plus Jakarta Sans" ] }, "fontSize": { "label-md": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "headline-lg-mobile": [ "22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "20px", { "lineHeight": "26px", "fontWeight": "700" } ], "headline-lg": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" } ], "headline-sm": [ "16px", { "lineHeight": "22px", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(15,32,66,0.06)]"><div class="h-20 max-w-7xl mx-auto px-margin-tablet flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md"><div class="w-11 h-11 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[24px]">school</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight">UniMada</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Universités de Madagascar</span></div></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container text-primary font-bold rounded-lg shadow-sm"><a class="px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="accueil" href="#">Accueil</a><a class="px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="universites-etablissements" href="#">Universités &amp; Établissements</a><a class="px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="concours-inscriptions" href="#">Concours &amp; Inscriptions</a><a class="px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="verifier-un-document" href="#">Vérifier un document</a><a class="px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="aide-faq" href="#">Aide &amp; FAQ</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container-low rounded-lg p-space-xs"><button class="px-space-sm py-space-xs rounded bg-surface-container-lowest font-label-sm text-label-sm text-primary shadow-sm" type="button">FR</button><button class="px-space-sm py-space-xs rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button">MG</button></div><button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span></button><a class="hidden sm:inline-flex items-center gap-space-sm px-space-lg py-space-md rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-all font-label-md text-label-md shadow-sm" data-path="connexion-mon-espace" href="#"><span class="material-symbols-outlined text-[18px]">lock</span><span>Mon Espace</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Top Hero & Search Section (Modern Institutional Command) -->
+<section class="relative overflow-hidden bg-primary-container text-on-primary py-space-xl px-margin-tablet lg:py-16">
+<!-- Ambient subtle background network graphic -->
+<div class="absolute inset-0 pointer-events-none opacity-10">
+<svg class="w-full h-full" fill="none" stroke="currentColor" viewbox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="48" id="civic-grid" patternunits="userSpaceOnUse" width="48">
+<path d="M 48 0 L 0 0 0 48" fill="none" stroke="currentColor" stroke-width="0.75"></path>
+<circle cx="24" cy="24" fill="currentColor" opacity="0.3" r="1.5"></circle>
+</pattern>
+</defs>
+<rect fill="url(#civic-grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<!-- Decorative glow blur -->
+<div class="absolute -top-24 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative max-w-7xl mx-auto flex flex-col gap-space-lg">
+<!-- Status pill -->
+<div class="inline-flex items-center gap-space-xs self-start px-space-md py-space-xs rounded-full bg-surface-container-lowest/10 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-surface-container-high">
+          Plateforme Officielle des Universités de Madagascar • MESupReS
+        </span>
+</div>
+<!-- Main Title & Civic Subtitle -->
+<div class="max-w-4xl flex flex-col gap-space-sm">
+<h1 class="font-headline-lg text-3xl lg:text-5xl leading-tight font-bold tracking-tight text-surface-container-lowest">
+          Concours, inscriptions et paiement en ligne
+        </h1>
+<p class="font-body-lg text-body-lg text-surface-container-highest max-w-3xl leading-relaxed">
+          Inscrivez-vous aux concours nationaux d'entrée, réglez vos droits d'inscription via Mobile Money et recevez instantanément vos attestations certifiées par QR code sécurisé sans vous déplacer.
+        </p>
+</div>
+<!-- Hero Key Indicators (Trust & National Metric Bar) -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md pt-space-xs pb-space-sm">
+<div class="flex items-center gap-space-sm bg-surface-container-lowest/10 backdrop-blur-sm rounded-lg p-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-surface-container-lowest">domain</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-bold text-surface-container-lowest leading-tight">6</span>
+<span class="font-body-sm text-body-sm text-surface-container-high truncate">Universités d'État</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-lowest/10 backdrop-blur-sm rounded-lg p-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-surface-container-lowest">biotech</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-bold text-surface-container-lowest leading-tight">4</span>
+<span class="font-body-sm text-body-sm text-surface-container-high truncate">Instituts Supérieurs</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-lowest/10 backdrop-blur-sm rounded-lg p-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed">verified_user</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-bold text-surface-container-lowest leading-tight">100%</span>
+<span class="font-body-sm text-body-sm text-surface-container-high truncate">Paiement sécurisé</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-lowest/10 backdrop-blur-sm rounded-lg p-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-surface-container-lowest">qr_code_2</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-bold text-surface-container-lowest leading-tight">Authentifié</span>
+<span class="font-body-sm text-body-sm text-surface-container-high truncate">Attestation QR unique</span>
+</div>
+</div>
+</div>
+<!-- Quick Search Bar Desktop -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-xl flex flex-col md:flex-row gap-space-xs text-on-surface">
+<div class="flex-1 flex items-center px-space-md py-space-xs bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-outline mr-space-sm">search</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" id="search-input" placeholder="Rechercher une université, une mention (ex: Informatique, Droit, Médecine)..." type="text"/>
+</div>
+<div class="flex flex-col sm:flex-row gap-space-xs">
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-md py-space-xs">
+<span class="material-symbols-outlined text-outline mr-space-xs text-[18px]">location_on</span>
+<select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-space-md" id="region-filter">
+<option value="all">Toutes les régions</option>
+<option value="fianarantsoa">Fianarantsoa (Matsiatra Ambony)</option>
+<option value="antananarivo">Antananarivo (Analamanga)</option>
+<option value="tamatave">Toamasina (Atsinanana)</option>
+<option value="majunga">Mahajanga (Boeny)</option>
+<option value="antsiranana">Antsiranana (Diana)</option>
+<option value="toliara">Toliara (Atsimo-Andrefana)</option>
+</select>
+</div>
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-md py-space-xs">
+<span class="material-symbols-outlined text-outline mr-space-xs text-[18px]">tune</span>
+<select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-space-md" id="type-filter">
+<option value="all">Tous les statuts</option>
+<option value="open">Concours ouverts</option>
+<option value="public">Universités d'État</option>
+<option value="hab">Instituts Habilités</option>
+</select>
+</div>
+<button class="px-space-xl py-space-md rounded-lg bg-secondary text-on-secondary hover:bg-secondary-container transition-all flex items-center justify-center gap-space-xs font-label-md text-label-md shadow-sm" type="button">
+<span>Rechercher</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Body / Two-Column Directory Workspace -->
+<div class="max-w-7xl mx-auto w-full px-margin-tablet py-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- LEFT ASIDE: Filters, Mobile Money & Student Shortcuts -->
+<aside class="lg:col-span-4 xl:col-span-3.5 flex flex-col gap-space-lg">
+<!-- Direct Quick Actions Card (Match Screenshot) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-secondary text-[22px]">badge</span>
+<h2 class="font-headline-sm text-headline-sm font-bold">Déjà candidat ou étudiant ?</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Suivez l'état de validation de votre dossier, accédez à votre convocation ou téléchargez vos reçus officiels.
+          </p>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<a class="w-full h-12 flex items-center justify-center gap-space-sm rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span>Accéder à mon espace</span>
+</a>
+<a class="w-full h-12 flex items-center justify-center gap-space-sm rounded-lg bg-surface-container-low text-primary hover:bg-surface-container font-label-md text-label-md transition-all" href="#">
+<span class="material-symbols-outlined text-[18px] text-tertiary-container">verified</span>
+<span>Vérifier un document</span>
+</a>
+</div>
+</div>
+<!-- Integrated Mobile Money Card (Match Screenshot) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-secondary text-[20px]">account_balance_wallet</span>
+<span class="font-label-md text-label-md font-bold">Paiement sécurisé par Mobile Money</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Règlement immédiat des droits de concours et de scolarité sans file d'attente :
+          </p>
+<div class="flex flex-wrap items-center gap-space-xs pt-space-xs">
+<span class="px-space-md py-1.5 rounded-lg bg-surface-container-high font-label-sm text-label-sm font-bold text-on-surface tracking-wide flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+              MVola
+            </span>
+<span class="px-space-md py-1.5 rounded-lg bg-surface-container-high font-label-sm text-label-sm font-bold text-on-surface tracking-wide flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>
+              Orange Money
+            </span>
+<span class="px-space-md py-1.5 rounded-lg bg-surface-container-high font-label-sm text-label-sm font-bold text-on-surface tracking-wide flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+              Airtel Money
+            </span>
+</div>
+<div class="mt-space-xs p-space-sm bg-surface-container-low rounded-lg flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container">lock</span>
+<span class="font-body-sm text-[11px] leading-tight">Transactions opérées sous le protocole sécurisé MESupReS • Reçu électronique immédiat.</span>
+</div>
+</div>
+<!-- Filter Facets Column -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px]">filter_list</span>
+<span class="font-headline-sm text-headline-sm font-bold">Filtres de recherche</span>
+</div>
+<button class="font-label-sm text-label-sm text-secondary hover:underline" type="button">Réinitialiser</button>
+</div>
+<!-- Type d'établissement -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider text-[11px]">Type d'Établissement</span>
+<label class="flex items-center gap-space-sm text-on-surface cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-secondary accent-secondary focus:ring-0" type="checkbox"/>
+<span class="font-body-md text-body-md">Universités d'État (6)</span>
+</label>
+<label class="flex items-center gap-space-sm text-on-surface cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-secondary accent-secondary focus:ring-0" type="checkbox"/>
+<span class="font-body-md text-body-md">Grandes Écoles &amp; Instituts (4)</span>
+</label>
+<label class="flex items-center gap-space-sm text-on-surface cursor-pointer select-none">
+<input class="w-4 h-4 rounded text-secondary accent-secondary focus:ring-0" type="checkbox"/>
+<span class="font-body-md text-body-md">Facultés indépendantes (8)</span>
+</label>
+<label class="flex items-center gap-space-sm text-on-surface cursor-pointer select-none">
+<input class="w-4 h-4 rounded text-secondary accent-secondary focus:ring-0" type="checkbox"/>
+<span class="font-body-md text-body-md">Établissements privés agréés</span>
+</label>
+</div>
+<!-- Période / Calendrier -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider text-[11px]">Statut des admissions</span>
+<label class="flex items-center gap-space-sm text-on-surface cursor-pointer select-none">
+<input checked="" class="w-4 h-4 text-secondary accent-secondary" name="admission_state" type="radio"/>
+<span class="font-body-md text-body-md">Concours ouverts (Session 2026)</span>
+</label>
+<label class="flex items-center gap-space-sm text-on-surface cursor-pointer select-none">
+<input class="w-4 h-4 text-secondary accent-secondary" name="admission_state" type="radio"/>
+<span class="font-body-md text-body-md">Inscriptions pédagogiques</span>
+</label>
+<label class="flex items-center gap-space-sm text-on-surface cursor-pointer select-none">
+<input class="w-4 h-4 text-secondary accent-secondary" name="admission_state" type="radio"/>
+<span class="font-body-md text-body-md">Résultats et délibérations</span>
+</label>
+</div>
+<!-- Domaines d'études -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider text-[11px]">Mentions &amp; Domaines</span>
+<div class="flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface cursor-pointer hover:bg-secondary hover:text-on-secondary transition-colors">Informatique</span>
+<span class="px-space-sm py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface cursor-pointer hover:bg-secondary hover:text-on-secondary transition-colors">Génie Civil</span>
+<span class="px-space-sm py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface cursor-pointer hover:bg-secondary hover:text-on-secondary transition-colors">Santé</span>
+<span class="px-space-sm py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface cursor-pointer hover:bg-secondary hover:text-on-secondary transition-colors">Agronomie</span>
+<span class="px-space-sm py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface cursor-pointer hover:bg-secondary hover:text-on-secondary transition-colors">Gestion / Éco</span>
+<span class="px-space-sm py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface cursor-pointer hover:bg-secondary hover:text-on-secondary transition-colors">Droit</span>
+</div>
+</div>
+<!-- Assistance direct banner -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+<span>Besoin d'assistance ?</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Cellule d'aide aux candidats : composez le <span class="font-bold text-primary">020 22 569 88</span> ou contactez les guichets de votre chef-lieu de province.
+            </p>
+</div>
+</div>
+</aside>
+<!-- RIGHT COLUMN: University & Institute Directory -->
+<section class="lg:col-span-8 xl:col-span-8.5 flex flex-col gap-space-lg">
+<!-- Header Bar of Directory (Match Screenshot 'Choisissez votre université') -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">account_balance</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Choisissez votre établissement</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">18 Établissements répertoriés pour l'année académique 2025-2026</p>
+</div>
+</div>
+<!-- Sort and Toggle View -->
+<div class="flex items-center gap-space-sm self-end sm:self-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant hidden md:inline">Trier par :</label>
+<select class="bg-surface-container-low px-space-md py-space-xs rounded-lg font-label-md text-label-md text-primary focus:outline-none cursor-pointer">
+<option>Les plus consultés</option>
+<option>Par Ville / Province</option>
+<option>Date limite concours</option>
+<option>Ordre alphabétique</option>
+</select>
+</div>
+</div>
+<!-- Directory Cards Grid (Elevated version matching the cards in screenshot) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Card 1: ENI (Direct Highlight from Image) -->
+<article class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<!-- Monogram -->
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  ENI
+                </div>
+<div class="flex flex-wrap items-center justify-end gap-1.5">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface">
+                    Public • MESupReS
+                  </span>
+<span class="px-space-sm py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping"></span>
+                    Concours Ouvert 2026
+                  </span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary group-hover:text-secondary transition-colors">
+                  École Nationale d'Informatique
+                </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+<span>Tanambao, Fianarantsoa (Université de Fianarantsoa)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Pôle d'excellence en ingénierie logicielle, systèmes réseaux et intelligence artificielle à Madagascar.
+              </p>
+<!-- Mentions tags -->
+<div class="flex flex-wrap gap-1.5 pt-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Génie Logiciel (GL)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Administration Réseaux (ASR)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Intelligence Artificielle</span>
+</div>
+<!-- Quick Metrics -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg mt-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Clôture dossier</span>
+<span class="font-label-md text-label-md font-bold text-primary">15 Juillet 2026</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Frais d'examen</span>
+<span class="font-label-md text-label-md font-bold text-secondary">60 000 Ar</span>
+</div>
+</div>
+</div>
+<!-- Action Button / Affordance -->
+<div class="pt-space-md mt-space-md border-t-0 flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Paiement MVola dispo</span>
+</div>
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-low text-primary hover:bg-secondary hover:text-on-secondary font-label-md text-label-md transition-all" href="#">
+<span>Consulter le concours</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 2: IST (Direct Highlight from Image) -->
+<article class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<!-- Monogram -->
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  IST
+                </div>
+<div class="flex flex-wrap items-center justify-end gap-1.5">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface">
+                    Public • Habilité
+                  </span>
+<span class="px-space-sm py-0.5 rounded-full bg-blue-50 text-secondary font-label-sm text-label-sm font-bold">
+                    Session 2026
+                  </span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary group-hover:text-secondary transition-colors">
+                  Institut Supérieur de Technologie
+                </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+<span>Ampasampito, Antananarivo • IST-D Antsiranana</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Formations technologiques supérieures appliquées (DTS, Licence pro et Master ingénierie d'exploitation).
+              </p>
+<!-- Mentions tags -->
+<div class="flex flex-wrap gap-1.5 pt-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Génie Civil &amp; Bâtiment</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Maintenance Industrielle</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Gestion PME</span>
+</div>
+<!-- Quick Metrics -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg mt-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Clôture dossier</span>
+<span class="font-label-md text-label-md font-bold text-primary">28 Août 2026</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Frais d'examen</span>
+<span class="font-label-md text-label-md font-bold text-secondary">50 000 Ar</span>
+</div>
+</div>
+</div>
+<!-- Action Button / Affordance -->
+<div class="pt-space-md mt-space-md border-t-0 flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Orange &amp; MVola dispo</span>
+</div>
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-low text-primary hover:bg-secondary hover:text-on-secondary font-label-md text-label-md transition-all" href="#">
+<span>Consulter le concours</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 3: Université d'Antananarivo - Faculté des Sciences -->
+<article class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<!-- Monogram -->
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  UA
+                </div>
+<div class="flex flex-wrap items-center justify-end gap-1.5">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface">
+                    Université d'État
+                  </span>
+<span class="px-space-sm py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    Inscriptions en cours
+                  </span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary group-hover:text-secondary transition-colors">
+                  Faculté des Sciences • Univ. d'Antananarivo
+                </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+<span>Campus Ankatso, Antananarivo 101</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Enseignement fondamental et recherche scientifique pluridisciplinaire. Système LMD intégral certifié.
+              </p>
+<!-- Mentions tags -->
+<div class="flex flex-wrap gap-1.5 pt-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Mathématiques • Informatique</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Physique • Chimie</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Sciences de la Terre</span>
+</div>
+<!-- Quick Metrics -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg mt-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Rentrée officielle</span>
+<span class="font-label-md text-label-md font-bold text-primary">05 Octobre 2026</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Droit annuel</span>
+<span class="font-label-md text-label-md font-bold text-secondary">40 000 Ar</span>
+</div>
+</div>
+</div>
+<!-- Action Button / Affordance -->
+<div class="pt-space-md mt-space-md border-t-0 flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">school</span>
+<span>Licence / Master / Doc</span>
+</div>
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-low text-primary hover:bg-secondary hover:text-on-secondary font-label-md text-label-md transition-all" href="#">
+<span>Déposer un dossier</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 4: ESPA (Polytechnique Vontovorona) -->
+<article class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<!-- Monogram -->
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  ESPA
+                </div>
+<div class="flex flex-wrap items-center justify-end gap-1.5">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface">
+                    Public • Ingénieurs
+                  </span>
+<span class="px-space-sm py-0.5 rounded-full bg-amber-50 text-amber-800 font-label-sm text-label-sm font-bold">
+                    Concours National
+                  </span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary group-hover:text-secondary transition-colors">
+                  École Supérieure Polytechnique
+                </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+<span>Campus Vontovorona, Antananarivo</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Grande école d'ingénieurs de Madagascar : BTP, génie électrique, télécommunications, mines et géologie.
+              </p>
+<!-- Mentions tags -->
+<div class="flex flex-wrap gap-1.5 pt-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Bâtiments &amp; Travaux Publics</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Énergie Renouvelable</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Mines &amp; Géologie</span>
+</div>
+<!-- Quick Metrics -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg mt-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Clôture dossier</span>
+<span class="font-label-md text-label-md font-bold text-primary">10 Septembre 2026</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Frais d'examen</span>
+<span class="font-label-md text-label-md font-bold text-secondary">65 000 Ar</span>
+</div>
+</div>
+</div>
+<!-- Action Button / Affordance -->
+<div class="pt-space-md mt-space-md border-t-0 flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Diplôme habilité CDE</span>
+</div>
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-low text-primary hover:bg-secondary hover:text-on-secondary font-label-md text-label-md transition-all" href="#">
+<span>Consulter le concours</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 5: Faculté de Médecine Fianarantsoa -->
+<article class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<!-- Monogram -->
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  FM
+                </div>
+<div class="flex flex-wrap items-center justify-end gap-1.5">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface">
+                    Université d'État
+                  </span>
+<span class="px-space-sm py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    Concours 1ère Année
+                  </span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary group-hover:text-secondary transition-colors">
+                  Faculté de Médecine • Univ. Fianarantsoa
+                </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+<span>Andrainjato, Fianarantsoa</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Formation en médecine humaine, pharmacie et internat en milieu hospitalier régional universitaire (CHUR).
+              </p>
+<!-- Mentions tags -->
+<div class="flex flex-wrap gap-1.5 pt-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Médecine Générale</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Pharmacie Hospitalière</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Sciences Maïeutiques</span>
+</div>
+<!-- Quick Metrics -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg mt-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Date de l'épreuve</span>
+<span class="font-label-md text-label-md font-bold text-primary">18 Septembre 2026</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Frais de dossier</span>
+<span class="font-label-md text-label-md font-bold text-secondary">75 000 Ar</span>
+</div>
+</div>
+</div>
+<!-- Action Button / Affordance -->
+<div class="pt-space-md mt-space-md border-t-0 flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">qr_code</span>
+<span>Convocation QR immédiate</span>
+</div>
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-low text-primary hover:bg-secondary hover:text-on-secondary font-label-md text-label-md transition-all" href="#">
+<span>S'inscrire au concours</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 6: ISPM Antananarivo -->
+<article class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<!-- Monogram -->
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  ISPM
+                </div>
+<div class="flex flex-wrap items-center justify-end gap-1.5">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface">
+                    Privé Agréé MESupReS
+                  </span>
+<span class="px-space-sm py-0.5 rounded-full bg-blue-50 text-secondary font-label-sm text-label-sm font-bold">
+                    Sélection sur dossier
+                  </span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary group-hover:text-secondary transition-colors">
+                  Institut Supérieur Polytechnique
+                </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+<span>Ambatomaro, Antananarivo</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Formations d'ingénieurs en biotechnologies agro-alimentaires, électronique, automatisme et infographie.
+              </p>
+<!-- Mentions tags -->
+<div class="flex flex-wrap gap-1.5 pt-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Biotechnologies</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Électronique &amp; Robotique</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-body-sm text-[12px] text-on-surface">Génie Industriel</span>
+</div>
+<!-- Quick Metrics -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg mt-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Session d'entrée</span>
+<span class="font-label-md text-label-md font-bold text-primary">Vague 1 • 1er Août</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Frais de dossier</span>
+<span class="font-label-md text-label-md font-bold text-secondary">45 000 Ar</span>
+</div>
+</div>
+</div>
+<!-- Action Button / Affordance -->
+<div class="pt-space-md mt-space-md border-t-0 flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Airtel / Orange / MVola</span>
+</div>
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-low text-primary hover:bg-secondary hover:text-on-secondary font-label-md text-label-md transition-all" href="#">
+<span>Déposer la candidature</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+<!-- Additional Interactive Pagination / Flow Indicator -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            Affichage de <strong>6</strong> sur <strong>18</strong> établissements publics et conventionnés
+          </span>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-lg bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center font-bold">1</button>
+<button class="w-9 h-9 rounded-lg hover:bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center justify-center">2</button>
+<button class="w-9 h-9 rounded-lg hover:bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center justify-center">3</button>
+<button class="w-9 h-9 rounded-lg hover:bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Official Notice & Document Verification Workflow Banner -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary">Vous détenez déjà une attestation UniMada ?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">
+                Chaque reçu de paiement de concours et certificat d'admission est scellé cryptographiquement par le serveur central du MESupReS. Vérifiez immédiatement son authenticité via son identifiant à 12 caractères.
+              </p>
+</div>
+</div>
+<a class="px-space-lg py-space-md rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md transition-all whitespace-nowrap shadow-sm" href="#">
+            Accéder au contrôleur de document
+          </a>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  // Simple interactive filter search highlighting
+  document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('search-input');
+    const regionSelect = document.getElementById('region-filter');
+    const cards = document.querySelectorAll('article');
+
+    function applySearch() {
+      const q = (searchInput?.value || '').toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (!q || text.includes(q)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applySearch);
+    }
+  });
+</script></main><footer class="w-full bg-surface-container-low mt-space-xl"><div class="max-w-7xl mx-auto px-margin-tablet py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl mb-space-xl"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm mb-space-xs"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[18px]">account_balance</span></div><span class="font-headline-sm text-headline-sm text-primary">UniMada</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Guichet numérique unique des universités publiques et instituts d'enseignement supérieur de Madagascar.</p><span class="font-label-sm text-label-sm text-on-surface-variant">MESupReS Madagascar</span></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-primary mb-space-xs">Services Étudiants</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Catalogue des mentions</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Calendrier national des concours</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Attestation numérique certifiée</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Bourses et hébergements</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-primary mb-space-xs">Paiements Intégrés</span><p class="font-body-sm text-body-sm text-on-surface-variant mb-space-xs">Règlement sécurisé des droits d'inscription et quittances officielles via Mobile Money :</p><div class="flex flex-wrap gap-space-xs"><span class="px-space-sm py-space-xs bg-surface-container rounded font-label-sm text-label-sm text-primary">MVola</span><span class="px-space-sm py-space-xs bg-surface-container rounded font-label-sm text-label-sm text-primary">Orange Money</span><span class="px-space-sm py-space-xs bg-surface-container rounded font-label-sm text-label-sm text-primary">Airtel Money</span></div></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-primary mb-space-xs">Support &amp; Contact</span><p class="font-body-sm text-body-sm text-on-surface-variant">Antananarivo 101, Madagascar</p><p class="font-body-sm text-body-sm text-on-surface-variant">Assistance technique : 08h00 - 16h00</p><p class="font-body-sm text-body-sm text-primary font-medium">contact@unimada.mg</p></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md bg-surface-container-low"><span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 République de Madagascar - Ministère de l'Enseignement Supérieur et de la Recherche Scientifique (MESupReS).</span><div class="flex items-center gap-space-lg"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Mentions Légales</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Protection des données</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Sécurité &amp; QR</a></div></div></div></footer></body></html>
